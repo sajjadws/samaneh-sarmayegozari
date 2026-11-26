@@ -1,0 +1,19 @@
+"use client";
+
+import { authClient } from "./auth-client";
+
+export default function useLoginClient() {
+    const {
+        data: session,
+        isPending,
+        error,
+    } = authClient.useSession();
+
+    return {
+        ok: !!session?.user && !isPending && !error,
+        isPending,
+        error: error ?? null,
+        session: session ?? null,
+        user: session?.user ?? null,
+    };
+}
