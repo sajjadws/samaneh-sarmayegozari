@@ -1,9 +1,13 @@
+import "/public/css/miz.min.css";
+import "/public/css/style.min.css";
 
-export default function LoginLayout({ children }) {
+export default function HomeLayout({ children }) {
 
-	return (
-			<main>
-				{children}
-			</main>
-	);
+    return (
+        <html dir="rtl">
+            <body className="font-primary">
+                {children}
+            </body>
+        </html>
+    );
 }

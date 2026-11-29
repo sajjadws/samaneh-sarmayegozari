@@ -4,13 +4,13 @@
 @use "../../config" as *;
 @use "sass:map";
 
-.loader-wrapper {
-  @extend .w-100vw , .h-100vh , .bg-on-primary-color , .justify-content-senter , .align-items-center , .d-flex , .flex-column;
-}
+// .loader-wrapper {
+//   @extend .w-100vw , .h-100vh , .bg-on-primary-color , .justify-content-senter , .align-items-center , .d-flex , .flex-column;
+// }
 
-.loader-icon {
-  @extend .primary-color , .txt-size-big ;
-}
+// .loader-icon {
+//   @extend .primary-color , .txt-size-big ;
+// }
 
 .loader-icon {
   animation: LoaderAnimation 1s infinite;
