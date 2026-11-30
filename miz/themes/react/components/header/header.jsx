@@ -13,6 +13,7 @@ import {
   DropdownMenuContent,
   DropdownMenuSeparator,
 } from "../dropdown-menu/dropdown-menu";
+import Image from "next/image";
 
 export default function Header({ role, theme, setTheme }) {
   const [isDark, setIsDark] = useState(false);
@@ -29,7 +30,12 @@ export default function Header({ role, theme, setTheme }) {
   return (
     <header className="header bg-menu-color d-flex justify-content-space-between align-items-center w-100 px-8">
       <div className="d-flex cursor-pointer gap-11">
-        {isDark ? <img src="/media/images/Logo-dark.png" alt="" /> : <img src="/media/images/Logo.png" alt="" />}
+        <Image
+          src={isDark ? "/media/images/Logo-dark.png" : "/media/images/Logo.png"}
+          alt="Logo"
+          width={155}
+          height={27}
+        />
       </div>
       <div className="d-flex align-items-center gap-6">
         <input
@@ -48,7 +54,7 @@ export default function Header({ role, theme, setTheme }) {
         </label>
         <div className="position-relative d-flex align-items-center cursor-pointer">
           {isDark ? <IconBell color="white" size={30} stroke={1.2} /> : <IconBell size={30} stroke={1.2} />}
-          <span className="badge bg-danger-regular-color aspect-ratio-1x1 radius-all-full d-flex justify-content-center align-items-center txt-size-small white-color position-absolute inset-start-0 top-0 h-50">
+          <span className="badge bg-danger-regular-color on-primary-color aspect-ratio-1x1 radius-all-full d-flex justify-content-center align-items-center txt-size-small white-color position-absolute inset-start-0 top-0 h-50">
             3
           </span>
         </div>

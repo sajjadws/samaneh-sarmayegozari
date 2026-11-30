@@ -57,6 +57,12 @@ main:has(.sidebar) {
 .sidebar .link-item[data-panel-open] i[class*="arrow"] {
   transform: rotateZ(-90deg);
 }
+
+.wrapper-iconmenu2 {
+  width: 40px;
+  height: 30px;
+}
+
 .scrollbar-width-none {
   scrollbar-width: none;
 }

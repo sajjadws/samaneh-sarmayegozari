@@ -138,7 +138,9 @@ export default function Sidebar({ role, ...props }) {
       )}
     >
       <div className="scrollbar-width-none overflow-scroll">
-        <IconMenu2 onClick={handleCloseSideBar} color="white" size={24} stroke={1.8} className="cursor-pointer" />
+        <div className="d-flex flex-column align-items-center wrapper-iconmenu2">
+          <IconMenu2 onClick={handleCloseSideBar} color="white" size={24} stroke={1.8} className="cursor-pointer" />
+        </div>
 
         {items.map((item) => {
           const ItemIcon = item.icon;
