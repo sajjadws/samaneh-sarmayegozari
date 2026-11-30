@@ -28,7 +28,7 @@ export default function Header({ role, theme, setTheme }) {
 
   return (
     <header className="header bg-menu-color d-flex justify-content-space-between align-items-center w-100 px-8">
-      <div className="d-flex gap-11">
+      <div className="d-flex cursor-pointer gap-11">
         {isDark ? <img src="/media/images/Logo-dark.png" alt="" /> : <img src="/media/images/Logo.png" alt="" />}
       </div>
       <div className="d-flex align-items-center gap-6">
@@ -41,13 +41,13 @@ export default function Header({ role, theme, setTheme }) {
         />
         <label htmlFor="theme">
           <div className="theme d-flex justify-content-center align-items-center radius-all-full">
-            <div className="theme-icon bg-secondary-color radius-all-full d-flex justify-content-center align-items-center">
+            <div className="theme-icon bg-secondary-color radius-all-full d-flex justify-content-center align-items-center cursor-pointer">
               {isDark ? <IconMoon color="white" size={20} /> : <IconSun size={20} color="white" />}
             </div>
           </div>
         </label>
-        <div className="position-relative d-flex align-items-center">
-          {isDark ? <IconBell color="white" size={30} /> : <IconBell size={30} />}
+        <div className="position-relative d-flex align-items-center cursor-pointer">
+          {isDark ? <IconBell color="white" size={30} stroke={1.2} /> : <IconBell size={30} stroke={1.2} />}
           <span className="badge bg-danger-regular-color aspect-ratio-1x1 radius-all-full d-flex justify-content-center align-items-center txt-size-small white-color position-absolute inset-start-0 top-0 h-50">
             3
           </span>
@@ -55,7 +55,7 @@ export default function Header({ role, theme, setTheme }) {
         <DropdownMenu>
           <DropdownMenuTrigger
             render={
-              <div className="d-flex align-items-center gap-2">
+              <div className="d-flex align-items-center cursor-pointer gap-2">
                 <div className="d-flex flex-column align-items-end">
                   <span className="text-color txt-size-normal">مدیر سیستم</span>
                   <span className="secondary-text-color txt-size-subtitle">مدیر کل</span>
@@ -74,13 +74,13 @@ export default function Header({ role, theme, setTheme }) {
           >
             <DropdownMenuGroup>
               <DropdownMenuLabel className="d-flex justify-content-end">
-                <div className="d-flex align-items-center gap-2">
+                <div className="d-flex align-items-center cursor-pointer gap-2">
                   <div className="d-flex flex-column align-items-end">
                     <span className="text-color txt-size-normal">مدیر سیستم</span>
                     <span className="secondary-text-color txt-size-subtitle">مدیر کل</span>
                   </div>
-                  <div className="d-flex align-items-center avatar flex-wrap gap-6">
-                    <Avatar>
+                  <div className="d-flex align-items-center avatar cursor-pointer flex-wrap gap-6">
+                    <Avatar className="cursor-pointer">
                       <AvatarImage src="media/images/پروفایل.jpg" alt="" className="radius-all-full" />
                     </Avatar>
                   </div>
@@ -89,11 +89,11 @@ export default function Header({ role, theme, setTheme }) {
             </DropdownMenuGroup>
             <DropdownMenuGroup className="d-flex flex-column gap-3">
               <DropdownMenuSeparator className="divider-color" />
-              <DropdownMenuItem className="txt-size-small text-color">
+              <DropdownMenuItem className="txt-size-small text-color gap-1">
                 <IconUser size={20} stroke={1.2} />
                 مشخصات پروفایل
               </DropdownMenuItem>
-              <DropdownMenuItem className="txt-size-small text-color">
+              <DropdownMenuItem className="txt-size-small text-color gap-1">
                 <IconShieldCheck size={20} stroke={1.2} />
                 احراز هویت
               </DropdownMenuItem>
