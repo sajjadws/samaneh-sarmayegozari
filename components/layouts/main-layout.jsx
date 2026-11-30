@@ -3,7 +3,7 @@ import { useState } from "react";
 import Sidebar from "@/miz/components/react/sidebar/sidebar";
 import Header from "@/miz/themes/react/components/header/header";
 
-export default function AdminLayout({ children }) {
+export default function MainLayout({ children }) {
   const [theme, setTheme] = useState("light");
 
   return (
