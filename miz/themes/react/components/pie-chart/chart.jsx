@@ -20,10 +20,10 @@ const chartData = [
 
 const chartConfig = {
   visitors: { label: "Visitors" },
-  chrome: { label: "Chrome", color: "var(--chart-1)" },
-  safari: { label: "Safari", color: "var(--chart-2)" },
-  firefox: { label: "Firefox", color: "var(--chart-3)" },
-  edge: { label: "Edge", color: "var(--chart-4)" },
+  chrome: { label: "Chrome", color: "var(--primary)" },
+  safari: { label: "Safari", color: "var(--secondary)" },
+  firefox: { label: "Firefox", color: "var(--primary-light)" },
+  edge: { label: "Edge", color: "var(--secondary-light)" },
   other: { label: "Other", color: "var(--chart-5)" },
 };
 

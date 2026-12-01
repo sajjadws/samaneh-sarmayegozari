@@ -14,7 +14,7 @@
 }
 
 .chart-container .recharts-cartesian-axis-tick text {
-  fill: var(--muted-foreground);
+  fill: var(--primary);
 }
 
 .chart-container .recharts-cartesian-grid line[stroke="#ccc"] {
@@ -27,7 +27,7 @@
 }
 
 .chart-container .recharts-rectangle.recharts-tooltip-cursor {
-  fill: var(--muted);
+  fill: var(--scondary);
 }
 
 .chart-container .recharts-polar-grid [stroke="#ccc"] {
@@ -35,7 +35,7 @@
 }
 
 .chart-container .recharts-radial-bar-background-sector {
-  fill: var(--muted);
+  fill: var(--scondary);
 }
 
 .chart-container .recharts-dot[stroke="#fff"] {
@@ -135,11 +135,11 @@
 }
 
 .chart-tooltip-item-name {
-  color: var(--muted-foreground);
+  color: var(--primary);
 }
 
 .chart-tooltip-item-value {
-  color: var(--foreground);
+  color: var(--primary-light);
   font-family: monospace;
   font-weight: 500;
   font-variant-numeric: tabular-nums;
@@ -167,7 +167,7 @@
 }
 
 .chart-legend-item > svg {
-  color: var(--muted-foreground);
+  color: var(--secondary-light);
   width: 0.75rem;
   height: 0.75rem;
 }
