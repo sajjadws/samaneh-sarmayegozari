@@ -11,21 +11,8 @@ export default async function HomePage() {
         صفحه اصلی
       </h1>
 
-      <p>صفحه با موفقیت بارگذاری شد.</p>
-      {/* 
       <Dialog>
-        <DialogTrigger>
-          <button>باز کردن</button>
-        </DialogTrigger>
-
-        <DialogContent
-          title="صبا" />
-
-
-      </Dialog> */}
-
-      <Dialog>
-        <DialogTrigger>dvdv</DialogTrigger>
+        <DialogTrigger>مودال</DialogTrigger>
         <DialogContent
           title="ثبت تیکت جدید"
           description="یک کاربر تازه وارد داریم"
