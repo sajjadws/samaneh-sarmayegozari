@@ -1,10 +1,10 @@
 import { cn } from "cn"
-import { Loader2Icon } from "lucide-react"
+import { IconLoader2 } from "@tabler/icons-react";
 
 export default function PageLoader({ className, ...props }) {
   return (
     <div class="loader-wrapper">
-      <Loader2Icon
+      <IconLoader2
         size={45}
         role="status"
         aria-label="Loading"

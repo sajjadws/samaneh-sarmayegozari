@@ -1,9 +1,9 @@
+import { IconLoader2 } from "@tabler/icons-react";
 import { cn } from "cn"
-import { Loader2Icon } from "lucide-react";
 
 export function PublicLoader({ className, ...props }) {
   return (
-      <Loader2Icon
+      <IconLoader2
         className={cn("load-icon", className)}
         {...props}
       />
