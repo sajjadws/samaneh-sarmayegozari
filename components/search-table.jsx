@@ -5,10 +5,7 @@ import qs from "query-string";
 import { Controller, useForm } from "react-hook-form";
 import { Field, FieldGroup, InputGroup, InputGroupAddon, InputGroupInput } from "@/miz/themes/react";
 import { useRouter, useSearchParams } from "next/navigation";
-
 import { IconSearch } from "@tabler/icons-react";
-
-import "@/lib/globals-client";
 
 export default function SearchTable({ query, queryTitle }) {
   const searchParams = useSearchParams();

@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Avatar, AvatarImage } from "../avatar/page";
+import { Avatar, AvatarImage } from "../avatar/avatar";
 import { IconBell, IconMoon, IconSun, IconUser, IconShieldCheck, IconLogout } from "@tabler/icons-react";
 
 import {
@@ -14,6 +14,7 @@ import {
   DropdownMenuSeparator,
 } from "../dropdown-menu/dropdown-menu";
 import Image from "next/image";
+import { Button } from "../button/button";
 
 export default function Header({ role, theme, setTheme }) {
   const [isDark, setIsDark] = useState(false);
@@ -61,7 +62,7 @@ export default function Header({ role, theme, setTheme }) {
         <DropdownMenu>
           <DropdownMenuTrigger
             render={
-              <div className="d-flex align-items-center cursor-pointer gap-2">
+              <Button className="d-flex align-items-center cursor-pointer gap-2">
                 <div className="d-flex flex-column align-items-end">
                   <span className="text-color txt-size-normal">مدیر سیستم</span>
                   <span className="secondary-text-color txt-size-subtitle">مدیر کل</span>
@@ -71,7 +72,7 @@ export default function Header({ role, theme, setTheme }) {
                     <AvatarImage src="media/images/پروفایل.jpg" alt="" className="radius-all-full" />
                   </Avatar>
                 </div>
-              </div>
+              </Button>
             }
           />
           <DropdownMenuContent

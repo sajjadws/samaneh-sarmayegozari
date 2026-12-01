@@ -1,14 +1,8 @@
 "use client";
 
 import { Toast as ToastPrimitive } from "@base-ui/react/toast";
-import {
-  CircleCheck,
-  Info,
-  TriangleAlert,
-  OctagonX,
-  LoaderCircle,
-  X,
-} from "lucide-react";
+import { cn } from "cn";
+import { CircleCheck, Info, TriangleAlert, OctagonX, LoaderCircle, X } from "lucide-react";
 
 const toastManager = ToastPrimitive.createToastManager();
 
@@ -43,72 +37,37 @@ function ToastProvider({ ...props }) {
 }
 
 function ToastPortal({ ...props }) {
-  return (
-    <ToastPrimitive.Portal
-      data-slot="toast-portal"
-      {...props}
-    />
-  );
+  return <ToastPrimitive.Portal data-slot="toast-portal" {...props} />;
 }
 
 function ToastViewport({ className, ...props }) {
-  return (
-    <ToastPrimitive.Viewport
-      data-slot="toast-viewport"
-      className={utils.cn("toast-viewport", className)}
-      {...props}
-    />
-  );
+  return <ToastPrimitive.Viewport data-slot="toast-viewport" className={cn("toast-viewport", className)} {...props} />;
 }
 
 function Toast({ className, ...props }) {
-  return (
-    <ToastPrimitive.Root
-      data-slot="toast"
-      className={utils.cn("toast", className)}
-      {...props}
-    />
-  );
+  return <ToastPrimitive.Root data-slot="toast" className={cn("toast", className)} {...props} />;
 }
 
 function ToastContent({ className, ...props }) {
-  return (
-    <ToastPrimitive.Content
-      data-slot="toast-content"
-      className={utils.cn("toast-content", className)}
-      {...props}
-    />
-  );
+  return <ToastPrimitive.Content data-slot="toast-content" className={cn("toast-content", className)} {...props} />;
 }
 
 function ToastTitle({ className, ...props }) {
-  return (
-    <ToastPrimitive.Title
-      data-slot="toast-title"
-      className={utils.cn("toast-title", className)}
-      {...props}
-    />
-  );
+  return <ToastPrimitive.Title data-slot="toast-title" className={cn("toast-title", className)} {...props} />;
 }
 
 function ToastDescription({ className, ...props }) {
   return (
     <ToastPrimitive.Description
       data-slot="toast-description"
-      className={utils.cn("toast-description", className)}
+      className={cn("toast-description", className)}
       {...props}
     />
   );
 }
 
 function ToastAction({ className, ...props }) {
-  return (
-    <ToastPrimitive.Action
-      data-slot="toast-action"
-      className={utils.cn("toast-action", className)}
-      {...props}
-    />
-  );
+  return <ToastPrimitive.Action data-slot="toast-action" className={cn("toast-action", className)} {...props} />;
 }
 
 function ToastClose({ className, children, ...props }) {
@@ -116,7 +75,7 @@ function ToastClose({ className, children, ...props }) {
     <ToastPrimitive.Close
       data-slot="toast-close"
       aria-label="Close notification"
-      className={utils.cn("toast-close", className)}
+      className={cn("toast-close", className)}
       {...props}
     >
       {children || <X aria-hidden="true" />}
@@ -139,10 +98,7 @@ function ToastIcon({ type }) {
 
   return (
     <span data-slot="toast-icon" className="toast-icon">
-      <Icon
-        aria-hidden="true"
-        className={type === "loading" ? "toast-icon-loading" : ""}
-      />
+      <Icon aria-hidden="true" className={type === "loading" ? "toast-icon-loading" : ""} />
     </span>
   );
 }
@@ -151,11 +107,7 @@ function ToastList({ axis = "y" }) {
   const { toasts } = ToastPrimitive.useToastManager();
 
   return toasts.map((toastItem) => (
-    <Toast
-      key={toastItem.id}
-      toast={toastItem}
-      data-axis={toastItem.data?.axis || axis}
-    >
+    <Toast key={toastItem.id} toast={toastItem} data-axis={toastItem.data?.axis || axis}>
       <ToastContent>
         <ToastIcon type={toastItem.type} />
 
@@ -171,24 +123,13 @@ function ToastList({ axis = "y" }) {
   ));
 }
 
-function Toaster({
-  children,
-  axis = "y",
-  className,
-  ...props
-}) {
+function Toaster({ children, axis = "y", className, ...props }) {
   return (
-    <ToastProvider
-      toastManager={toastManager}
-      {...props}
-    >
+    <ToastProvider toastManager={toastManager} {...props}>
       {children}
 
       <ToastPortal>
-        <ToastViewport
-          data-axis={axis}
-          className={className}
-        >
+        <ToastViewport data-axis={axis} className={className}>
           <ToastList axis={axis} />
         </ToastViewport>
       </ToastPortal>

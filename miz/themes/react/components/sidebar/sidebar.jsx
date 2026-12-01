@@ -4,7 +4,7 @@ import { useEffect, useState, useMemo } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { getSidebarItems } from "@/components/config/main-layout/sidebar";
-import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/miz/components/react/collapsible/page";
+import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/miz/themes/react/collapsible/collapsible";
 import { cn } from "cn";
 import { IconMenu2, IconChevronLeft } from "@tabler/icons-react";
 
@@ -62,8 +62,6 @@ export default function Sidebar({ role, ...props }) {
 
   useEffect(() => {
     const activeParents = items.filter((item) => hasActiveDescendant(item, pathname)).map((item) => item.link);
-
-    setOpenItems(new Set(activeParents));
   }, [pathname, items]);
 
   function handleOpenChange(itemLink, open) {
