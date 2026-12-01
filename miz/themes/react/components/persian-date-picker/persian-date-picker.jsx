@@ -1,4 +1,3 @@
-
 "use client";
 
 import DatePicker from "react-multi-date-picker";
@@ -14,7 +13,7 @@ function PersianDatePicker({
   ...props
 }) {
   return (
-    <div className={`miz-date-picker ${className}`}>
+    <div className={`persian-date-picker ${className}`}>
       <DatePicker
         calendar={persian}
         locale={persian_fa}
@@ -29,12 +28,10 @@ function PersianDatePicker({
             return;
           }
 
-          onChange?.(
-            date.convert("gregorian").format("YYYY-MM-DD")
-          );
+          onChange?.(date.convert("gregorian").format("YYYY-MM-DD"));
         }}
-        inputClass="miz-date-picker__input"
-        containerClassName="miz-date-picker__container"
+        inputClass="persian-date-picker__input"
+        containerClassName="persian-date-picker__container"
         {...props}
       />
     </div>
