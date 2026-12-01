@@ -1,0 +1,21 @@
+.input-group:has(input:focus) svg {
+  stroke: var(--primary) !important;
+  border-left-color: var(--primary) !important;
+}
+
+@media screen and (max-width: 767px) {
+  #sign-in div .block:nth-child(2) {
+    display: none !important;
+  }
+}
+
+@media screen and (max-width: 478px) {
+  #sign-in div .block:nth-child(1) div div {
+    padding-left: 0.5rem !important;
+    padding-right: 0.5rem !important;
+  }
+
+  #sign-in div .block:nth-child(1) div div h1 {
+    font-size: 20px !important;
+  }
+}
