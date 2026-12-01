@@ -1,4 +1,4 @@
-
+import Modal, { Dialog, DialogTrigger, DialogContent } from "@/miz/themes/react/modal/modal";
 
 export default async function HomePage() {
 
@@ -12,6 +12,25 @@ export default async function HomePage() {
       </h1>
 
       <p>صفحه با موفقیت بارگذاری شد.</p>
+      {/* 
+      <Dialog>
+        <DialogTrigger>
+          <button>باز کردن</button>
+        </DialogTrigger>
+
+        <DialogContent
+          title="صبا" />
+
+
+      </Dialog> */}
+
+      <Dialog>
+        <DialogTrigger>dvdv</DialogTrigger>
+        <DialogContent
+          title="ثبت تیکت جدید"
+          description="یک کاربر تازه وارد داریم"
+        />
+      </Dialog>
 
     </main>
   );

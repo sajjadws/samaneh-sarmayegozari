@@ -1,0 +1,10 @@
+@use "../../../../sass/config/_typography" as *;
+@use "../../../../sass/kernel" as *;
+@use "../../config" as *;
+@use "sass:map";
+
+
+
+.dialog-content button {
+  background-color: transparent !important;
+}
