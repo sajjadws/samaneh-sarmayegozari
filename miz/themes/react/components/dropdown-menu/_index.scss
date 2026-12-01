@@ -130,19 +130,19 @@ $dropdown-menu-sizes: (
   }
 }
 
-.dropdown-menu-inset {
-  padding-inline-start: 32px;
+.dropdown-checkbox-item[data-disabled] {
+  pointer-events: none;
+
+  @extend .opacity-5;
 }
 
-.dropdown-menu-item-indicator {
-  display: flex;
-  align-items: center;
-  justify-content: center;
+.dropdown-checkbox-item svg {
+  pointer-events: none;
   flex-shrink: 0;
 
-  width: 16px;
-  height: 16px;
-  margin-inline-start: -24px;
+.dropdown-checkbox-indicator {
+  pointer-events: none;
+}
 
   color: var(--primary);
 
@@ -172,8 +172,9 @@ $dropdown-menu-sizes: (
   margin-inline-start: auto;
 }
 
-.dropdown-menu-sub-content {
-  min-width: 160px;
+/* =====================================
+   7. DropdownMenuSeparator
+   خط جداکننده آیتم‌ها
 }
 
 .dropdown-menu-separator {
@@ -181,6 +182,9 @@ $dropdown-menu-sizes: (
   margin-block: 4px;
 
   background-color: var(--border);
+}
+.shadow-light {
+  box-shadow: 0px 2px 2px 0px var(--shadow);
 }
 
 .dropdown-menu-shortcut {
