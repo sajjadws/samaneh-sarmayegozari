@@ -1,5 +1,14 @@
 import { ArrowLeftIcon } from "lucide-react";
 import "./rapid-management.scss";
+import {
+  IconChartBar,
+  IconChevronLeft,
+  IconFileDescription,
+  IconMessageDots,
+  IconReceipt,
+  IconUser,
+  IconWallet,
+} from "@tabler/icons-react";
 
 export default function RapidManagementComponents() {
   return (
@@ -8,63 +17,75 @@ export default function RapidManagementComponents() {
       <div className="d-flex flex-column gap-5">
         <div className="d-flex justify-content-space-between align-items-center shadow-light bg-section-color radius-all-normal p-3">
           <div className="d-flex align-items-center gap-2">
-            <div className="wrapper-icon-manegement radius-all-small bg-information-light-color information-dark-color"></div>
+            <div className="wrapper-icon-manegement radius-all-small bg-information-light-color information-dark-color d-flex justify-content-center align-items-center">
+              <IconFileDescription size={20} stroke={1.2} />
+            </div>
             <div className="d-flex flex-column">
               <span className="font-weight-medium txt-size-normal text-color">مدیریت طرح ها</span>
               <span className="txt-size-small secondary-text-color">بررسی و تایید طرح ها</span>
             </div>
           </div>
-          <ArrowLeftIcon />
+          <IconChevronLeft size={28} stroke={1.2} className="secondary-text-color" />
         </div>
         <div className="d-flex justify-content-space-between align-items-center shadow-light bg-section-color radius-all-normal p-3">
           <div className="d-flex align-items-center gap-2">
-            <div className="wrapper-icon-manegement radius-all-small bg-information-light-color information-dark-color"></div>
+            <div className="wrapper-icon-manegement d-flex justify-content-center align-items-center radius-all-small bg-information-light-color information-dark-color">
+              <IconUser size={20} stroke={1.2} />
+            </div>
             <div className="d-flex flex-column">
               <span className="font-weight-medium txt-size-normal text-color">مدیریت کاربران</span>
               <span className="txt-size-small secondary-text-color">مشاهده و ویرایش کابران</span>
             </div>
           </div>
-          <ArrowLeftIcon />
+          <IconChevronLeft size={28} stroke={1.2} className="secondary-text-color" />
         </div>
         <div className="d-flex justify-content-space-between align-items-center shadow-light bg-section-color radius-all-normal p-3">
           <div className="d-flex align-items-center gap-2">
-            <div className="wrapper-icon-manegement radius-all-small bg-information-light-color information-dark-color"></div>
+            <div className="wrapper-icon-manegement d-flex justify-content-center align-items-center radius-all-small bg-information-light-color information-dark-color">
+              <IconWallet size={20} stroke={1.2} />
+            </div>
             <div className="d-flex flex-column">
               <span className="font-weight-medium txt-size-normal text-color">مدیریت مالی</span>
               <span className="txt-size-small secondary-text-color">پرداخت سود، عودت و وجه</span>
             </div>
           </div>
-          <ArrowLeftIcon />
+          <IconChevronLeft size={28} stroke={1.2} className="secondary-text-color" />
         </div>
         <div className="d-flex justify-content-space-between align-items-center shadow-light bg-section-color radius-all-normal p-3">
           <div className="d-flex align-items-center gap-2">
-            <div className="wrapper-icon-manegement radius-all-small bg-information-light-color information-dark-color"></div>
+            <div className="wrapper-icon-manegement d-flex justify-content-center align-items-center radius-all-small bg-information-light-color information-dark-color">
+              <IconMessageDots size={20} stroke={1.2} />
+            </div>
             <div className="d-flex flex-column">
               <span className="font-weight-medium txt-size-normal text-color">مدیریت تیکت ها</span>
               <span className="txt-size-small secondary-text-color">پاسخ به درخواست ها</span>
             </div>
           </div>
-          <ArrowLeftIcon />
+          <IconChevronLeft size={28} stroke={1.2} className="secondary-text-color" />
         </div>
         <div className="d-flex justify-content-space-between align-items-center shadow-light bg-section-color radius-all-normal p-3">
           <div className="d-flex align-items-center gap-2">
-            <div className="wrapper-icon-manegement radius-all-small bg-information-light-color information-dark-color"></div>
+            <div className="wrapper-icon-manegement d-flex justify-content-center align-items-center radius-all-small bg-information-light-color information-dark-color">
+              <IconChartBar size={20} stroke={1.2} />
+            </div>
             <div className="d-flex flex-column">
               <span className="font-weight-medium txt-size-normal text-color">گزارش گیری</span>
               <span className="txt-size-small secondary-text-color">دریافت گزارش های سامانه</span>
             </div>
           </div>
-          <ArrowLeftIcon />
+          <IconChevronLeft size={28} stroke={1.2} className="secondary-text-color" />
         </div>
         <div className="d-flex justify-content-space-between align-items-center shadow-light bg-section-color radius-all-normal p-3">
           <div className="d-flex align-items-center gap-2">
-            <div className="wrapper-icon-manegement radius-all-small bg-information-light-color information-dark-color"></div>
+            <div className="wrapper-icon-manegement d-flex justify-content-center align-items-center radius-all-small bg-information-light-color information-dark-color">
+              <IconReceipt size={20} stroke={1.2} />
+            </div>
             <div className="d-flex flex-column">
               <span className="font-weight-medium txt-size-normal text-color">مدیریت لاگ نگاری</span>
               <span className="txt-size-small secondary-text-color">مشاهده لاگ های فعالیت</span>
             </div>
           </div>
-          <ArrowLeftIcon />
+          <IconChevronLeft size={28} stroke={1.2} className="secondary-text-color" />
         </div>
       </div>
     </div>

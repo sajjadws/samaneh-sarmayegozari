@@ -1,0 +1,108 @@
+@use "../../config/_component" as *;
+@use "../../../../sass/config/_dims" as *;
+@use "../../../../sass/config/_typography" as *;
+@use "../../../../sass/kernel" as *;
+@use "../../config" as *;
+@use "sass:map";
+
+/* Main Card */
+.donut-card {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+
+/* Card Header */
+.donut-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-bottom: 0;
+}
+
+/* Card Title */
+.donut-title {
+  font-size: 16px;
+  font-weight: 600;
+  text-align: center;
+}
+
+/* Card Description */
+.donut-description {
+  font-size: 14px;
+  color: #737373;
+  text-align: center;
+}
+
+/* Card Content */
+.donut-content {
+  flex: 1;
+  padding-bottom: 0;
+}
+
+/* Chart Container */
+.donut-chart-container {
+  width: 100%;
+  max-width: 250px;
+  max-height: 250px;
+  aspect-ratio: 1 / 1;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* Total Visitors */
+.donut-total {
+  fill: #171717;
+  font-size: 30px;
+  font-weight: 700;
+}
+
+/* Visitors Label */
+.donut-label {
+  fill: #737373;
+  font-size: 12px;
+}
+
+/* Card Footer */
+.donut-footer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+}
+
+/* Trend Text */
+.donut-trend {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 500;
+  line-height: 1;
+}
+
+/* Trend Icon */
+.donut-trend-icon {
+  width: 16px;
+  height: 16px;
+}
+
+/* Footer Description */
+.donut-footer-description {
+  color: #737373;
+  line-height: 1;
+  text-align: center;
+}
+
+/* Recharts */
+.donut-chart-container .recharts-wrapper {
+  margin: 0 auto;
+}
+
+.donut-chart-container .recharts-sector {
+  outline: none;
+}
+
+.donut-chart-container .recharts-surface {
+  outline: none;
+}
