@@ -58,6 +58,7 @@
     "concurrently": "^10.0.7",
     "eslint": "^10",
     "eslint-config-next": "16.4.6",
+    "pretier": "^0.0.1",
     "prettier": "^3.10.1",
     "prettier-plugin-tailwindcss": "^0.8.1",
     "sass": "^1.108.2",
