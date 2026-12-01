@@ -1,3 +1,3 @@
-export default function HomePage(){
-  return <h1>home page</h1>;
+export default function HomePage() {
+  return <div>main page</div>;
 }
