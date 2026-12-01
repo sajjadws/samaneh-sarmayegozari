@@ -7,8 +7,6 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "build-miz": "concurrently \"sass --no-source-map --style=compressed miz/_index.scss:public/css/miz.min.css\" \"node miz/pkg/miz-controller.js --build\" react",
-    "build-sass": "sass --no-source-map --style=compressed sass/style.scss:public/css/style.min.css",
     "format": "prettier --write .",
     "format:check": "prettier --check ."
   },
@@ -58,6 +56,7 @@
     "concurrently": "^10.0.7",
     "eslint": "^10",
     "eslint-config-next": "16.4.6",
+    "pretier": "^0.0.1",
     "prettier": "^3.10.1",
     "prettier-plugin-tailwindcss": "^0.8.1",
     "sass": "^1.108.2",

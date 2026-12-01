@@ -1,26 +1,12 @@
-
 import { Switch as SwitchPrimitive } from "@base-ui/react/switch";
+import { cn } from "cn";
 
-function Switch({
-  className,
-  size = "default",
-  ...props
-}) {
+function Switch({ className, size = "default", ...props }) {
   return (
-    <SwitchPrimitive.Root
-      data-slot="switch"
-      data-size={size}
-      className={utils.cn("switch", className)}
-      {...props}
-    >
-      <SwitchPrimitive.Thumb
-        data-slot="switch-thumb"
-        className="switch-thumb"
-      />
+    <SwitchPrimitive.Root data-slot="switch" data-size={size} className={cn("switch", className)} {...props}>
+      <SwitchPrimitive.Thumb data-slot="switch-thumb" className="switch-thumb" />
     </SwitchPrimitive.Root>
   );
 }
 
-export {
-  Switch,
-};
+export { Switch };

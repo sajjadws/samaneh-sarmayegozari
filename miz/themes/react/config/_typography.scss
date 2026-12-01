@@ -2,30 +2,18 @@
 @use "sass:map";
 
 $conf-fonts-react: (
-    "primary": (
-        "defaults":"sans-serif, 'Courier New', Courier, monospace",
-        "folder": "vazirmatn",
-        "font-types": (
-            "black": (
-                "Vazirmatn-Black.woff2",
-            ),
-            "bold": (
-                "Vazirmatn-Bold.woff2",
-            ),
-            "light": (
-                "Vazirmatn-Light.woff2",
-            ),
-            "medium": (
-                "Vazirmatn-Medium.woff2",
-            ),
-            "regular": (
-                "Vazirmatn-Regular.woff2",
-            ),
-            "thin": (
-                "Vazirmatn-Thin.woff2",
-            )
-        )
+  "primary": (
+    "defaults": "sans-serif, 'Courier New', Courier, monospace",
+    "folder": "vazirmatn",
+    "font-types": (
+      "black": ("Vazirmatn-Black.woff2",),
+      "bold": ("Vazirmatn-Bold.woff2",),
+      "light": ("Vazirmatn-Light.woff2",),
+      "medium": ("Vazirmatn-Medium.woff2",),
+      "regular": ("Vazirmatn-Regular.woff2",),
+      "thin": ("Vazirmatn-Thin.woff2",),
     ),
+  ),
 );
 
-$conf-fonts:map.merge($conf-fonts , $conf-fonts-react);
+$conf-fonts: map.merge($conf-fonts, $conf-fonts-react);

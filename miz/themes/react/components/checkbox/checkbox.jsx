@@ -1,8 +1,9 @@
 import { Checkbox as CheckboxPrimitive } from "@base-ui/react/checkbox";
+import { cn } from "cn";
 
 function Checkbox({ className, ...props }) {
   return (
-    <CheckboxPrimitive.Root data-slot="checkbox" className={utils.cn("checkbox", className)} {...props}>
+    <CheckboxPrimitive.Root data-slot="checkbox" className={cn("checkbox", className)} {...props}>
       <CheckboxPrimitive.Indicator data-slot="checkbox-indicator" className="checkbox-indicator">
         <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
           <path

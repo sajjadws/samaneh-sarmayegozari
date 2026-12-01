@@ -1,6 +1,6 @@
 "use client";
 
-import qs from"query-string";
+import qs from "query-string";
 import { useRouter, useSearchParams } from "next/navigation";
 import { Select, SelectContent, SelectGroup, SelectItem, SelectTrigger, SelectValue } from "@/miz/themes/react";
 
@@ -9,7 +9,7 @@ export default function FilterTable({ item, queryTitle, options }) {
 
   const router = useRouter();
 
-  function pushQuery(filterQuery = null){
+  function pushQuery(filterQuery = null) {
     const current = qs.parse(searchParams.toString());
     const query = {
       ...current,
@@ -17,12 +17,15 @@ export default function FilterTable({ item, queryTitle, options }) {
       [queryTitle]: filterQuery,
     };
 
-    const url = qs.stringifyUrl({
-      url: window.location.href,
-      query,
-    }, {
-      skipNull: true
-    });
+    const url = qs.stringifyUrl(
+      {
+        url: window.location.href,
+        query,
+      },
+      {
+        skipNull: true,
+      },
+    );
 
     router.push(url);
   }
@@ -30,7 +33,11 @@ export default function FilterTable({ item, queryTitle, options }) {
   const isValue = options.some((option) => option.title === searchParams.get(queryTitle));
 
   return (
-    <Select item={item} value={isValue ? (searchParams.get(queryTitle)) : ""} onValueChange={(filterQuery) => pushQuery(filterQuery)}>
+    <Select
+      item={item}
+      value={isValue ? searchParams.get(queryTitle) : ""}
+      onValueChange={(filterQuery) => pushQuery(filterQuery)}
+    >
       <SelectTrigger className="w-100 max-w-48">
         <SelectValue placeholder={item?.title} />
       </SelectTrigger>

@@ -21,15 +21,15 @@ $card-sizes: (
   padding-block: var(--card-spacing);
 
   @extend .d-flex,
-  .flex-column,
-  .overflow-hidden,
-  .bg-color,
-  .text-color,
-  .border-style-solid,
-  .bw-1,
-  .border-color,
-  .radius-all-normal,
-  .txt-size-subtitle;
+    .flex-column,
+    .overflow-hidden,
+    .bg-color,
+    .text-color,
+    .border-style-solid,
+    .bw-1,
+    .border-color,
+    .radius-all-normal,
+    .txt-size-subtitle;
 
   &:has(> img:first-child) {
     @extend .pt-0;
@@ -60,9 +60,7 @@ $card-sizes: (
   grid-auto-rows: min-content;
   padding-inline: var(--card-spacing);
 
-  @extend .d-grid,
-  .align-items-start,
-  .gap-1;
+  @extend .d-grid, .align-items-start, .gap-1;
 
   &:has(> .card-action) {
     grid-template-columns: 1fr auto;
@@ -76,8 +74,7 @@ $card-sizes: (
     grid-column: 2;
     grid-row: 1 / span 2;
 
-    @extend .justify-content-end,
-    .align-self-start;
+    @extend .justify-content-end, .align-self-start;
   }
 
   &:has(> .border-b) {
@@ -86,22 +83,18 @@ $card-sizes: (
 }
 
 .card-title {
-  @extend .font-weight-semi-bold,
-  .lh-6;
+  @extend .font-weight-semi-bold, .lh-6;
 }
 
 .card-description {
-  @extend .txt-size-subtitle,
-  .lh-6,
-  .text-color;
+  @extend .txt-size-subtitle, .lh-6, .text-color;
 }
 
 .card-action {
   grid-column: 2;
   grid-row: 1 / span 2;
 
-  @extend .justify-content-end,
-  .align-self-start;
+  @extend .justify-content-end, .align-self-start;
 }
 
 .card-content {
@@ -111,10 +104,5 @@ $card-sizes: (
 .card-footer {
   padding: var(--card-spacing);
 
-  @extend .d-flex,
-  .align-items-center,
-  .bw-1,
-  .border-color,
-  .bt-style-solid,
-  .bg-color;
+  @extend .d-flex, .align-items-center, .bw-1, .border-color, .bt-style-solid, .bg-color;
 }

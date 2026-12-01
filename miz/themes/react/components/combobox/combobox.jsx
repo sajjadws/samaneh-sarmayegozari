@@ -2,15 +2,14 @@
 
 import { useRef } from "react";
 import { Combobox as ComboboxPrimitive } from "@base-ui/react";
+import { cn } from "cn";
 
 function Combobox({ className, ...props }) {
-  return <ComboboxPrimitive.Root data-slot="combobox" className={utils.cn("combobox", className)} {...props} />;
+  return <ComboboxPrimitive.Root data-slot="combobox" className={cn("combobox", className)} {...props} />;
 }
 
 function ComboboxValue({ className, ...props }) {
-  return (
-    <ComboboxPrimitive.Value data-slot="combobox-value" className={utils.cn("combobox-value", className)} {...props} />
-  );
+  return <ComboboxPrimitive.Value data-slot="combobox-value" className={cn("combobox-value", className)} {...props} />;
 }
 
 function ComboboxTrigger({ className, children, ...props }) {
@@ -18,7 +17,7 @@ function ComboboxTrigger({ className, children, ...props }) {
     <ComboboxPrimitive.Trigger
       data-slot="combobox-trigger"
       aria-label={children ? undefined : "Open options"}
-      className={utils.cn("combobox-trigger", className)}
+      className={cn("combobox-trigger", className)}
       {...props}
     >
       {children}
@@ -42,7 +41,7 @@ function ComboboxClear({ className, ...props }) {
     <ComboboxPrimitive.Clear
       data-slot="combobox-clear"
       aria-label="Clear selection"
-      className={utils.cn("combobox-clear", className)}
+      className={cn("combobox-clear", className)}
       {...props}
     >
       <svg
@@ -62,7 +61,7 @@ function ComboboxClear({ className, ...props }) {
 
 function ComboboxInput({ className, disabled = false, showTrigger = true, showClear = false, ...props }) {
   return (
-    <div className={utils.cn("combobox-input-wrapper", className)}>
+    <div className={cn("combobox-input-wrapper", className)}>
       <ComboboxPrimitive.Input data-slot="combobox-input" className="combobox-input" disabled={disabled} {...props} />
 
       {showTrigger && <ComboboxTrigger disabled={disabled} />}
@@ -93,7 +92,7 @@ function ComboboxContent({
       >
         <ComboboxPrimitive.Popup
           data-slot="combobox-content"
-          className={utils.cn("combobox-content", className)}
+          className={cn("combobox-content", className)}
           {...props}
         />
       </ComboboxPrimitive.Positioner>
@@ -102,14 +101,12 @@ function ComboboxContent({
 }
 
 function ComboboxList({ className, ...props }) {
-  return (
-    <ComboboxPrimitive.List data-slot="combobox-list" className={utils.cn("combobox-list", className)} {...props} />
-  );
+  return <ComboboxPrimitive.List data-slot="combobox-list" className={cn("combobox-list", className)} {...props} />;
 }
 
 function ComboboxItem({ className, children, ...props }) {
   return (
-    <ComboboxPrimitive.Item data-slot="combobox-item" className={utils.cn("combobox-item", className)} {...props}>
+    <ComboboxPrimitive.Item data-slot="combobox-item" className={cn("combobox-item", className)} {...props}>
       {children}
 
       <ComboboxPrimitive.ItemIndicator render={<span className="combobox-item-indicator" />}>
@@ -130,18 +127,12 @@ function ComboboxItem({ className, children, ...props }) {
 }
 
 function ComboboxGroup({ className, ...props }) {
-  return (
-    <ComboboxPrimitive.Group data-slot="combobox-group" className={utils.cn("combobox-group", className)} {...props} />
-  );
+  return <ComboboxPrimitive.Group data-slot="combobox-group" className={cn("combobox-group", className)} {...props} />;
 }
 
 function ComboboxLabel({ className, ...props }) {
   return (
-    <ComboboxPrimitive.GroupLabel
-      data-slot="combobox-label"
-      className={utils.cn("combobox-label", className)}
-      {...props}
-    />
+    <ComboboxPrimitive.GroupLabel data-slot="combobox-label" className={cn("combobox-label", className)} {...props} />
   );
 }
 
@@ -150,30 +141,26 @@ function ComboboxCollection(props) {
 }
 
 function ComboboxEmpty({ className, ...props }) {
-  return (
-    <ComboboxPrimitive.Empty data-slot="combobox-empty" className={utils.cn("combobox-empty", className)} {...props} />
-  );
+  return <ComboboxPrimitive.Empty data-slot="combobox-empty" className={cn("combobox-empty", className)} {...props} />;
 }
 
 function ComboboxSeparator({ className, ...props }) {
   return (
     <ComboboxPrimitive.Separator
       data-slot="combobox-separator"
-      className={utils.cn("combobox-separator", className)}
+      className={cn("combobox-separator", className)}
       {...props}
     />
   );
 }
 
 function ComboboxChips({ className, ...props }) {
-  return (
-    <ComboboxPrimitive.Chips data-slot="combobox-chips" className={utils.cn("combobox-chips", className)} {...props} />
-  );
+  return <ComboboxPrimitive.Chips data-slot="combobox-chips" className={cn("combobox-chips", className)} {...props} />;
 }
 
 function ComboboxChip({ className, children, showRemove = true, ...props }) {
   return (
-    <ComboboxPrimitive.Chip data-slot="combobox-chip" className={utils.cn("combobox-chip", className)} {...props}>
+    <ComboboxPrimitive.Chip data-slot="combobox-chip" className={cn("combobox-chip", className)} {...props}>
       {children}
 
       {showRemove && (
@@ -202,7 +189,7 @@ function ComboboxChipsInput({ className, ...props }) {
   return (
     <ComboboxPrimitive.Input
       data-slot="combobox-chips-input"
-      className={utils.cn("combobox-chips-input", className)}
+      className={cn("combobox-chips-input", className)}
       {...props}
     />
   );

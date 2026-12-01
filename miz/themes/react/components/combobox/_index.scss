@@ -174,8 +174,7 @@ $combobox-icon-size: 16px;
   user-select: none;
   outline: none;
 
-  @extend .radius-all-small,
-    .txt-size-small;
+  @extend .radius-all-small, .txt-size-small;
 
   &[data-highlighted] {
     background-color: var(--secondary);
@@ -224,8 +223,7 @@ $combobox-icon-size: 16px;
   padding: 8px 10px 4px;
   color: var(--text-secondary, var(--text));
 
-  @extend .font-weight-medium,
-    .txt-size-small;
+  @extend .font-weight-medium, .txt-size-small;
 }
 
 .combobox-separator {
@@ -266,8 +264,7 @@ $combobox-icon-size: 16px;
   background-color: var(--secondary);
   color: var(--text);
 
-  @extend .radius-all-small,
-    .txt-size-small;
+  @extend .radius-all-small, .txt-size-small;
 }
 
 .combobox-chip-remove {

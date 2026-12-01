@@ -10,16 +10,14 @@ import {
   rowSelectionFeature,
   columnVisibilityFeature,
 } from "@tanstack/react-table";
-
 import { useSearchParams } from "next/navigation";
 import RowNumber from "@/components/row-number";
 import PaginationTable from "@/components/pagination";
 import FilterTable from "@/components/filter";
 import SearchTable from "@/components/search-table";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/miz/themes/react";
-
-import { cn } from "@/lib/utils";
 import EmptyAlert from "@/components/empty-alert";
+import { cn } from "cn";
 
 function checkIsArray(items, options = {}) {
   const { checkLength = false, minLength = 1, maxLength } = options;
@@ -157,10 +155,7 @@ export const DataTable = ({
             {paginatedRows.map((row, idx) => {
               const rid = rowId ? row.original[rowId] : getRowId(row);
               return (
-                <TableRow
-                  key={rid}
-                  data-state={row.getIsSelected() && "selected"}
-                >
+                <TableRow key={rid} data-state={row.getIsSelected() && "selected"}>
                   {showRowNumber !== false && (
                     <TableCell>
                       <RowNumber number={idx} />
@@ -169,9 +164,7 @@ export const DataTable = ({
 
                   {row.getVisibleCells().map((cell) => {
                     return (
-                      <TableCell key={cell.id}>
-                        {flexRender(cell.column.columnDef.cell, cell.getContext())}
-                      </TableCell>
+                      <TableCell key={cell.id}>{flexRender(cell.column.columnDef.cell, cell.getContext())}</TableCell>
                     );
                   })}
                 </TableRow>
@@ -182,7 +175,7 @@ export const DataTable = ({
       ) : emptyState ? (
         emptyState
       ) : (
-        <EmptyAlert/>
+        <EmptyAlert />
       )}
 
       {showPagination !== false && (data?.length ?? 0) > 0 && (

@@ -85,9 +85,7 @@
     }
 
     &[data-ending-style] {
-      transform: translate3d(var(--toast-swipe-movement-x, 0px),
-          var(--toast-swipe-movement-y, 0px),
-          0);
+      transform: translate3d(var(--toast-swipe-movement-x, 0px), var(--toast-swipe-movement-y, 0px), 0);
     }
   }
 
@@ -98,33 +96,33 @@
 
     height: var(--toast-frontmost-height, var(--toast-height));
 
-    transform:
-      scale(calc(max(0, 1 - (var(--toast-index) * 0.06)))) translate3d(var(--toast-swipe-movement-x, 0px),
+    transform: scale(calc(max(0, 1 - (var(--toast-index) * 0.06))))
+      translate3d(
+        var(--toast-swipe-movement-x, 0px),
         calc(var(--toast-swipe-movement-y, 0px) - (var(--toast-index) * 14px)),
-        0);
+        0
+      );
 
     transform-origin: bottom center;
 
     // Keep the stack collapsed on hover and focus
     &[data-expanded] {
-      transform:
-        scale(calc(max(0, 1 - (var(--toast-index) * 0.06)))) translate3d(var(--toast-swipe-movement-x, 0px),
+      transform: scale(calc(max(0, 1 - (var(--toast-index) * 0.06))))
+        translate3d(
+          var(--toast-swipe-movement-x, 0px),
           calc(var(--toast-swipe-movement-y, 0px) - (var(--toast-index) * 14px)),
-          0);
+          0
+        );
     }
 
     &[data-starting-style] {
       opacity: 0;
-      transform:
-        scale(0.96) translate3d(0, 0.75rem, 0);
+      transform: scale(0.96) translate3d(0, 0.75rem, 0);
     }
 
     &[data-ending-style] {
       opacity: 0;
-      transform:
-        scale(0.96) translate3d(var(--toast-swipe-movement-x, 0px),
-          var(--toast-swipe-movement-y, 0px),
-          0);
+      transform: scale(0.96) translate3d(var(--toast-swipe-movement-x, 0px), var(--toast-swipe-movement-y, 0px), 0);
     }
   }
 
@@ -187,7 +185,6 @@
 
   opacity: 1;
   transition: opacity 200ms ease;
-
 
   // Z Axis: Hide content behind the front toast
   // .toast[data-axis="z"] &[data-behind] {
@@ -376,7 +373,6 @@
 
 // Reduced Motion
 @media (prefers-reduced-motion: reduce) {
-
   .toast,
   .toast-content,
   .toast-action,

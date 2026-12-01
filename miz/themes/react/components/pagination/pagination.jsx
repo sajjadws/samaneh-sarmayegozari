@@ -1,91 +1,45 @@
-
-import {
-  ChevronLeft,
-  ChevronRight,
-  MoreHorizontal,
-} from "lucide-react";
+import { cn } from "cn";
+import { ChevronLeft, ChevronRight, MoreHorizontal } from "lucide-react";
 
 function PaginationContent({ className, ...props }) {
-  return (
-    <ul
-      data-slot="pagination-content"
-      className={utils.cn("pagination-content", className)}
-      {...props}
-    />
-  );
+  return <ul data-slot="pagination-content" className={cn("pagination-content", className)} {...props} />;
 }
 
 function PaginationItem({ className, ...props }) {
-  return (
-    <li
-      data-slot="pagination-item"
-      className={utils.cn("pagination-item", className)}
-      {...props}
-    />
-  );
+  return <li data-slot="pagination-item" className={cn("pagination-item", className)} {...props} />;
 }
 
-function PaginationLink({
-  className,
-  isActive = false,
-  size = "default",
-  ...props
-}) {
+function PaginationLink({ className, isActive = false, size = "default", ...props }) {
   return (
     <a
       data-slot="pagination-link"
       data-active={isActive ? "true" : undefined}
       aria-current={isActive ? "page" : undefined}
-      className={utils.cn(
-        "pagination-link",
-        `pagination-link-size-${size}`,
-        className
-      )}
+      className={cn("pagination-link", `pagination-link-size-${size}`, className)}
       {...props}
     />
   );
 }
 
-function PaginationPrevious({
-  className,
-  text = "",
-  size = "default",
-  rtl = false,
-  ...props
-}) {
+function PaginationPrevious({ className, text = "", size = "default", rtl = false, ...props }) {
   return (
     <PaginationLink
       aria-label="Go to previous page"
-      className={utils.cn("pagination-previous", className)}
+      className={cn("pagination-previous", className)}
       size={size}
       {...props}
     >
-      {
-        rtl ? (<ChevronRight aria-hidden="true" />) : (<ChevronLeft aria-hidden="true" />)
-      }
+      {rtl ? <ChevronRight aria-hidden="true" /> : <ChevronLeft aria-hidden="true" />}
       {text && <span>{text}</span>}
     </PaginationLink>
   );
 }
 
-function PaginationNext({
-  className,
-  text = "",
-  size = "default",
-  rtl = false,
-  ...props
-}) {
+function PaginationNext({ className, text = "", size = "default", rtl = false, ...props }) {
   return (
-    <PaginationLink
-      aria-label="Go to next page"
-      className={utils.cn("pagination-next", className)}
-      size={size}
-      {...props}
-    >
+    <PaginationLink aria-label="Go to next page" className={cn("pagination-next", className)} size={size} {...props}>
       {text && <span>{text}</span>}
-            {
-        rtl ? (<ChevronLeft aria-hidden="true" />) : (<ChevronRight aria-hidden="true" />)
-      }
+      {rtl ? <ChevronLeft aria-hidden="true" /> : <ChevronRight aria-hidden="true" />}
     </PaginationLink>
   );
 }
@@ -95,7 +49,7 @@ function PaginationEllipsis({ className, ...props }) {
     <span
       data-slot="pagination-ellipsis"
       aria-hidden="true"
-      className={utils.cn("pagination-ellipsis", className)}
+      className={cn("pagination-ellipsis", className)}
       {...props}
     >
       <MoreHorizontal />
@@ -105,14 +59,7 @@ function PaginationEllipsis({ className, ...props }) {
 }
 
 function Pagination({ className, ...props }) {
-  return (
-    <nav
-      data-slot="pagination"
-      aria-label="pagination"
-      className={utils.cn("pagination", className)}
-      {...props}
-    />
-  );
+  return <nav data-slot="pagination" aria-label="pagination" className={cn("pagination", className)} {...props} />;
 }
 
 export {
