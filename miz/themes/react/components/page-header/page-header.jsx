@@ -7,7 +7,7 @@ export default function PageHeader({ title, description }) {
   const router = useRouter();
 
   return (
-    <section className="section flex-row justify-content-space-between align-items-end">
+    <section className="section justify-content-space-between align-items-end flex-row">
       <div>
         <h1 className="txt-size-mid-title font-weight-bold text-color">{title}</h1>
         <p className="txt-size-title secondary-text-color">{description}</p>

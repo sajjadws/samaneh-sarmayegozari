@@ -1,3 +1,3 @@
-export default function EmptyAlert(){
+export default function EmptyAlert() {
   return <p>empty</p>;
 }

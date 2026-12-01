@@ -45,14 +45,25 @@ export default function PaginationTable({ className, page = 1, perPage = 10, tot
         {page > 1 && (
           <>
             <PaginationItem>
-              <PaginationPrevious rtl={true} onClick={() => {pushQuery(page - 1)}} />
+              <PaginationPrevious
+                rtl={true}
+                onClick={() => {
+                  pushQuery(page - 1);
+                }}
+              />
             </PaginationItem>
           </>
         )}
 
         {page > 2 && (
           <PaginationItem>
-            <PaginationLink onClick={() => {pushQuery(1)}}>1</PaginationLink>
+            <PaginationLink
+              onClick={() => {
+                pushQuery(1);
+              }}
+            >
+              1
+            </PaginationLink>
           </PaginationItem>
         )}
 
@@ -64,19 +75,34 @@ export default function PaginationTable({ className, page = 1, perPage = 10, tot
 
         {page > 1 && (
           <PaginationItem>
-            <PaginationLink onClick={() => {pushQuery(page - 1)}}>{page - 1}</PaginationLink>
+            <PaginationLink
+              onClick={() => {
+                pushQuery(page - 1);
+              }}
+            >
+              {page - 1}
+            </PaginationLink>
           </PaginationItem>
         )}
 
         <PaginationItem>
-          <PaginationLink isActive onClick={() => {pushQuery(page)}}>
+          <PaginationLink
+            isActive
+            onClick={() => {
+              pushQuery(page);
+            }}
+          >
             {page}
           </PaginationLink>
         </PaginationItem>
 
         {lastPage > page && (
           <PaginationItem>
-            <PaginationLink onClick={() => {pushQuery(page + 1)}}>
+            <PaginationLink
+              onClick={() => {
+                pushQuery(page + 1);
+              }}
+            >
               {page + 1}
             </PaginationLink>
           </PaginationItem>
@@ -90,7 +116,11 @@ export default function PaginationTable({ className, page = 1, perPage = 10, tot
 
         {lastPage - 1 > page && (
           <PaginationItem>
-            <PaginationLink onClick={() => {pushQuery(lastPage)}}>
+            <PaginationLink
+              onClick={() => {
+                pushQuery(lastPage);
+              }}
+            >
               {lastPage}
             </PaginationLink>
           </PaginationItem>
@@ -98,7 +128,12 @@ export default function PaginationTable({ className, page = 1, perPage = 10, tot
 
         {lastPage > page && (
           <PaginationItem>
-            <PaginationNext rtl={true} onClick={() => {pushQuery(page + 1)}} />
+            <PaginationNext
+              rtl={true}
+              onClick={() => {
+                pushQuery(page + 1);
+              }}
+            />
           </PaginationItem>
         )}
       </PaginationContent>

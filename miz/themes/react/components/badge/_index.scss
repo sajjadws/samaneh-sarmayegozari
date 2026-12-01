@@ -8,28 +8,34 @@ $badge-transition: 150ms ease;
 $badge-icon-size: 12px;
 
 $badge: (
-  default: (background: var(--primary),
+  default: (
+    background: var(--primary),
     color: var(--on-primary),
     background-hover: color-mix(in srgb, var(--primary) 90%, transparent),
   ),
-  secondary: (background: var(--secondary),
+  secondary: (
+    background: var(--secondary),
     color: var(--on-secondary),
     background-hover: color-mix(in srgb, var(--secondary) 85%, transparent),
   ),
-  destructive: (background: var(--danger-regular),
+  destructive: (
+    background: var(--danger-regular),
     color: var(--white),
     background-hover: color-mix(in srgb, var(--danger-regular) 90%, transparent),
   ),
-  outline: (background: transparent,
+  outline: (
+    background: transparent,
     color: var(--text),
     border: var(--border),
     background-hover: var(--background),
   ),
-  ghost: (background: transparent,
+  ghost: (
+    background: transparent,
     color: var(--text),
     background-hover: var(--background),
   ),
-  link: (background: transparent,
+  link: (
+    background: transparent,
     color: var(--primary),
     background-hover: transparent,
   ),
@@ -37,28 +43,31 @@ $badge: (
 
 .badge {
   flex-shrink: 0;
-  transition: color $badge-transition, background-color $badge-transition, border-color $badge-transition, box-shadow $badge-transition;
+  transition:
+    color $badge-transition,
+    background-color $badge-transition,
+    border-color $badge-transition,
+    box-shadow $badge-transition;
 
   @extend .font-weight-medium,
-  .txt-size-small,
-  .radius-all-small,
-  .bw-1,
-  .border-transparent-color,
-  .border-style-solid,
-  .txt-white-space-nowrap,
-  .overflow-hidden,
-  .gap-1,
-  .w-fit-content,
-  .d-inline-flex,
-  .align-items-center,
-  .justify-content-center,
-  .py-1,
-  .px-2,
-  .lh-3;
+    .txt-size-small,
+    .radius-all-small,
+    .bw-1,
+    .border-transparent-color,
+    .border-style-solid,
+    .txt-white-space-nowrap,
+    .overflow-hidden,
+    .gap-1,
+    .w-fit-content,
+    .d-inline-flex,
+    .align-items-center,
+    .justify-content-center,
+    .py-1,
+    .px-2,
+    .lh-3;
 
-
-  &>svg,
-  &>i {
+  & > svg,
+  & > i {
     width: $badge-icon-size;
     height: $badge-icon-size;
     flex-shrink: 0;
@@ -100,8 +109,7 @@ $badge: (
 
 .badge-link {
   text-underline-offset: 4px;
-  @extend .pis-0,
-  .pie-0;
+  @extend .pis-0, .pie-0;
 
   &:where(a):hover {
     @extend .#{$conf-font-prefix}-decoration-underline;

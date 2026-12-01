@@ -76,7 +76,6 @@ $dialog-sizes: (
     animation: dialog-content-out $dialog-transition;
   }
 
-
   &[data-nested-dialog-open] {
     transform: scale(0.98);
   }

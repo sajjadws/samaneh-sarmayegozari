@@ -101,7 +101,9 @@ const translations = {
 };
 
 function getLanguageCode(lang) {
-  return String(lang || "fa-IR").toLowerCase().split(/[-_]/)[0];
+  return String(lang || "fa-IR")
+    .toLowerCase()
+    .split(/[-_]/)[0];
 }
 
 function getLocale(lang, customLocale) {
@@ -111,9 +113,7 @@ function getLocale(lang, customLocale) {
 
 function getDirection(lang) {
   const language = getLanguageCode(lang);
-  return ["ar", "fa", "he", "ur", "ps", "sd", "ug", "yi"].includes(language)
-    ? "rtl"
-    : "ltr";
+  return ["ar", "fa", "he", "ur", "ps", "sd", "ug", "yi"].includes(language) ? "rtl" : "ltr";
 }
 
 function getNumberingSystem(lang) {
@@ -145,25 +145,12 @@ function getLabels(lang) {
   return translations[getLanguageCode(lang)] ?? translations.en;
 }
 
-function CalendarChevron({
-  orientation = "left",
-  className,
-  size = 16,
-  dir = "ltr",
-}) {
+function CalendarChevron({ orientation = "left", className, size = 16, dir = "ltr" }) {
   const isPrevious = orientation === "left";
   const showLeft = dir === "rtl" ? !isPrevious : isPrevious;
   const Icon = showLeft ? IconChevronLeft : IconChevronRight;
 
-  return (
-    <Icon
-      className={className}
-      data-orientation={orientation}
-      size={size}
-      stroke={1.8}
-      aria-hidden="true"
-    />
-  );
+  return <Icon className={className} data-orientation={orientation} size={size} stroke={1.8} aria-hidden="true" />;
 }
 
 function localDate(year, month, day) {
@@ -191,11 +178,7 @@ function isSameDay(first, second) {
 }
 
 function addDays(date, amount) {
-  return localDate(
-    date.getFullYear(),
-    date.getMonth(),
-    date.getDate() + amount,
-  );
+  return localDate(date.getFullYear(), date.getMonth(), date.getDate() + amount);
 }
 
 function jalaliMonthStart(date) {
@@ -215,9 +198,7 @@ function addJalaliMonths(date, amount) {
 }
 
 function monthStart(date, system) {
-  return system === "jalali"
-    ? jalaliMonthStart(date)
-    : startOfGregorianMonth(date);
+  return system === "jalali" ? jalaliMonthStart(date) : startOfGregorianMonth(date);
 }
 
 function shiftMonth(date, amount, system) {
@@ -244,25 +225,19 @@ function matcherMatches(date, matcher) {
   if (!matcher || typeof matcher !== "object") return false;
 
   if (matcher.dayOfWeek !== undefined) {
-    const days = Array.isArray(matcher.dayOfWeek)
-      ? matcher.dayOfWeek
-      : [matcher.dayOfWeek];
+    const days = Array.isArray(matcher.dayOfWeek) ? matcher.dayOfWeek : [matcher.dayOfWeek];
 
     return days.includes(date.getDay());
   }
 
   if (matcher.from || matcher.to) {
     return (
-      (!matcher.from || compareDays(date, matcher.from) >= 0) &&
-      (!matcher.to || compareDays(date, matcher.to) <= 0)
+      (!matcher.from || compareDays(date, matcher.from) >= 0) && (!matcher.to || compareDays(date, matcher.to) <= 0)
     );
   }
 
   if (matcher.after && matcher.before) {
-    return (
-      compareDays(date, matcher.after) > 0 &&
-      compareDays(date, matcher.before) < 0
-    );
+    return compareDays(date, matcher.after) > 0 && compareDays(date, matcher.before) < 0;
   }
 
   if (matcher.before) return compareDays(date, matcher.before) < 0;
@@ -276,9 +251,7 @@ function isCalendarDateDisabled(date, props) {
   if (props.maxDate && compareDays(date, props.maxDate) > 0) return true;
   if (!props.disabled) return false;
 
-  const matchers = Array.isArray(props.disabled)
-    ? props.disabled
-    : [props.disabled];
+  const matchers = Array.isArray(props.disabled) ? props.disabled : [props.disabled];
 
   return matchers.some((matcher) => matcherMatches(date, matcher));
 }
@@ -287,9 +260,7 @@ function getDayPickerDisabled(props) {
   const matchers = [];
 
   if (props.disabled) {
-    matchers.push(
-      ...(Array.isArray(props.disabled) ? props.disabled : [props.disabled]),
-    );
+    matchers.push(...(Array.isArray(props.disabled) ? props.disabled : [props.disabled]));
   }
 
   if (props.minDate) {
@@ -344,9 +315,7 @@ function getNextSelection(date, selected, props) {
 
     return {
       changed: true,
-      selection: isBefore
-        ? { from: date, to: start }
-        : { from: start, to: date },
+      selection: isBefore ? { from: date, to: start } : { from: start, to: date },
     };
   }
 
@@ -376,9 +345,7 @@ function getNextSelection(date, selected, props) {
   }
 
   if (isSameDay(selected, date)) {
-    return props.required
-      ? { changed: false }
-      : { changed: true, selection: undefined };
+    return props.required ? { changed: false } : { changed: true, selection: undefined };
   }
 
   return { changed: true, selection: date };
@@ -386,9 +353,7 @@ function getNextSelection(date, selected, props) {
 
 function useCalendarSelection(props) {
   const [internalSelected, setInternalSelected] = React.useState(props.selected);
-  const selected = props.selected !== undefined
-    ? props.selected
-    : internalSelected;
+  const selected = props.selected !== undefined ? props.selected : internalSelected;
 
   const emitSelection = React.useCallback(
     (nextSelection, ...args) => {
@@ -438,9 +403,7 @@ function JalaliCalendarMonth({
   const firstGregorian = getJalaliMonthDate(jy, jm);
   const monthLength = jalaaliMonthLength(jy, jm);
   const offset = (firstGregorian.getDay() - weekStartsOn + 7) % 7;
-  const weekCount = fixedWeeks
-    ? 6
-    : Math.ceil((offset + monthLength) / 7);
+  const weekCount = fixedWeeks ? 6 : Math.ceil((offset + monthLength) / 7);
   const gridStart = addDays(firstGregorian, -offset);
   const weekdayNames = Array.from({ length: 7 }, (_, index) =>
     formatters.weekdayShort.format(localDate(2023, 0, index + 1)),
@@ -457,26 +420,18 @@ function JalaliCalendarMonth({
     };
   });
   const selectedRange = props.mode === "range" ? selected : undefined;
-  const selectedDates = props.mode === "multiple" ? selected ?? [] : [];
+  const selectedDates = props.mode === "multiple" ? (selected ?? []) : [];
   const monthLabel = formatters.month.format(firstGregorian);
 
   return (
-    <section
-      className="calendar-jalali-month"
-      aria-label={monthLabel}
-    >
-      {showCaption && (
-        <div className="calendar-jalali-month-caption">{monthLabel}</div>
-      )}
+    <section className="calendar-jalali-month" aria-label={monthLabel}>
+      {showCaption && <div className="calendar-jalali-month-caption">{monthLabel}</div>}
 
       <table className="calendar-month-grid" role="grid">
         <thead>
           <tr className="calendar-weekdays">
             {showWeekNumber && (
-              <th
-                className="calendar-week-number-header"
-                aria-label={labels.weekNumber}
-              >
+              <th className="calendar-week-number-header" aria-label={labels.weekNumber}>
                 #
               </th>
             )}
@@ -498,30 +453,17 @@ function JalaliCalendarMonth({
         <tbody className="calendar-weeks">
           {Array.from({ length: weekCount }, (_, weekIndex) => (
             <tr className="calendar-week" key={weekIndex}>
-              {showWeekNumber && (
-                <td className="calendar-week-number">
-                  {formatters.number.format(weekIndex + 1)}
-                </td>
-              )}
+              {showWeekNumber && <td className="calendar-week-number">{formatters.number.format(weekIndex + 1)}</td>}
 
               {Array.from({ length: 7 }, (_, dayIndex) => {
-                const dateAtCell = addDays(
-                  gridStart,
-                  weekIndex * 7 + dayIndex,
-                );
+                const dateAtCell = addDays(gridStart, weekIndex * 7 + dayIndex);
                 const cellJalali = toJalaali(dateAtCell);
                 const isOutside = cellJalali.jy !== jy || cellJalali.jm !== jm;
                 const isDisabled = isCalendarDateDisabled(dateAtCell, props);
                 const isToday = isSameDay(dateAtCell, new Date());
 
                 if (isOutside && !showOutsideDays) {
-                  return (
-                    <td
-                      className="calendar-day calendar-day--empty"
-                      key={dayIndex}
-                      aria-hidden="true"
-                    />
-                  );
+                  return <td className="calendar-day calendar-day--empty" key={dayIndex} aria-hidden="true" />;
                 }
 
                 let isSelected = false;
@@ -531,23 +473,15 @@ function JalaliCalendarMonth({
 
                 if (props.mode === "range" && selectedRange?.from) {
                   const rangeEnd = selectedRange.to ?? selectedRange.from;
-                  const from = compareDays(selectedRange.from, rangeEnd) <= 0
-                    ? selectedRange.from
-                    : rangeEnd;
-                  const to = compareDays(selectedRange.from, rangeEnd) <= 0
-                    ? rangeEnd
-                    : selectedRange.from;
+                  const from = compareDays(selectedRange.from, rangeEnd) <= 0 ? selectedRange.from : rangeEnd;
+                  const to = compareDays(selectedRange.from, rangeEnd) <= 0 ? rangeEnd : selectedRange.from;
 
-                  isSelected =
-                    compareDays(dateAtCell, from) >= 0 &&
-                    compareDays(dateAtCell, to) <= 0;
+                  isSelected = compareDays(dateAtCell, from) >= 0 && compareDays(dateAtCell, to) <= 0;
                   isRangeStart = isSameDay(dateAtCell, from);
                   isRangeEnd = Boolean(selectedRange.to) && isSameDay(dateAtCell, to);
                   isRangeMiddle = isSelected && !isRangeStart && !isRangeEnd;
                 } else if (props.mode === "multiple") {
-                  isSelected = selectedDates.some((item) =>
-                    isSameDay(item, dateAtCell),
-                  );
+                  isSelected = selectedDates.some((item) => isSameDay(item, dateAtCell));
                 } else {
                   isSelected = isSameDay(selected, dateAtCell);
                 }
@@ -573,10 +507,7 @@ function JalaliCalendarMonth({
                   >
                     <Button
                       type="button"
-                      className={cn(
-                        "calendar-day-button",
-                        isSelected && "calendar-selected",
-                      )}
+                      className={cn("calendar-day-button", isSelected && "calendar-selected")}
                       disabled={isDisabled}
                       aria-label={formatters.date.format(dateAtCell)}
                       aria-pressed={isSelected}
@@ -617,13 +548,9 @@ function JalaliCalendar({
   const nextMonth = shiftMonth(month, numberOfMonths, "jalali");
 
   const previousDisabled = Boolean(
-    props.startMonth &&
-      compareDays(previousMonth, monthStart(props.startMonth, "jalali")) < 0,
+    props.startMonth && compareDays(previousMonth, monthStart(props.startMonth, "jalali")) < 0,
   );
-  const nextDisabled = Boolean(
-    props.endMonth &&
-      compareDays(nextMonth, monthStart(props.endMonth, "jalali")) > 0,
-  );
+  const nextDisabled = Boolean(props.endMonth && compareDays(nextMonth, monthStart(props.endMonth, "jalali")) > 0);
 
   const updateMonth = (amount) => {
     onMonthChange(shiftMonth(month, amount, "jalali"));
@@ -642,9 +569,7 @@ function JalaliCalendar({
           <CalendarChevron orientation="left" dir={dir} size={18} />
         </Button>
 
-        <div className="calendar-header-title">
-          {formatters.month.format(month)}
-        </div>
+        <div className="calendar-header-title">{formatters.month.format(month)}</div>
 
         <Button
           type="button"
@@ -657,10 +582,7 @@ function JalaliCalendar({
         </Button>
       </div>
 
-      <div
-        className="calendar-jalali-months"
-        data-month-count={numberOfMonths}
-      >
+      <div className="calendar-jalali-months" data-month-count={numberOfMonths}>
         {Array.from({ length: numberOfMonths }, (_, index) => (
           <JalaliCalendarMonth
             key={`${jy}-${jm}-${index}`}
@@ -685,9 +607,7 @@ function JalaliCalendar({
         ))}
       </div>
 
-      {props.footer && (
-        <div className="calendar-footer">{props.footer}</div>
-      )}
+      {props.footer && <div className="calendar-footer">{props.footer}</div>}
     </div>
   );
 }
@@ -704,10 +624,7 @@ function GregorianCalendar({
   numerals,
   weekStartsOn,
 }) {
-  const Chevron = React.useCallback(
-    (chevronProps) => <CalendarChevron {...chevronProps} dir={dir} />,
-    [dir],
-  );
+  const Chevron = React.useCallback((chevronProps) => <CalendarChevron {...chevronProps} dir={dir} />, [dir]);
 
   const commonProps = {
     classNames: dayPickerClassNames,
@@ -760,37 +677,21 @@ function GregorianCalendar({
     );
   }
 
-  return (
-    <DayPicker
-      {...commonProps}
-      mode="single"
-      selected={selected}
-      onSelect={onSelect}
-      required={props.required}
-    />
-  );
+  return <DayPicker {...commonProps} mode="single" selected={selected} onSelect={onSelect} required={props.required} />;
 }
 
 export function Calendar(props) {
   const lang = props.lang ?? "fa-IR";
-  const locale = React.useMemo(
-    () => getLocale(lang, props.locale),
-    [lang, props.locale],
-  );
+  const locale = React.useMemo(() => getLocale(lang, props.locale), [lang, props.locale]);
   const dir = props.dir ?? getDirection(lang);
   const numerals = props.numerals ?? getNumberingSystem(lang);
-  const formatters = React.useMemo(
-    () => getCalendarFormatters(lang),
-    [lang],
-  );
+  const formatters = React.useMemo(() => getCalendarFormatters(lang), [lang]);
   const labels = { ...getLabels(lang), ...props.labels };
-  const weekStartsOn =
-    props.weekStartsOn ?? locale.options?.weekStartsOn ?? (dir === "rtl" ? 6 : 0);
+  const weekStartsOn = props.weekStartsOn ?? locale.options?.weekStartsOn ?? (dir === "rtl" ? 6 : 0);
 
   const [internalSystem, setInternalSystem] = React.useState("jalali");
   const system = props.calendarSystem ?? internalSystem;
-  const { selected, selectDate, handleDayPickerSelect } =
-    useCalendarSelection(props);
+  const { selected, selectDate, handleDayPickerSelect } = useCalendarSelection(props);
 
   const [internalMonth, setInternalMonth] = React.useState(() =>
     monthStart(getInitialDate(props), props.calendarSystem ?? "jalali"),
@@ -813,9 +714,7 @@ export function Calendar(props) {
       setInternalSystem(nextSystem);
 
       if (props.month === undefined) {
-        setInternalMonth((currentMonth) =>
-          monthStart(currentMonth, nextSystem),
-        );
+        setInternalMonth((currentMonth) => monthStart(currentMonth, nextSystem));
       }
     }
 
@@ -823,18 +722,9 @@ export function Calendar(props) {
   };
 
   return (
-    <div
-      className={cn("calendar", props.className)}
-      dir={dir}
-      lang={lang}
-      data-calendar-system={system}
-    >
+    <div className={cn("calendar", props.className)} dir={dir} lang={lang} data-calendar-system={system}>
       {props.showCalendarSwitcher === true && (
-        <div
-          className="calendar-switcher"
-          role="group"
-          aria-label={labels.calendarType}
-        >
+        <div className="calendar-switcher" role="group" aria-label={labels.calendarType}>
           <Button
             type="button"
             className="calendar-switch-button"

@@ -8,28 +8,34 @@ $btn-transition: 150ms ease;
 $btn-icon-size: 16px;
 
 $btn: (
-  default: (background: var(--primary),
+  default: (
+    background: var(--primary),
     color: var(--on-primary),
     background-hover: color-mix(in srgb, var(--primary) 90%, transparent),
   ),
-  secondary: (background: var(--secondary),
+  secondary: (
+    background: var(--secondary),
     color: var(--on-secondary),
     background-hover: color-mix(in srgb, var(--secondary) 85%, transparent),
   ),
-  destructive: (background: var(--danger-regular),
+  destructive: (
+    background: var(--danger-regular),
     color: var(--white),
     background-hover: color-mix(in srgb, var(--danger-regular) 90%, transparent),
   ),
-  outline: (background: var(--background),
+  outline: (
+    background: var(--background),
     color: var(--text),
     border: var(--border),
     background-hover: var(--secondary),
   ),
-  ghost: (background: transparent,
+  ghost: (
+    background: transparent,
     color: var(--text),
     background-hover: var(--secondary),
   ),
-  link: (background: transparent,
+  link: (
+    background: transparent,
     color: var(--primary),
     background-hover: transparent,
   ),
@@ -51,7 +57,7 @@ $btn-sizes: (
   lg: (
     padding-block: calc(map.get($conf-paddings, "factor") * 4) + "#{map.get($conf-paddings, "unit")}",
     padding-inline: calc(map.get($conf-paddings, "factor") * 8) + "#{map.get($conf-paddings, "unit")}",
-    font-size: get-font-size("title")
+    font-size: get-font-size("title"),
   ),
   icon: (
     width: 40px,
@@ -88,17 +94,17 @@ $btn-sizes: (
     box-shadow $btn-transition;
 
   @extend .font-weight-medium,
-  .txt-size-normal,
-  .radius-all-normal,
-  .txt-white-space-nowrap,
-  .gap-2,
-  .d-inline-flex,
-  .align-items-center,
-  .justify-content-center,
-  .lh-3;
+    .txt-size-normal,
+    .radius-all-normal,
+    .txt-white-space-nowrap,
+    .gap-2,
+    .d-inline-flex,
+    .align-items-center,
+    .justify-content-center,
+    .lh-3;
 
-  &>svg,
-  &>i {
+  & > svg,
+  & > i {
     width: $btn-icon-size;
     height: $btn-icon-size;
     flex-shrink: 0;
@@ -162,8 +168,7 @@ $btn-sizes: (
   }
 }
 .btn-link {
-  @extend .pis-0,
-  .pie-0;
+  @extend .pis-0, .pie-0;
 
   text-underline-offset: 4px;
 }

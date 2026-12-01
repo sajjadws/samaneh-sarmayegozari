@@ -50,7 +50,7 @@
 .field-vertical {
   flex-direction: column;
 
-  >* {
+  > * {
     width: 100%;
   }
 }
@@ -59,11 +59,11 @@
   flex-direction: row;
   align-items: center;
 
-  >.field-label {
+  > .field-label {
     flex: 1;
   }
 
-  >.field-content {
+  > .field-content {
     flex: 1;
   }
 }
@@ -75,11 +75,11 @@
     flex-direction: row;
     align-items: center;
 
-    >.field-label {
+    > .field-label {
       flex: 1;
     }
 
-    >.field-content {
+    > .field-content {
       flex: 1;
     }
   }
@@ -217,7 +217,6 @@
 }
 
 .field:has(:disabled) {
-
   .field-label,
   .field-description {
     opacity: 0.55;

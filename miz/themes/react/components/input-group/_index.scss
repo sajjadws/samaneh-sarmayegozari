@@ -8,18 +8,22 @@
 // --------------------------------------------------
 
 $input-group-button-sizes: (
-  xs: (height: 24px,
+  xs: (
+    height: 24px,
     padding: 6px,
     font-size: 11px,
   ),
-  sm: (height: 28px,
+  sm: (
+    height: 28px,
     padding: 8px,
     font-size: 12px,
   ),
-  icon-xs: (height: 24px,
+  icon-xs: (
+    height: 24px,
     width: 24px,
   ),
-  icon-sm: (height: 28px,
+  icon-sm: (
+    height: 28px,
     width: 28px,
   ),
 );
@@ -42,8 +46,7 @@ $input-group-button-sizes: (
   background-color: var(--fields);
   border: 1px solid var(--border);
   border-radius: 10px;
-  box-shadow:
-    0px 1px 2px 0px color-mix(in srgb, black 30%, transparent);
+  box-shadow: 0px 1px 2px 0px color-mix(in srgb, black 30%, transparent);
 
   outline: none;
   transition:

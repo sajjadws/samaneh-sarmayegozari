@@ -1,13 +1,12 @@
-.input-group:has(input:focus) svg  {
+.input-group:has(input:focus) svg {
   stroke: var(--primary) !important;
-  border-left-color: var(--primary) !important;  
+  border-left-color: var(--primary) !important;
 }
 
 @media screen and (max-width: 767px) {
   #sign-in div .block:nth-child(2) {
     display: none !important;
   }
-
 }
 
 @media screen and (max-width: 478px) {

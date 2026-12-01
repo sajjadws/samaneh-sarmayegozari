@@ -1,4 +1,3 @@
-
 @use "../../../../sass/config/_typography" as *;
 @use "../../../../sass/kernel" as *;
 @use "../../config" as *;
@@ -79,9 +78,7 @@ $switch-sizes: (
       }
 
       &[data-checked] .switch-thumb {
-        inset-inline-start: calc(
-          100% - map.get($size, thumb) - map.get($size, inset)
-        );
+        inset-inline-start: calc(100% - map.get($size, thumb) - map.get($size, inset));
       }
     }
   }

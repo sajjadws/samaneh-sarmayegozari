@@ -33,7 +33,7 @@ export default function AdminDashboardPage() {
           />
         </div>
         <Suspense>
-          <Calendar className="shadow-lg order-lg-1" lang="fa-IR" locale={faIR} />
+          <Calendar className="order-lg-1 shadow-lg" lang="fa-IR" locale={faIR} />
         </Suspense>
       </div>
     </div>
