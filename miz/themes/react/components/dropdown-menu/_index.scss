@@ -172,43 +172,38 @@ $dropdown-menu-sizes: (
   margin-inline-start: auto;
 }
 
-/* =====================================
-   7. DropdownMenuSeparator
-   خط جداکننده آیتم‌ها
-}
+// .dropdown-menu-separator {
+//   height: 1px;
+//   margin-block: 4px;
 
-.dropdown-menu-separator {
-  height: 1px;
-  margin-block: 4px;
+//   background-color: var(--border);
+// }
+// .shadow-light {
+//   box-shadow: 0px 2px 2px 0px var(--shadow);
+// }
 
-  background-color: var(--border);
-}
-.shadow-light {
-  box-shadow: 0px 2px 2px 0px var(--shadow);
-}
+// .dropdown-menu-shortcut {
+//   margin-inline-start: auto;
 
-.dropdown-menu-shortcut {
-  margin-inline-start: auto;
+//   color: var(--text-secondary);
+//   font-size: 11px;
+//   letter-spacing: 0.04em;
+// }
 
-  color: var(--text-secondary);
-  font-size: 11px;
-  letter-spacing: 0.04em;
-}
+// @each $size, $values in $dropdown-menu-sizes {
+//   @if $size != default {
+//     .dropdown-menu-content-#{$size} {
+//       min-width: map.get($values, min-width);
+//       padding: map.get($values, padding);
+//       border-radius: map.get($values, radius);
 
-@each $size, $values in $dropdown-menu-sizes {
-  @if $size != default {
-    .dropdown-menu-content-#{$size} {
-      min-width: map.get($values, min-width);
-      padding: map.get($values, padding);
-      border-radius: map.get($values, radius);
-
-      .dropdown-menu-item,
-      .dropdown-menu-checkbox-item,
-      .dropdown-menu-radio-item,
-      .dropdown-menu-sub-trigger {
-        min-height: map.get($values, item-height);
-        font-size: map.get($values, font-size);
-      }
-    }
-  }
-}
+//       .dropdown-menu-item,
+//       .dropdown-menu-checkbox-item,
+//       .dropdown-menu-radio-item,
+//       .dropdown-menu-sub-trigger {
+//         min-height: map.get($values, item-height);
+//         font-size: map.get($values, font-size);
+//       }
+//     }
+//   }
+// }
