@@ -1,7 +1,7 @@
 "use client";
 import { useState } from "react";
-import Sidebar from "@/miz/themes/react/sidebar/sidebar";
-import Header from "@/miz/themes/react/header/header";
+import Sidebar from "./components/sidebar/sidebar";
+import Header from "./components/header/header";
 
 export default function MainLayout({ children }) {
   const [theme, setTheme] = useState("light");

@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Avatar, AvatarImage } from "../avatar/avatar";
+import { Avatar, AvatarImage } from "@/miz/themes/react/avatar/avatar";
 import { IconBell, IconMoon, IconSun, IconUser, IconShieldCheck, IconLogout } from "@tabler/icons-react";
 
 import {
@@ -12,9 +12,8 @@ import {
   DropdownMenuGroup,
   DropdownMenuContent,
   DropdownMenuSeparator,
-} from "../dropdown-menu/dropdown-menu";
+} from "@/miz/themes/react/dropdown-menu/dropdown-menu";
 import Image from "next/image";
-import { Button } from "../button/button";
 
 export default function Header({ role, theme, setTheme }) {
   const [isDark, setIsDark] = useState(false);
@@ -62,17 +61,21 @@ export default function Header({ role, theme, setTheme }) {
         <DropdownMenu>
           <DropdownMenuTrigger
             render={
-              <Button className="d-flex align-items-center cursor-pointer gap-2">
+              <button className="d-flex align-items-center bg-menu-color cursor-pointer gap-2">
                 <div className="d-flex flex-column align-items-end">
                   <span className="text-color txt-size-normal">مدیر سیستم</span>
                   <span className="secondary-text-color txt-size-subtitle">مدیر کل</span>
                 </div>
                 <div className="d-flex align-items-center avatar flex-wrap gap-6">
                   <Avatar>
-                    <AvatarImage src="media/images/پروفایل.jpg" alt="" className="radius-all-full" />
+                    <AvatarImage
+                      src="/media/images/profile.jpg"
+                      alt="profile"
+                      className="radius-all-full h-100 w-100"
+                    />
                   </Avatar>
                 </div>
-              </Button>
+              </button>
             }
           />
           <DropdownMenuContent
@@ -88,7 +91,11 @@ export default function Header({ role, theme, setTheme }) {
                   </div>
                   <div className="d-flex align-items-center avatar cursor-pointer flex-wrap gap-6">
                     <Avatar className="cursor-pointer">
-                      <AvatarImage src="media/images/پروفایل.jpg" alt="" className="radius-all-full" />
+                      <AvatarImage
+                        src="/media/images/profile.jpg"
+                        alt="profile"
+                        className="radius-all-full h-100 w-100"
+                      />
                     </Avatar>
                   </div>
                 </div>
