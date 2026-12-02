@@ -10,7 +10,7 @@ import {
   InputGroupAddon,
   InputGroupText,
 } from "@/miz/themes/react/input-group/input-group";
-import { Lock, User } from "lucide-react";
+import { IconLock, IconUser } from "@tabler/icons-react";
 
 export default function LoginCard({ userData: { userName, passWord } }) {
   const form = useForm({
@@ -59,7 +59,7 @@ export default function LoginCard({ userData: { userName, passWord } }) {
                 />
                 <InputGroupAddon>
                   <InputGroupText>
-                    <User size={35} className="text-color bl-style-solid border-color bw-1 pl-3" />
+                    <IconUser size={35} className="text-color bl-style-solid border-color bw-1 pl-3" />
                   </InputGroupText>
                 </InputGroupAddon>
               </InputGroup>
@@ -82,7 +82,7 @@ export default function LoginCard({ userData: { userName, passWord } }) {
                 />
                 <InputGroupAddon>
                   <InputGroupText>
-                    <Lock size={35} className="text-color bl-style-solid border-color bw-1 pl-3" />
+                    <IconLock size={35} className="text-color bl-style-solid border-color bw-1 pl-3" />
                   </InputGroupText>
                 </InputGroupAddon>
               </InputGroup>

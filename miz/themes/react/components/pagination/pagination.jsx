@@ -1,5 +1,5 @@
 import { cn } from "cn";
-import { ChevronLeft, ChevronRight, MoreHorizontal } from "lucide-react";
+import { IconChevronLeft, IconChevronRight, IconDots } from "@tabler/icons-react";
 
 function PaginationContent({ className, ...props }) {
   return <ul data-slot="pagination-content" className={cn("pagination-content", className)} {...props} />;
@@ -29,7 +29,7 @@ function PaginationPrevious({ className, text = "", size = "default", rtl = fals
       size={size}
       {...props}
     >
-      {rtl ? <ChevronRight aria-hidden="true" /> : <ChevronLeft aria-hidden="true" />}
+      {rtl ? <IconChevronRight aria-hidden="true" /> : <IconChevronLeft aria-hidden="true" />}
       {text && <span>{text}</span>}
     </PaginationLink>
   );
@@ -39,7 +39,7 @@ function PaginationNext({ className, text = "", size = "default", rtl = false, .
   return (
     <PaginationLink aria-label="Go to next page" className={cn("pagination-next", className)} size={size} {...props}>
       {text && <span>{text}</span>}
-      {rtl ? <ChevronLeft aria-hidden="true" /> : <ChevronRight aria-hidden="true" />}
+      {rtl ? <IconChevronLeft aria-hidden="true" /> : <IconChevronRight aria-hidden="true" />}
     </PaginationLink>
   );
 }
@@ -52,7 +52,7 @@ function PaginationEllipsis({ className, ...props }) {
       className={cn("pagination-ellipsis", className)}
       {...props}
     >
-      <MoreHorizontal />
+      <IconDots />
       <span className="pagination-sr-only">More pages</span>
     </span>
   );

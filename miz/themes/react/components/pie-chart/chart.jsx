@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { TrendingUp } from "lucide-react";
+import { IconTrendingUp } from "@tabler/icons-react";
 import { Label, Pie, PieChart } from "recharts";
 
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/miz/themes/react/card/card";
@@ -73,7 +73,7 @@ export default function ChartPieDonutText() {
       <CardFooter className="donut-footer">
         <div className="donut-trend">
           Trending up by 5.2% this month
-          <TrendingUp className="donut-trend-icon" />
+          <IconTrendingUp className="donut-trend-icon" />
         </div>
 
         <div className="donut-footer-description">Showing total visitors for the last 6 months</div>
