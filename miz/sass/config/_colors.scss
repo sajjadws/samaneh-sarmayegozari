@@ -6,6 +6,7 @@ $backgrounds: (
   secondary,
   on-secondary,
   secondary-light,
+  white,
   secondary-dark,
   specific,
   button,
@@ -14,12 +15,10 @@ $backgrounds: (
   title-text,
   secondary-text,
   section-title-text,
-  border,
   divider,
   shadow,
   icon,
   menu,
-  divider,
   border,
   card,
   background,
@@ -47,25 +46,41 @@ $backgrounds: (
   unCommon,
   "transparent"
 );
+
 $colors: (
   primary-light,
   on-primary,
   on-secondary,
   icon,
   text,
+  section-title-text,
   text-hover,
   specific,
+  white,
   primary,
   secondary,
+  secondary-text,
   highlight-text,
   library-icon,
   title-text,
   button-text,
   text-fields,
   danger-regular,
-  secondary-dark
+  secondary-dark warning-regular,
+  success-regular,
+  information-regular,
+  secondary-text,
+  header-title-text,
+  title-text,
+  header-text,
+  section-title-text,
+  border,
+  icon-hover,
+  footer-text,
+  footer-link
 );
-$borders: (divider, border, primary, on-primary, secondary);
+
+$borders: (divider, border, primary, on-primary, secondary, "transparent");
 
 $light-color-palette: (
   primary: white,
@@ -78,7 +93,7 @@ $light-color-palette: (
   secondary-dark: #ffffff,
   specific: #ffffff,
   button-text: #c7a151,
-  button: #000000,
+  button: #00000000,
   library-icon: #94a3b8,
   text: #212529,
   text-hover: #d6ae61,
@@ -113,6 +128,7 @@ $light-color-palette: (
   text-fields: #ffffff,
   black: #000000,
   white: #ffffff,
+  transparent: #00000000,
   danger-regular: #d70d0d,
   disabled-regular: #b1b1b1,
   warning-regular: #ffb800,
