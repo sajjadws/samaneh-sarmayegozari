@@ -2,7 +2,14 @@
 
 import { Toast as ToastPrimitive } from "@base-ui/react/toast";
 import { cn } from "cn";
-import { CircleCheck, Info, TriangleAlert, OctagonX, LoaderCircle, X } from "lucide-react";
+import {
+  IconCircleCheck,
+  IconInfoCircle,
+  IconAlertTriangle,
+  IconAlertOctagon,
+  IconLoader2,
+  IconX,
+} from "@tabler/icons-react";
 
 const toastManager = ToastPrimitive.createToastManager();
 
@@ -78,18 +85,18 @@ function ToastClose({ className, children, ...props }) {
       className={cn("toast-close", className)}
       {...props}
     >
-      {children || <X aria-hidden="true" />}
+      {children || <IconX aria-hidden="true" />}
     </ToastPrimitive.Close>
   );
 }
 
 function ToastIcon({ type }) {
   const icons = {
-    success: CircleCheck,
-    info: Info,
-    warning: TriangleAlert,
-    error: OctagonX,
-    loading: LoaderCircle,
+    success: IconCircleCheck,
+    IconInfoCircle: IconInfoCircle,
+    warning: IconAlertTriangle,
+    error: IconAlertOctagon,
+    loading: IconLoader2,
   };
 
   const Icon = icons[type];

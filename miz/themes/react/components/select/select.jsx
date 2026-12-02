@@ -1,6 +1,6 @@
 import { Select as SelectPrimitive } from "@base-ui/react/select";
 import { cn } from "cn";
-import { Check, ChevronDown, ChevronUp } from "lucide-react";
+import { IconCheck, IconChevronDown, IconChevronUp } from "@tabler/icons-react";
 
 function Select(props) {
   return <SelectPrimitive.Root {...props} />;
@@ -16,7 +16,7 @@ function SelectTrigger({ className, size = "default", children, ...props }) {
     >
       {children}
       <SelectPrimitive.Icon className="select-icon">
-        <ChevronDown />
+        <IconChevronDown />
       </SelectPrimitive.Icon>
     </SelectPrimitive.Trigger>
   );
@@ -36,13 +36,13 @@ function SelectContent({ className, sideOffset = 4, alignItemWithTrigger = false
       >
         <SelectPrimitive.Popup data-slot="select-content" className={cn("select-content", className)} {...props}>
           <SelectPrimitive.ScrollUpArrow className="select-scroll-arrow">
-            <ChevronUp />
+            <IconChevronUp />
           </SelectPrimitive.ScrollUpArrow>
 
           <SelectPrimitive.List className="select-list">{children}</SelectPrimitive.List>
 
           <SelectPrimitive.ScrollDownArrow className="select-scroll-arrow">
-            <ChevronDown />
+            <IconChevronDown />
           </SelectPrimitive.ScrollDownArrow>
         </SelectPrimitive.Popup>
       </SelectPrimitive.Positioner>
@@ -64,7 +64,7 @@ function SelectItem({ className, children, ...props }) {
       <SelectPrimitive.ItemText className="select-item-text">{children}</SelectPrimitive.ItemText>
 
       <SelectPrimitive.ItemIndicator className="select-item-indicator">
-        <Check />
+        <IconCheck />
       </SelectPrimitive.ItemIndicator>
     </SelectPrimitive.Item>
   );

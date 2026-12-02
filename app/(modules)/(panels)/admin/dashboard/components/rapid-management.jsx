@@ -1,4 +1,3 @@
-import { ArrowLeftIcon } from "lucide-react";
 import "./rapid-management.scss";
 import {
   IconChartBar,
