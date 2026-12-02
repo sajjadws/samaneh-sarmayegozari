@@ -6,7 +6,7 @@ import {
   IconCircleCheck,
   IconInfoCircle,
   IconAlertTriangle,
-  IconOctagonX,
+  IconAlertOctagon,
   IconLoader2,
   IconX,
 } from "@tabler/icons-react";
@@ -95,7 +95,7 @@ function ToastIcon({ type }) {
     success: IconCircleCheck,
     IconInfoCircle: IconInfoCircle,
     warning: IconAlertTriangle,
-    error: IconOctagonX,
+    error: IconAlertOctagon,
     loading: IconLoader2,
   };
 
