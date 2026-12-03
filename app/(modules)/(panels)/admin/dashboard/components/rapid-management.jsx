@@ -11,7 +11,7 @@ import {
 
 export default function RapidManagementComponents() {
   return (
-    <div className="bg-card-color radius-all-normal d-flex flex-column shadow-light w-30 gap-5 p-5">
+    <div className="bg-card-color radius-all-normal d-flex flex-column shadow-light w-lg-100 w-30 gap-5 p-5">
       <span className="font-weight-medium txt-size-normal title-text-color">مدیریت سریع</span>
       <div className="d-flex flex-column gap-5">
         <div className="d-flex justify-content-space-between align-items-center shadow-light bg-section-color radius-all-normal p-3">

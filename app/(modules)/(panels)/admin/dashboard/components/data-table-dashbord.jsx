@@ -6,9 +6,9 @@ export default function DataTableDashboard({ headerTitle }) {
     <div className="d-flex flex-column bg-card-color radius-all-normal gap-4 p-4 shadow-lg">
       <div className="d-flex justify-content-space-between align-items-center">
         <h2 className="font-weight-medium txt-size-normal title-text-color">{headerTitle}</h2>
-        <a src="#" className="d-flex align-items-center gap-1">
+        <a src="#" className="d-flex align-items-center hover-button gap-1">
           <span className="txt-size-small">مشاهده همه</span>
-          <IconArrowLeft size={20} stroke={1.2} />
+          <IconArrowLeft size={20} stroke={1.2} className="IconArrowLeft" />
         </a>
       </div>
 

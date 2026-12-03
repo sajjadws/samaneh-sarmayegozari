@@ -35,8 +35,8 @@ export default function ChartPieDonutText() {
   }, []);
 
   return (
-    <Card className="shadow-light d-flex w-58 flex-row gap-12 border-none">
-      <CardContent className="d-flex flex-column w-100 gap-6">
+    <Card className="shadow-light d-flex justify-content-space-between w-lg-100 w-58 flex-row gap-12 border-none">
+      <CardContent className="d-flex flex-column w-60 gap-6">
         <span className="font-weight-medium txt-size-normal title-text-color">وضعیت طرح ها</span>
         <div className="d-flex flex-column gap-1">
           <div className="d-flex justify-content-space-between align-items-center">
@@ -86,18 +86,20 @@ export default function ChartPieDonutText() {
       <CardContent className="donut-content">
         <ChartContainer config={chartConfig} className="donut-chart-container">
           <PieChart>
-            <ChartTooltip cursor={false} content={<ChartTooltipContent hideLabel />} />
-
             <Pie data={chartData} dataKey="visitors" nameKey="browser" innerRadius={60} strokeWidth={20} stroke="">
               <Label
                 content={({ viewBox }) => {
                   if (viewBox && "cx" in viewBox && "cy" in viewBox) {
                     return (
                       <text x={viewBox.cx} y={viewBox.cy} textAnchor="middle" dominantBaseline="middle">
-                        <tspan x={viewBox.cx} y={(viewBox.cy || 0) + 24} className="donut-label">
+                        <tspan
+                          x={viewBox.cx}
+                          y={(viewBox.cy || 0) + 24}
+                          className="donut-label secondary-text-color txt-size-small"
+                        >
                           کل طرح ها
                         </tspan>
-                        <tspan x={viewBox.cx} y={viewBox.cy} className="donut-total">
+                        <tspan x={viewBox.cx} y={viewBox.cy} className="donut-total txt-size-title text-color">
                           {totalVisitors.toLocaleString()}
                         </tspan>
                       </text>

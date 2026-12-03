@@ -54026,60 +54026,23 @@ main:has(.sidebar) {
 }
 
 .donut-content {
-  width: 207px;
-  height: 207px;
-  flex: 1;
-  padding-bottom: 0
+  width: 245px;
+  height: 207px
 }
 
 .donut-chart-container {
-  width: 207px;
+  width: 245px;
   height: 207px;
-  aspect-ratio: 1/1;
-  margin-left: auto;
-  margin-right: auto
+  aspect-ratio: 1/1
 }
 
 .donut-total {
-  fill: #171717;
-  font-size: 30px;
+  fill: var(--text);
   font-weight: 700
 }
 
 .donut-label {
-  fill: #737373;
-  font-size: 12px
-}
-
-.donut-trend {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  font-weight: 500;
-  line-height: 1
-}
-
-.donut-trend-icon {
-  width: 16px;
-  height: 16px
-}
-
-.donut-footer-description {
-  color: #737373;
-  line-height: 1;
-  text-align: center
-}
-
-.donut-chart-container .recharts-wrapper {
-  margin: 0 auto
-}
-
-.donut-chart-container .recharts-sector {
-  outline: none
-}
-
-.donut-chart-container .recharts-surface {
-  outline: none
+  fill: var(--secondary-text)
 }
 
 .chart-container {

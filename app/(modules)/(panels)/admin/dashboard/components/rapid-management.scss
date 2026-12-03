@@ -2,3 +2,19 @@
   width: 32px;
   height: 32px;
 }
+
+.hover-button span {
+  transition: all 300ms linear;
+}
+
+.hover-button .IconArrowLeft {
+  transition: all 300ms linear;
+}
+
+.hover-button:hover span {
+  color: var(--primary-light);
+}
+
+.hover-button:hover .IconArrowLeft {
+  color: var(--primary-light);
+}

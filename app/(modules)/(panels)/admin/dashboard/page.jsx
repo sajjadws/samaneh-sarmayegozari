@@ -9,14 +9,14 @@ export default function AdminDashboardPage() {
   return (
     <div className="d-flex flex-column gap-6">
       <CountComponents />
-      <div className="d-flex gap-6">
-        <ActionRequired className="w-45" />
+      <div className="d-flex flex-lg-column gap-6">
+        <ActionRequired className="w-lg-100 w-45" />
         <Suspense fallback={<p>درحال بارگزاری</p>}>
-          <ChartPieDonutText />
+          <ChartPieDonutText className="w-lg-100" />
         </Suspense>
       </div>
-      <div className="d-flex w-100 gap-4">
-        <div className="d-flex flex-column w-70">
+      <div className="d-flex flex-lg-column w-100 gap-4">
+        <div className="d-flex flex-column w-lg-100 w-70">
           <div className="d-flex flex-column gap-5">
             <Suspense fallback={<p>درحال بارگزاری</p>}>
               <DataTableDashboard headerTitle={"آخرین طرح‌های ثبت شده"} />

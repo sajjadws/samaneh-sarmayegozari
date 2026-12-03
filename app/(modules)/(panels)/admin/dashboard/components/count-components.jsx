@@ -3,8 +3,8 @@ import { IconUsersGroup, IconCoins, IconClipboardCheck, IconUsers } from "@table
 
 export default function CountComponents() {
   return (
-    <div className="d-flex align-items-center bg-color w-100 gap-4">
-      <div className="wrapper-count bg-section-color radius-all-normal d-flex align-items-center justify-content-space-between w-25 px-4">
+    <div className="d-grid grid-4 grid-lg-2 grid-sm-1 bg-color w-100 gap-4">
+      <div className="wrapper-count bg-section-color radius-all-normal d-flex align-items-center justify-content-space-between w-100 px-4">
         <div className="d-flex flex-column">
           <span className="secondary-text-color txt-size-small font-weight-regular">تعداد کاربران</span>
           <span className="txt-size-title font-weight-semi-bold">260 نفر</span>
@@ -13,7 +13,7 @@ export default function CountComponents() {
           <IconUsers size={28} stroke={1.2} />
         </div>
       </div>
-      <div className="wrapper-count bg-section-color radius-all-normal d-flex align-items-center justify-content-space-between w-25 px-4">
+      <div className="wrapper-count bg-section-color radius-all-normal d-flex align-items-center justify-content-space-between w-100 px-4">
         <div className="d-flex flex-column">
           <span className="secondary-text-color txt-size-small font-weight-regular">مجموع تامین مالی</span>
           <span className="txt-size-title font-weight-semi-bold">12300000 </span>
@@ -22,7 +22,7 @@ export default function CountComponents() {
           <IconClipboardCheck size={28} stroke={1.2} />
         </div>
       </div>
-      <div className="wrapper-count bg-section-color radius-all-normal d-flex align-items-center justify-content-space-between w-25 px-4">
+      <div className="wrapper-count bg-section-color radius-all-normal d-flex align-items-center justify-content-space-between w-100 px-4">
         <div className="d-flex flex-column">
           <span className="secondary-text-color txt-size-small font-weight-regular">مجموع سرمایه گذاری</span>
           <span className="txt-size-title font-weight-semi-bold">260 </span>
@@ -31,7 +31,7 @@ export default function CountComponents() {
           <IconCoins size={28} stroke={1.2} />
         </div>
       </div>
-      <div className="wrapper-count bg-section-color radius-all-normal d-flex align-items-center justify-content-space-between w-25 px-4">
+      <div className="wrapper-count bg-section-color radius-all-normal d-flex align-items-center justify-content-space-between w-100 px-4">
         <div className="d-flex flex-column">
           <span className="secondary-text-color txt-size-small font-weight-regular">تعداد کاربران فعال</span>
           <span className="txt-size-title font-weight-semi-bold">130 کاربر</span>
