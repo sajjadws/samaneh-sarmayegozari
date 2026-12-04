@@ -2,7 +2,7 @@ export * from "./components/avatar/avatar";
 export * from "./components/badge/badge";
 export * from "./components/bubble/bubble";
 export * from "./components/button/button";
-export * from "./components/caledar/caledar";
+export * from "./components/calendar/calendar";
 export * from "./components/card/card";
 export * from "./components/checkbox/checkbox";
 export * from "./components/collapsible/collapsible";
