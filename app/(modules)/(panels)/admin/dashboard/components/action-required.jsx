@@ -10,8 +10,8 @@ import "./action-required.scss";
 
 export default function ActionRequired() {
   return (
-    <div className="bg-section-color radius-all-normal d-flex flex-column shadow-light w-40 gap-5 p-5">
-      <span className="font-weight-medium txt-size-normal text-color">موارد نیازمند اقدام</span>
+    <div className="bg-card-color radius-all-normal d-flex flex-column shadow-light w-lg-100 w-40 gap-5 p-5">
+      <span className="font-weight-medium txt-size-normal title-text-color">موارد نیازمند اقدام</span>
       <div className="d-flex flex-column gap-2">
         <div className="d-flex justify-content-space-between align-items-center">
           <div className="d-flex align-items-center gap-2">

@@ -21,9 +21,8 @@ $card-sizes: (
   padding-block: var(--card-spacing);
 
   @extend .d-flex,
-    .flex-column,
     .overflow-hidden,
-    .bg-color,
+    .bg-card-color,
     .text-color,
     .border-style-solid,
     .bw-1,

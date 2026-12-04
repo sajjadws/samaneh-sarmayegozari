@@ -43,3 +43,6 @@ next-env.d.ts
 /prisma/*
 !/prisma/schema.prisma
 !/prisma/seed.js
+
+# miz
+/public/css

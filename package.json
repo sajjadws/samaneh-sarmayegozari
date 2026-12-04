@@ -6,6 +6,8 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
+    "build-miz": "concurrently \"sass --no-source-map --style=compressed miz/_index.scss:public/css/miz.min.css\" \"node miz/pkg/miz-controller.js --build\" react",
+    "build-sass": "sass --no-source-map --style=compressed sass/style.scss:public/css/style.min.css",
     "lint": "eslint",
     "format": "prettier --write .",
     "format:check": "prettier --check ."
