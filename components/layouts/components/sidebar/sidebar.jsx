@@ -7,6 +7,7 @@ import { getSidebarItems } from "@/components/config/main-layout/sidebar";
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/miz/themes/react/collapsible/collapsible";
 import { cn } from "cn";
 import { IconMenu2, IconChevronLeft } from "@tabler/icons-react";
+import "./sidebar.scss";
 
 function isPathActive(pathname, href) {
   if (!pathname || !href) return false;

@@ -15,6 +15,8 @@ import {
 } from "@/miz/themes/react/dropdown-menu/dropdown-menu";
 import Image from "next/image";
 
+import "./header.scss";
+
 export default function Header({ role, theme, setTheme }) {
   const [isDark, setIsDark] = useState(false);
 
