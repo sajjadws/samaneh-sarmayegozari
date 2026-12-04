@@ -140,9 +140,9 @@ $dropdown-menu-sizes: (
   pointer-events: none;
   flex-shrink: 0;
 
-.dropdown-checkbox-indicator {
-  pointer-events: none;
-}
+  .dropdown-checkbox-indicator {
+    pointer-events: none;
+  }
 
   color: var(--primary);
 
@@ -170,11 +170,6 @@ $dropdown-menu-sizes: (
   width: 14px;
   height: 14px;
   margin-inline-start: auto;
-}
-
-/* =====================================
-   7. DropdownMenuSeparator
-   خط جداکننده آیتم‌ها
 }
 
 .dropdown-menu-separator {
