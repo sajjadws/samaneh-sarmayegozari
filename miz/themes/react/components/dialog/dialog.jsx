@@ -1,5 +1,7 @@
 import { Dialog as DialogPrimitive } from "@base-ui/react/dialog";
 import { cn } from "cn";
+import { IconCircleX } from "@tabler/icons-react";
+
 
 function Dialog(props) {
   return <DialogPrimitive.Root data-slot="dialog" {...props} />;
@@ -32,17 +34,7 @@ function DialogContent({ className, children, showCloseButton = true, ...props }
 
           {showCloseButton && (
             <DialogPrimitive.Close data-slot="dialog-close" aria-label="Close dialog" className="dialog-close">
-              <svg
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                aria-hidden="true"
-              >
-                <path d="M18 6 6 18M6 6l12 12" />
-              </svg>
+              <IconCircleX size={35}/>
             </DialogPrimitive.Close>
           )}
         </DialogPrimitive.Popup>
