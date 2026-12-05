@@ -19,6 +19,7 @@ export * from "./components/message/message";
 export * from "./components/pagination/pagination";
 export * from "./components/persian-date-picker/persian-date-picker";
 export * from "./components/progress/progress";
+export * from "./components/public-loader/public-loader";
 export * from "./components/radio-group/radio-group";
 export * from "./components/select/select";
 export * from "./components/separator/separator";

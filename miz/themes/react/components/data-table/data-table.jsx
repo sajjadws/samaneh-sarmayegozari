@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState, useCallback } from "react";
+import { useMemo, useCallback } from "react";
 import {
   useTable,
   tableFeatures,
@@ -18,6 +18,7 @@ import SearchTable from "@/components/search-table";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/miz/themes/react";
 import EmptyAlert from "@/components/empty-alert";
 import { cn } from "cn";
+import { PublicLoader } from "@/miz/themes/react";
 
 function checkIsArray(items, options = {}) {
   const { checkLength = false, minLength = 1, maxLength } = options;
@@ -55,11 +56,7 @@ export const DataTable = ({
   const page = pageParam;
   const perPage = perPageParam;
 
-  const [data, setData] = useState(initialData);
-
-  useEffect(() => {
-    JSON.stringify(initialData) !== JSON.stringify(data) && setData(initialData);
-  }, [initialData]);
+  const data = initialData;
 
   const features = tableFeatures({
     rowSortingFeature,
@@ -115,8 +112,6 @@ export const DataTable = ({
                 { title: "50", value: 50 },
                 { title: "100", value: 100 },
               ]}
-              initialData={initialData}
-              setData={setData}
             />
           )}
 
@@ -127,15 +122,13 @@ export const DataTable = ({
                 item={item}
                 queryTitle={item?.queryTitle}
                 options={item?.options}
-                initialData={initialData}
-                setData={setData}
               />
             ))}
         </div>
       </div>
 
       {loading ? (
-        <p>loding ...</p>
+        <PublicLoader/>
       ) : (data?.length ?? 0) > 0 ? (
         <Table>
           <TableHeader>

@@ -11,6 +11,7 @@ import {
   PaginationNext,
   PaginationPrevious,
 } from "@/miz/themes/react";
+import { cn } from "cn";
 
 export default function PaginationTable({ className, page = 1, perPage = 10, total = 0 }) {
   const lastPage = Math.ceil(Number(total) / Number(perPage));
@@ -40,7 +41,7 @@ export default function PaginationTable({ className, page = 1, perPage = 10, tot
   }
 
   return (
-    <Pagination className={utils.cn(className)}>
+    <Pagination className={cn(className)}>
       <PaginationContent>
         {page > 1 && (
           <>
