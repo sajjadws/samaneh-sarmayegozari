@@ -9,7 +9,7 @@ export default function DetailsTickets() {
       <PageHeader title="جزئیات تیکت" description="مشاهده پیام ها و مدیریت درخواست کاربران" />
       <div className="d-flex flex-column gap-4">
         <TicketTitle />
-        <div className="d-flex gap-4">
+        <div className="d-flex flex-lg-column-reverse gap-4">
           <TicketMessage />
           <TicketInfo />
         </div>

@@ -1,4 +1,5 @@
 import { Badge } from "@/miz/themes/react/badge/badge";
+import { IconCircleDot } from "@tabler/icons-react";
 
 export default function TicketTitle() {
   return (
@@ -8,6 +9,7 @@ export default function TicketTitle() {
         <span className="txt-size-normal secondary-text-color">شناسه تیکت: TK-001</span>
       </div>
       <Badge className="radius-all-full bg-warning-regular-color" variant="secondary">
+        <IconCircleDot />
         درحال بررسی
       </Badge>
     </div>

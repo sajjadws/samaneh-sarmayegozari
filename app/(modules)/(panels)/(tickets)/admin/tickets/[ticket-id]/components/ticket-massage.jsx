@@ -6,7 +6,7 @@ import "./ticket-massage.scss";
 
 export default function TicketMessage() {
   return (
-    <div className="bg-card-color radius-all-small shadow-light d-flex flex-column w-75 gap-6 p-5">
+    <div className="bg-card-color radius-all-small shadow-light d-flex flex-column w-lg-100 w-75 gap-6 p-5">
       <div className="d-flex flex-column gap-1">
         <h2 className="title-text-color txt-size-mid-title font-weight-bold">گفت‌وگو و پاسخ</h2>
         <Separator />
