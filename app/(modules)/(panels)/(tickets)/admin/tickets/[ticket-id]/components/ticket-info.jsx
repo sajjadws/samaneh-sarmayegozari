@@ -18,7 +18,7 @@ const items = [
 export default function TicketInfo() {
   return (
     <Card className="font-weight-bold d-flex flex-column shadow-light h-fit-content w-25 gap-4 border-none p-5">
-      <div className="bw-1 border-color bb-style-solid p-0 pb-3">
+      <div className="bw-1 border-color bb-style-solid p-0 pb-2">
         <CardTitle className="primary-color txt-size-mid-title font-weight-bold">اطلاعات تیکت</CardTitle>
       </div>
 
