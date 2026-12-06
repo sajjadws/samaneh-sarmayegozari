@@ -46,18 +46,10 @@ $btn-sizes: (
     padding-block: calc(map.get($conf-paddings, "factor") * 2) + "#{map.get($conf-paddings, "unit")}",
     padding-inline: calc(map.get($conf-paddings, "factor") * 4) + "#{map.get($conf-paddings, "unit")}",
   ),
-  xs: (
-    padding-block: calc(map.get($conf-paddings, "factor") * 2) + "#{map.get($conf-paddings, "unit")}",
-    padding-inline: calc(map.get($conf-paddings, "factor") * 2) + "#{map.get($conf-paddings, "unit")}",
-  ),
   sm: (
     padding-block: calc(map.get($conf-paddings, "factor") * 1) + "#{map.get($conf-paddings, "unit")}",
-    padding-inline: calc(map.get($conf-paddings, "factor") * 3) + "#{map.get($conf-paddings, "unit")}",
-  ),
-  lg: (
-    padding-block: calc(map.get($conf-paddings, "factor") * 4) + "#{map.get($conf-paddings, "unit")}",
-    padding-inline: calc(map.get($conf-paddings, "factor") * 8) + "#{map.get($conf-paddings, "unit")}",
-    font-size: get-font-size("title"),
+    padding-inline: calc(map.get($conf-paddings, "factor") * 2) + "#{map.get($conf-paddings, "unit")}",
+    font-size: map.get(map.get($conf-font-size, "sizes"), "small"),
   ),
   icon: (
     width: 40px,

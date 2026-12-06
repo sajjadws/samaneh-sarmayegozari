@@ -39,6 +39,31 @@ $badge: (
     color: var(--primary),
     background-hover: transparent,
   ),
+  success: (
+    background: var(--success-regular),
+    color: var(--white),
+    background-hover: color-mix(in srgb, var(--success-regular) 100%, black 20%),
+  ),
+  warning: (
+    background: var(--warning-regular),
+    color: var(--white),
+    background-hover: color-mix(in srgb, var(--warning-regular) 100%, black 20%),
+  ),
+  danger: (
+    background: var(--danger-regular),
+    color: var(--white),
+    background-hover: color-mix(in srgb, var(--danger-regular) 100%, black 20%),
+  ),
+  information: (
+    background: var(--information-regular),
+    color: var(--white),
+    background-hover: color-mix(in srgb, var(--information-regular) 100%, black 20%),
+  ),
+  disabled: (
+    background: var(--disabled-regular),
+    color: var(--white),
+    background-hover: color-mix(in srgb, var(--disabled-regular) 100%, black 20%),
+  ),
 );
 
 .badge {
