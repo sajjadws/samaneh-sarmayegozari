@@ -1,0 +1,13 @@
+.wrapper-feild {
+  height: 45px;
+}
+
+.feild-send-massage {
+  background-color: var(--fields) !important;
+  padding-top: 0px;
+  padding-bottom: 0px;
+}
+
+.feild-send-massage:focus-visible {
+  border: none !important;
+}

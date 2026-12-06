@@ -39,6 +39,11 @@ $btn: (
     color: var(--primary),
     background-hover: transparent,
   ),
+  sendMassage: (
+    background: var(--success-light),
+    color: var(--success-regular),
+    background-hover: var(--success-light),
+  ),
 );
 
 $btn-sizes: (
