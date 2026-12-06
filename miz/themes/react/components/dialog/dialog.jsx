@@ -34,7 +34,7 @@ function DialogContent({ className, children, showCloseButton = true, ...props }
 
           {showCloseButton && (
             <DialogPrimitive.Close data-slot="dialog-close" aria-label="Close dialog" className="dialog-close">
-              <IconCircleX size={35}/>
+              <IconCircleX size={35} />
             </DialogPrimitive.Close>
           )}
         </DialogPrimitive.Popup>

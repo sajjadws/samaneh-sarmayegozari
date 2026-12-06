@@ -3,6 +3,7 @@
 import LoginCard from "./components/login-card";
 import { useState } from "react";
 import "./_style.scss";
+import DeleteConfirmModal from "@/miz/themes/react/delete-modal/delete-modal";
 import Modal from "@/miz/themes/react/modal/modal";
 
 export default function LoginAdminPage() {
