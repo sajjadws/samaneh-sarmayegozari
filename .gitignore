@@ -28,7 +28,7 @@ yarn-debug.log*
 yarn-error.log*
 .pnpm-debug.log*
 
-# env files (can opt-in for committing if needed)
+# env files
 # .env*
 
 # vercel
@@ -44,13 +44,7 @@ next-env.d.ts
 !/prisma/schema.prisma
 !/prisma/seed.js
 
-# packages
-/package-lock.json
-
-# public
-/public/css/*
-/public/modules/*
-
 # miz
+/public/css
 /public/css/miz.min.css
 /public/css/style.min.css

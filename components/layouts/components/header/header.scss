@@ -1,0 +1,43 @@
+.theme {
+  width: 32px;
+  height: 32px;
+  border: 1px solid var(--secondary);
+  background-color: #ffffff;
+}
+
+.theme-icon {
+  width: 22px;
+  height: 22px;
+}
+
+.header {
+  height: 71px;
+  border-bottom: 1px solid var(--border);
+}
+
+.avatar {
+  width: 32px;
+  height: 32px;
+}
+
+.dropdown-content {
+  width: 160px;
+}
+
+.dropdown-content,
+.dropdown-submenu-content {
+  transform-origin: top center;
+  animation: dropdown-slide-down 250ms linear;
+}
+
+@keyframes dropdown-slide-down {
+  from {
+    opacity: 0;
+    transform: translateY(-50px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(5);
+  }
+}

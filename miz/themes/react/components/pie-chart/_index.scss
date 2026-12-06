@@ -1,0 +1,31 @@
+@use "../../config/_component" as *;
+@use "../../../../sass/config/_dims" as *;
+@use "../../../../sass/config/_typography" as *;
+@use "../../../../sass/kernel" as *;
+@use "../../config" as *;
+@use "sass:map";
+
+.circle-guide {
+  width: 12px;
+  height: 12px;
+}
+
+.donut-content {
+  width: 245px;
+  height: 207px;
+}
+
+.donut-chart-container {
+  width: 245px;
+  height: 207px;
+  aspect-ratio: 1 / 1;
+}
+
+.donut-total {
+  fill: var(--text);
+  font-weight: 700;
+}
+
+.donut-label {
+  fill: var(--secondary-text);
+}
