@@ -3,7 +3,7 @@ import Link from "next/link";
 
 export default function CellActions() {
   return (
-    <Link href="/admin/tickets/[ticket-id]">
+    <Link href="">
       <Button size="" variant="default" className="txt-size-small radius-all-small px-2 py-2">
         مشاهده جزئیات
       </Button>
