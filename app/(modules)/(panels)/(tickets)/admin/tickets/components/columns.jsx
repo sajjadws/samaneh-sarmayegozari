@@ -4,12 +4,6 @@ import { Badge } from "@/miz/themes/react";
 
 const columnHelper = createColumnHelper();
 
-const statusLabels = {
-  PENDING: "در انتظار تأیید",
-  APPROVED: "تأیید شده",
-  REJECTED: "رد شده",
-};
-
 export const columns = columnHelper.columns([
   columnHelper.accessor("firstName", {
     header: "شناسه",
@@ -27,15 +21,9 @@ export const columns = columnHelper.columns([
   }),
   columnHelper.accessor("status", {
     header: "وضعیت",
-    cell: ({ getValue }) => {
-      const status = getValue();
+    cell: () => {
       return (
-        <Badge
-          variant="secondary"
-          statusLabels={statusLabels}
-          status={getValue()}
-          className="on-primary-color radius-all-full"
-        >
+        <Badge variant="secondary" className="on-primary-color radius-all-full">
           درحال بررسی
         </Badge>
       );
