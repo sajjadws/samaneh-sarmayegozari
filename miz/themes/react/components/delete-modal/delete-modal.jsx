@@ -30,13 +30,7 @@ export default function DeleteModal({
   };
 
   return (
-    <Modal
-      open={open}
-      onOpenChange={close}
-      showHeader={showHeader}
-      showCloseButton={showCloseButton}
-      hasContent={hasContent}
-    >
+    <Modal open={open} close={close} showHeader={showHeader} showCloseButton={showCloseButton} hasContent={hasContent}>
       <div className="delete-modal" dir="rtl">
         <div className="delete-icon">
           <IconTrash size={42} stroke={1.7} />
