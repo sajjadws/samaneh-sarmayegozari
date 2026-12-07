@@ -1,3 +1,4 @@
+@use "../../../../sass/config/_responsive" as *;
 @use "../../../../sass/config/_typography" as *;
 @use "../../../../sass/kernel" as *;
 @use "../../config" as *;
@@ -7,37 +8,58 @@
 $badge-transition: 150ms ease;
 $badge-icon-size: 12px;
 
-$badge: (
-  default: (
-    background: var(--primary),
-    color: var(--on-primary),
-    background-hover: color-mix(in srgb, var(--primary) 90%, transparent),
+$badge-varient: (
+  success: (
+    background: var(--success-regular),
+    color: var(--white),
   ),
-  secondary: (
-    background: var(--secondary),
-    color: var(--on-secondary),
-    background-hover: color-mix(in srgb, var(--secondary) 85%, transparent),
+  warning: (
+    background: var(--warning-regular),
+    color: var(--white),
   ),
-  destructive: (
+  danger: (
     background: var(--danger-regular),
     color: var(--white),
-    background-hover: color-mix(in srgb, var(--danger-regular) 90%, transparent),
   ),
-  outline: (
-    background: transparent,
-    color: var(--text),
-    border: var(--border),
-    background-hover: var(--background),
+  information: (
+    background: var(--information-regular),
+    color: var(--white),
   ),
-  ghost: (
-    background: transparent,
-    color: var(--text),
-    background-hover: var(--background),
+  disabled: (
+    background: var(--disabled-regular),
+    color: var(--white),
   ),
-  link: (
-    background: transparent,
-    color: var(--primary),
-    background-hover: transparent,
+);
+
+$badge-sizes: (
+  default: (
+    padding-block: calc(map.get($conf-paddings, "factor") * 1) + "#{map.get($conf-paddings, "unit")}",
+    padding-inline: calc(map.get($conf-paddings, "factor") * 2) + "#{map.get($conf-paddings, "unit")}",
+    font-size: map.get(map.get($conf-font-size, "sizes"), "small"),
+  ),
+  lg: (
+    padding-block: calc(map.get($conf-paddings, "factor") * 1) + "#{map.get($conf-paddings, "unit")}",
+    padding-inline: calc(map.get($conf-paddings, "factor") * 3) + "#{map.get($conf-paddings, "unit")}",
+  ),
+  icon: (
+    width: 40px,
+    height: 40px,
+    padding: 0,
+  ),
+  icon-xs: (
+    width: 28px,
+    height: 28px,
+    padding: 0,
+  ),
+  icon-sm: (
+    width: 32px,
+    height: 32px,
+    padding: 0,
+  ),
+  icon-lg: (
+    width: 44px,
+    height: 44px,
+    padding: 0,
   ),
   success: (
     background: var(--success-regular),
@@ -110,7 +132,7 @@ $badge: (
   }
 }
 
-@each $variant, $properties in $badge {
+@each $variant, $properties in $badge-varient {
   $background: map.get($properties, background);
   $color: map.get($properties, color);
   $border: map.get($properties, border);
@@ -132,11 +154,10 @@ $badge: (
   }
 }
 
-.badge-link {
-  text-underline-offset: 4px;
-  @extend .pis-0, .pie-0;
-
-  &:where(a):hover {
-    @extend .#{$conf-font-prefix}-decoration-underline;
+@each $size, $properties in $badge-sizes {
+  .badge-size-#{$size} {
+    @each $property, $value in $properties {
+      #{$property}: #{$value};
+    }
   }
 }
