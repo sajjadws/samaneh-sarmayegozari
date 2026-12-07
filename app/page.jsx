@@ -9,6 +9,9 @@ import DeleteModal from "@/miz/themes/react/delete-modal/delete-modal";
 export default function HomePage() {
   const [isOpen, setIsOpen] = useState(false);
   const [openDelete, setOpenDelete] = useState(false);
+  const deleteUser = async (id) => {
+    console.log("deleteeeeeeeee");
+  };
 
   return (
     <div>
@@ -38,7 +41,7 @@ export default function HomePage() {
 
       <Button onClick={() => setOpenDelete(true)}>مودال حذف</Button>
 
-      <DeleteModal open={openDelete} close={setOpenDelete} title="کاربر جدید">
+      <DeleteModal open={openDelete} close={setOpenDelete} deleteFunction={deleteUser} title="کاربر جدید">
         <p>این محتوای اختصاصی Modal است.</p>
       </DeleteModal>
     </div>

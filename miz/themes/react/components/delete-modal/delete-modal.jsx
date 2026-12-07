@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { IconTrash } from "@tabler/icons-react";
+import { PublicLoader } from "../public-loader/public-loader";
 
 import Modal from "../modal/modal";
 
@@ -21,7 +22,7 @@ export default function DeleteModal({
     try {
       setLoading(true);
       await deleteFunction(id);
-      onOpenChange(false);
+      close(false);
     } catch (error) {
       console.error("خطا در حذف:", error);
     } finally {
