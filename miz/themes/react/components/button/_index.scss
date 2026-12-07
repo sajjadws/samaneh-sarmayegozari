@@ -7,37 +7,72 @@
 $btn-transition: 150ms ease;
 $btn-icon-size: 16px;
 
-$btn: (
+$btn-varient: (
   default: (
     background: var(--primary),
     color: var(--on-primary),
-    background-hover: color-mix(in srgb, var(--primary) 90%, transparent),
+    background-hover: var(--primary-light),
+    color-hover: var(--primary),
+    border-color-hover: var(--primary),
+  ),
+  outline: (
+    background: var(--primary-light),
+    color: var(--primary),
+    border-color: var(--primary),
+    background-hover: var(--primary),
+    color-hover: var(--on-primary),
   ),
   secondary: (
     background: var(--secondary),
     color: var(--on-secondary),
-    background-hover: color-mix(in srgb, var(--secondary) 85%, transparent),
+    background-hover: var(--secondary-light),
+    color-hover: var(--secondary),
+    border-color-hover: var(--secondary),
   ),
-  destructive: (
-    background: var(--danger-regular),
-    color: var(--white),
-    background-hover: color-mix(in srgb, var(--danger-regular) 90%, transparent),
-  ),
-  outline: (
-    background: var(--background),
-    color: var(--text),
-    border: var(--border),
-    background-hover: var(--secondary),
+  disabled: (
+    background: var(--disabled-regular),
+    color: var(--disabled-light),
+    border-color-hover: var(--disabled-dark),
   ),
   ghost: (
-    background: transparent,
-    color: var(--text),
-    background-hover: var(--secondary),
-  ),
-  link: (
-    background: transparent,
     color: var(--primary),
-    background-hover: transparent,
+    background: transparent,
+  ),
+  ghost-secondary: (
+    color: var(--secondary),
+    background: transparent,
+  ),
+  ghost-disabled: (
+    color: var(--disabled-dark),
+    background: transparent,
+  ),
+  danger: (
+    background: var(--danger-regular),
+    color: var(--danger-light),
+    background-hover: var(--danger-light),
+    color-hover: var(--danger-regular),
+    border-color-hover: var(--danger-regular),
+  ),
+  warning: (
+    background: var(--warning-regular),
+    color: var(--warning-light),
+    background-hover: var(--warning-light),
+    color-hover: var(--warning-regular),
+    border-color-hover: var(--warning-regular),
+  ),
+  success: (
+    background: var(--success-regular),
+    color: var(--success-light),
+    background-hover: var(--success-light),
+    color-hover: var(--success-regular),
+    border-color-hover: var(--success-regular),
+  ),
+  information: (
+    background: var(--information-regular),
+    color: var(--information-light),
+    background-hover: var(--information-light),
+    color-hover: var(--information-regular),
+    border-color-hover: var(--information-regular),
   ),
   sendMassage: (
     background: var(--success-light),
@@ -51,18 +86,10 @@ $btn-sizes: (
     padding-block: calc(map.get($conf-paddings, "factor") * 2) + "#{map.get($conf-paddings, "unit")}",
     padding-inline: calc(map.get($conf-paddings, "factor") * 4) + "#{map.get($conf-paddings, "unit")}",
   ),
-  xs: (
-    padding-block: calc(map.get($conf-paddings, "factor") * 2) + "#{map.get($conf-paddings, "unit")}",
-    padding-inline: calc(map.get($conf-paddings, "factor") * 2) + "#{map.get($conf-paddings, "unit")}",
-  ),
   sm: (
     padding-block: calc(map.get($conf-paddings, "factor") * 1) + "#{map.get($conf-paddings, "unit")}",
-    padding-inline: calc(map.get($conf-paddings, "factor") * 3) + "#{map.get($conf-paddings, "unit")}",
-  ),
-  lg: (
-    padding-block: calc(map.get($conf-paddings, "factor") * 4) + "#{map.get($conf-paddings, "unit")}",
-    padding-inline: calc(map.get($conf-paddings, "factor") * 8) + "#{map.get($conf-paddings, "unit")}",
-    font-size: get-font-size("title"),
+    padding-inline: calc(map.get($conf-paddings, "factor") * 2) + "#{map.get($conf-paddings, "unit")}",
+    font-size: map.get(map.get($conf-font-size, "sizes"), "small"),
   ),
   icon: (
     width: 40px,
@@ -100,7 +127,7 @@ $btn-sizes: (
 
   @extend .font-weight-medium,
     .txt-size-normal,
-    .radius-all-normal,
+    .radius-all-small,
     .txt-white-space-nowrap,
     .gap-2,
     .d-inline-flex,
@@ -136,31 +163,35 @@ $btn-sizes: (
     padding-inline-end: 12px;
   }
 }
-@each $variant, $properties in $btn {
+@each $variant, $properties in $btn-varient {
   $background: map.get($properties, background);
   $color: map.get($properties, color);
-  $border: map.get($properties, border);
+  $border-color: map.get($properties, border-color);
   $background-hover: map.get($properties, background-hover);
+  $color-hover: map.get($properties, color-hover);
+  $border-color-hover: map.get($properties, border-color-hover);
 
   .btn-#{$variant} {
     background-color: $background;
     color: $color;
 
-    @if $border {
-      border-color: $border;
+    @if $border-color {
+      border-color: $border-color;
+    }
+
+    @if $variant == "disabled" {
+      cursor: not-allowed;
     }
 
     &:where(:not(:disabled):not([aria-disabled="true"])):hover {
       @if $background-hover {
         background-color: $background-hover;
       }
-
-      @if $variant ==outline or $variant ==ghost {
-        color: var(--on-secondary);
+      @if $border-color-hover {
+        border-color: $border-color-hover;
       }
-
-      @if $variant ==link {
-        text-decoration: underline;
+      @if $color-hover {
+        color: $color-hover;
       }
     }
   }
@@ -171,9 +202,4 @@ $btn-sizes: (
       #{$property}: #{$value};
     }
   }
-}
-.btn-link {
-  @extend .pis-0, .pie-0;
-
-  text-underline-offset: 4px;
 }

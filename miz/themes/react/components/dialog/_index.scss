@@ -3,7 +3,7 @@
 @use "../../config" as *;
 @use "sass:map";
 
-$dialog-transition: 180ms ease;
+$dialog-transition: 200ms ease;
 
 $dialog-sizes: (
   sm: 400px,
@@ -11,6 +11,7 @@ $dialog-sizes: (
   lg: 640px,
   xl: 768px,
 );
+
 
 .dialog-overlay {
   position: fixed;
@@ -59,14 +60,14 @@ $dialog-sizes: (
   padding: 24px;
 
   border: 1px solid var(--border);
-  border-radius: 12px;
-
   background-color: var(--background);
   color: var(--text);
 
   box-shadow: 0 12px 40px rgb(0 0 0 / 16%);
 
   outline: none;
+
+  @extend .radius-all-normal ;
 
   &[data-open] {
     animation: dialog-content-in $dialog-transition;
@@ -79,6 +80,8 @@ $dialog-sizes: (
   &[data-nested-dialog-open] {
     transform: scale(0.98);
   }
+
+
 }
 
 @each $size, $width in $dialog-sizes {
@@ -89,16 +92,12 @@ $dialog-sizes: (
 
 .dialog-close {
   position: absolute;
-  inset-block-start: 12px;
-  inset-inline-end: 12px;
+  inset-block-start: 15px;
+  inset-inline-end: 15px;
 
   display: inline-flex;
   align-items: center;
   justify-content: center;
-
-  width: 32px;
-  height: 32px;
-  padding: 0;
 
   border: 0;
   border-radius: 6px;
@@ -112,20 +111,8 @@ $dialog-sizes: (
     color $dialog-transition,
     background-color $dialog-transition;
 
-  &:hover {
-    background-color: var(--secondary);
-    color: var(--text);
-  }
-
-  &:focus-visible {
-    outline: none;
-    box-shadow: 0 0 0 3px color-mix(in srgb, var(--primary) 25%, transparent);
-  }
-
   & > svg {
-    width: 16px;
-    height: 16px;
-    pointer-events: none;
+    color: var(--primary);
   }
 }
 
@@ -138,17 +125,11 @@ $dialog-sizes: (
 }
 
 .dialog-title {
-  @extend .font-weight-semi-bold;
-
-  font-size: 18px;
-  line-height: 1.4;
+  @extend .font-weight-semi-bold , .primary-color ;
 }
 
 .dialog-description {
-  color: var(--text-secondary, var(--text));
-
-  font-size: 14px;
-  line-height: 1.6;
+  @extend .font-weight-semi-bold ;
 }
 
 .dialog-footer {
@@ -156,17 +137,9 @@ $dialog-sizes: (
   align-items: center;
   justify-content: flex-end;
   flex-wrap: wrap;
-  gap: 8px;
-
-  margin-inline: -24px;
-  margin-block-end: -24px;
-  padding: 16px 24px;
-
-  border-block-start: 1px solid var(--border);
   border-end-start-radius: inherit;
   border-end-end-radius: inherit;
 
-  background-color: var(--secondary);
 }
 
 .dialog-footer-close {
@@ -177,7 +150,6 @@ $dialog-sizes: (
   min-height: 36px;
   padding-inline: 12px;
 
-  border: 1px solid var(--border);
   border-radius: 6px;
 
   background-color: var(--background);
