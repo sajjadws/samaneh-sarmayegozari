@@ -13,7 +13,7 @@ export default function HomePage() {
   return (
     <div>
       <Button>
-        <Link href={"/admin/login"}>لاگین ادمین</Link>
+        <Link href={"/auth/admin/login"}>لاگین ادمین</Link>
       </Button>
       <Button>
         <Link href={"/admin/dashboard"}>داشبورد ادمین</Link>
