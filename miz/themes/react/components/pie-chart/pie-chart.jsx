@@ -29,7 +29,7 @@ const chartConfig = {
   otherr: { label: "موفق", color: "var(--danger-regular)" },
 };
 
-export default function ChartPieDonutText() {
+export function ChartPieDonutText() {
   const totalVisitors = React.useMemo(() => {
     return chartData.reduce((acc, curr) => acc + curr.visitors, 0);
   }, []);

@@ -10,7 +10,7 @@ import {
   DialogClose,
 } from "@/miz/themes/react/dialog/dialog";
 
-function Modal({
+export function Modal({
   title,
   description,
   open,
@@ -60,5 +60,3 @@ function Modal({
     </Dialog>
   );
 }
-
-export default Modal;
