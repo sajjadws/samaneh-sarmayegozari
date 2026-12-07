@@ -1,14 +1,4 @@
-import { IconCircleX } from "@tabler/icons-react";
-
-import {
-  Dialog,
-  DialogTrigger,
-  DialogContent,
-  DialogHeader,
-  DialogTitle,
-  DialogDescription,
-  DialogClose,
-} from "@/miz/themes/react/dialog/dialog";
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from "@/miz/themes/react/dialog/dialog";
 
 function Modal({
   title,
@@ -16,44 +6,28 @@ function Modal({
   open,
   close,
   children,
-  trigger,
   hasContent = true,
   showCloseButton = true,
+  showHeader = true,
 }) {
-
   const EmptyState = () => {
-    return <p>هیچ موردی یافت نشد.</p>
-  }
+    return <p>هیچ موردی یافت نشد.</p>;
+  };
 
   const DefaultState = () => {
     return (
-
       <DialogHeader>
-        <DialogTitle>
-          {title}
-        </DialogTitle>
+        <DialogTitle>{title}</DialogTitle>
 
-        {description && (
-          <DialogDescription>
-            {description}
-          </DialogDescription>
-        )}
+        {description && <DialogDescription>{description}</DialogDescription>}
       </DialogHeader>
     );
-  }
-
+  };
 
   return (
-    <Dialog open={open} onOpenChange={close}>
-
-      <DialogContent>
-
-
-        {hasContent ? (
-          <DefaultState title={title} description={description} />
-        ) : (
-          <EmptyState />
-        )}
+    <Dialog open={open} onOpenChange={close} showHeader={false}>
+      <DialogContent showCloseButton={showCloseButton}>
+        {showHeader && (hasContent ? <DefaultState /> : <EmptyState />)}
 
         {children}
       </DialogContent>
