@@ -3,9 +3,7 @@
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Controller, useForm } from "react-hook-form";
 import { Field, FieldError, FieldGroup, FieldLabel } from "@/miz/themes/react/field/field";
-import { Button } from "@/miz/themes/react/button/button";
-import { toast } from "@/miz/themes/react/toast/toast";
-import { loginSchema } from "../actions/auth";
+import { loginSchema } from "../validation/user-login-schema";
 import {
   InputGroup,
   InputGroupInput,
@@ -15,33 +13,20 @@ import {
 import { IconDeviceMobile, IconLock } from "@tabler/icons-react";
 import { Checkbox } from "@/miz/themes/react/checkbox/checkbox";
 import Link from "next/link";
+import SubmitButton from "@/miz/themes/react/submit-button/submit-button";
 
-export default function LoginCard({ userData: { userName, passWord } }) {
+export default function LoginCard() {
   const form = useForm({
     resolver: zodResolver(loginSchema),
     defaultValues: {
       phoneNumber: "",
-      passWord,
+      password: "",
     },
     mode: "onChange",
   });
 
-  async function onSubmit(values) {
-    const res = await sendVerifyCode(values);
-
-    if (res?.ok) {
-      toast.add({
-        title: res?.message,
-      });
-    }
-  }
-
   return (
-    <form
-      className="d-flex flex-column txt-align-center w-100 gap-8"
-      id="form-rhf-input"
-      onSubmit={form.handleSubmit(onSubmit)}
-    >
+    <form className="d-flex flex-column txt-align-center w-100 gap-8" id="form-rhf-input">
       <div className="d-flex flex-column align-items-center justify-content-center gap-2">
         <h1 className="txt-size-big-title primary-color font-weight-bold txt-wrap-nowrap">ورور به حساب کاربری</h1>
         <p className="txt-size-normal text-color font-weight-medium">
@@ -72,7 +57,7 @@ export default function LoginCard({ userData: { userName, passWord } }) {
           )}
         />
         <Controller
-          name="passWord"
+          name="password"
           control={form.control}
           render={({ field, fieldState }) => (
             <Field className="d-flex flex-column gap-6">
@@ -106,9 +91,7 @@ export default function LoginCard({ userData: { userName, passWord } }) {
             من را به خاطر بسپار.
           </FieldLabel>
         </Field>
-        <Button type="submit" className="txt-size-normal py-5">
-          ورود
-        </Button>
+        <SubmitButton title="ورود" className="txt-size-normal py-5" />
         <div className="text-center">
           <Link href="/auth/forgot-password" className="txt-size-subtitle secondary-color">
             رمز عبور خود را فراموش کرده اید؟

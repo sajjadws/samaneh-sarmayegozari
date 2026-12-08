@@ -12,7 +12,7 @@ export default function UserLogin() {
   const [isDark, setIsDark] = useState(false);
   const [userData, setUserData] = useState({
     phoneNumber: "",
-    passWord: "",
+    password: "",
   });
 
   return (
