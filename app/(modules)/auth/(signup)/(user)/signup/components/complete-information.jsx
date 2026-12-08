@@ -2,10 +2,9 @@
 
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Controller, useForm } from "react-hook-form";
-import { Field, FieldError, FieldGroup, FieldLabel } from "@/miz/themes/react/field/field";
-import { Button } from "@/miz/themes/react/button/button";
+import { Field, FieldError, FieldGroup } from "@/miz/themes/react/field/field";
 import { toast } from "@/miz/themes/react/toast/toast";
-import { registerSchema } from "../actions/auth";
+import { CompleteInfoSchema } from "../validations/complete-info-schema.js";
 import {
   InputGroup,
   InputGroupInput,
@@ -13,10 +12,11 @@ import {
   InputGroupText,
 } from "@/miz/themes/react/input-group/input-group";
 import { IconUser, IconUserCircle, IconListCheck, IconDeviceMobile, IconLock } from "@tabler/icons-react";
+import SubmitButton from "@/miz/themes/react/submit-button/submit-button.jsx";
 
 export default function CompleteInformation() {
   const form = useForm({
-    resolver: zodResolver(registerSchema),
+    resolver: zodResolver(CompleteInfoSchema),
     defaultValues: {
       firstName: "",
       lastName: "",
@@ -158,9 +158,7 @@ export default function CompleteInformation() {
             </Field>
           )}
         />
-        <Button type="submit" className="txt-size-normal py-5">
-          ایجاد حساب
-        </Button>
+        <SubmitButton title="ایجاد حساب" className="txt-size-normal py-5" />
       </FieldGroup>
     </form>
   );

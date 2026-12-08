@@ -2,18 +2,17 @@
 
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Controller, useForm } from "react-hook-form";
-import { Field, FieldError, FieldGroup, FieldLabel } from "@/miz/themes/react/field/field";
-import { Button } from "@/miz/themes/react/button/button";
-import { toast } from "@/miz/themes/react/toast/toast";
-import { SignupSchema } from "../actions/auth";
+import { Field, FieldError, FieldGroup } from "@/miz/themes/react/field/field";
+import { SignupSchema } from "../validations/signup-schema";
 import {
   InputGroup,
   InputGroupInput,
   InputGroupAddon,
   InputGroupText,
 } from "@/miz/themes/react/input-group/input-group";
-import { IconDeviceMobile, IconLock } from "@tabler/icons-react";
+import { IconDeviceMobile } from "@tabler/icons-react";
 import Link from "next/link";
+import SubmitButton from "@/miz/themes/react/submit-button/submit-button";
 
 export default function SignUpCard({ setStep }) {
   const form = useForm({
@@ -64,15 +63,13 @@ export default function SignUpCard({ setStep }) {
             </Field>
           )}
         />
-        <Button
-          type="submit"
+        <SubmitButton
+          title=" ارسال کد تایید"
           onClick={() => {
             setStep(1);
           }}
           className="txt-size-normal py-5"
-        >
-          ارسال کد تایید
-        </Button>
+        />
         <div className="text-center">
           <span className="txt-size-normal text-color font-weight-medium">حساب کاربری ندارید؟</span>
           <Link href="" className="txt-size-normal secondary-color font-weight-medium">

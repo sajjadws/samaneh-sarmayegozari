@@ -2,10 +2,8 @@
 
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Controller, useForm } from "react-hook-form";
-import { Field, FieldError, FieldGroup, FieldLabel } from "@/miz/themes/react/field/field";
-import { Button } from "@/miz/themes/react/button/button";
-import { toast } from "@/miz/themes/react/toast/toast";
-import { VerificationSchema } from "../actions/auth";
+import { Field, FieldError, FieldGroup } from "@/miz/themes/react/field/field";
+import { VerificationSchema } from "../validations/verification-schema";
 import {
   InputGroup,
   InputGroupInput,
@@ -14,6 +12,7 @@ import {
 } from "@/miz/themes/react/input-group/input-group";
 import { IconCircleCheck } from "@tabler/icons-react";
 import Link from "next/link";
+import SubmitButton from "@/miz/themes/react/submit-button/submit-button";
 
 export default function NumberVerification({ setStep }) {
   const form = useForm({
@@ -62,9 +61,7 @@ export default function NumberVerification({ setStep }) {
             </Field>
           )}
         />
-        <Button type="submit" className="txt-size-normal py-5">
-          تایید
-        </Button>
+        <SubmitButton title="تایید" className="txt-size-normal py-5" />
         <div className="text-center">
           <span className="txt-size-normal text-color font-weight-medium">کدی دریافت نکرده اید؟</span>
           <Link href="" className="txt-size-normal secondary-color font-weight-medium">

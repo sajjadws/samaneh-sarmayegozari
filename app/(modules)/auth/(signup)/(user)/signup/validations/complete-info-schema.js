@@ -19,22 +19,7 @@ const isValidNationalCode = (code) => {
   return remainder < 2 ? check === remainder : check === 11 - remainder;
 };
 
-export const SignupSchema = z.object({
-  phoneNumber: z
-    .string()
-    .min(1, "شماره موبایل را وارد کنید")
-    .regex(/^09\d{9}$/, "شماره موبایل معتبر نیست"),
-});
-
-export const VerificationSchema = z.object({
-  code: z
-    .string()
-    .min(1, "وارد کردن کد تأیید الزامی است")
-    .length(6, "کد تأیید باید ۶ رقم باشد")
-    .regex(/^[0-9]+$/, "کد تأیید باید فقط شامل اعداد باشد"),
-});
-
-export const registerSchema = z.object({
+export const CompleteInfoSchema = z.object({
   firstName: z.string().trim().min(2, "نام باید حداقل ۲ کاراکتر باشد").max(50, "نام نباید بیشتر از ۵۰ کاراکتر باشد"),
 
   lastName: z
