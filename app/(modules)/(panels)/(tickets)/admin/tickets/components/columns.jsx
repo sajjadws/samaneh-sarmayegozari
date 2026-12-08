@@ -31,8 +31,6 @@ export const columns = columnHelper.columns([
   }),
   columnHelper.accessor("progress", {
     header: "عملیات",
-    cell: ({ row }) => {
-      return <CellActions cellData={row.original} />;
-    },
+    cell: (cellData) => <CellActions cellData={cellData} />,
   }),
 ]);

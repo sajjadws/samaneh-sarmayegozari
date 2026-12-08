@@ -74,6 +74,11 @@ $btn-varient: (
     color-hover: var(--information-regular),
     border-color-hover: var(--information-regular),
   ),
+  sendMassage: (
+    background: var(--success-light),
+    color: var(--success-regular),
+    background-hover: var(--success-light),
+  ),
 );
 
 $btn-sizes: (
