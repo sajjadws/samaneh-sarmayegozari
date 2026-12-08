@@ -2,15 +2,16 @@
 
 import Link from "next/link";
 import { Button } from "@/miz/themes/react";
-import Modal from "@/miz/themes/react/modal/modal";
+import { Modal } from "@/miz/themes/react/modal/modal";
 import { useState } from "react";
 import DeleteModal from "@/miz/themes/react/delete-modal/delete-modal";
 
 export default function HomePage() {
   const [isOpen, setIsOpen] = useState(false);
-  const [openDelete, setOpenDelete] = useState(false);
-  const deleteUser = async (id) => {
-    console.log("deleteeeeeeeee");
+  const [Open, setOpen] = useState(false);
+
+  const handleDelete = async (id) => {
+    console.log("حذف کاربر با شناسه:", id);
   };
 
   return (
@@ -25,25 +26,21 @@ export default function HomePage() {
         <Link href={"/user/dashboard"}>داشبورد کاربر</Link>
       </Button>
 
-      <Button onClick={() => setIsOpen(true)}>مودال</Button>
+      <button onClick={() => setOpen(true)}>Modal</button>
 
-      <Modal
-        open={isOpen}
-        close={setIsOpen}
-        title="نمایش اطلاعات"
-        description="اطلاعات موردنظر شما"
-        hasContent={true}
-        showCloseButton={true}
-        showHeader={true}
-      >
-        {/* <p>این محتوای اختصاصی Modal است.</p> */}
+      <Modal title="کاربر" showCloseButton={true} isOpen={Open} onClose={() => setOpen(false)}>
+        <p>محتوای داخل مودال اینجا قرار می‌گیرد.</p>
       </Modal>
 
-      <Button onClick={() => setOpenDelete(true)}>مودال حذف</Button>
+      <Button onClick={() => setIsOpen(true)}> مودال حذف</Button>
 
-      <DeleteModal open={openDelete} close={setOpenDelete} deleteFunction={deleteUser} title="کاربر جدید">
-        <p>این محتوای اختصاصی Modal است.</p>
-      </DeleteModal>
+      <DeleteModal
+        isOpen={isOpen}
+        onClose={() => setIsOpen(false)}
+        // id={id}
+        title="کابر"
+        deleteFunction={handleDelete}
+      />
     </div>
   );
 }
