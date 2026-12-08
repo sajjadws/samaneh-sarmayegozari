@@ -4,10 +4,15 @@
 
 .feild-send-massage {
   background-color: var(--fields) !important;
-  padding-top: 0px;
-  padding-bottom: 0px;
-}
-
-.feild-send-massage:focus-visible {
   border: none !important;
+  outline: none !important;
+  box-shadow: none !important;
+
+  &:focus,
+  &:focus-visible,
+  &:active {
+    border: none !important;
+    outline: none !important;
+    box-shadow: none !important;
+  }
 }
