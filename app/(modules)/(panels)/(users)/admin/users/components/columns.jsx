@@ -5,22 +5,31 @@ import { Badge } from "@/miz/themes/react";
 const columnHelper = createColumnHelper();
 
 export const columns = columnHelper.columns([
-  columnHelper.accessor("firstName", {
-    header: "شناسه",
+  columnHelper.accessor("fullName", {
+    header: "نام و نام خانوادگی",
   }),
-  columnHelper.accessor((row) => row.lastName, {
-    id: "lastName",
-    header: "موضوع",
+  columnHelper.accessor("phoneNumber", {
+    header: "شماره موبایل",
   }),
-  columnHelper.accessor((row) => Number(row.age), {
-    id: "age",
-    header: "کاربر ثبت کننده",
+  // columnHelper.accessor((row) => Number(row.age), {
+  //   id: "age",
+  //   header: "کاربر ثبت کننده",
+  // }),
+  columnHelper.accessor("loginDate", {
+    header: "تاریخ ثبت نام",
   }),
-  columnHelper.accessor("visits", {
-    header: "زمان درخواست",
+  columnHelper.accessor("account-status", {
+    header: "وضعیت حساب",
+    cell: () => {
+      return (
+        <Badge variant="secondary" className="on-primary-color radius-all-full">
+          فعال
+        </Badge>
+      );
+    },
   }),
   columnHelper.accessor("status", {
-    header: "وضعیت",
+    header: "وضعیت احراز هویت",
     cell: () => {
       return (
         <Badge variant="secondary" className="on-primary-color radius-all-full">

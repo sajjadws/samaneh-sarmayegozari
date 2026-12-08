@@ -6,52 +6,50 @@ import { Suspense } from "react";
 import { columns } from "./components/columns";
 
 const testData = [
-  {
-    firstName: "TK-001",
-    lastName: "مشکل در ورود عملیات واریز وجه",
-    age: "علی رضایی",
-    status: "1405/01/01",
-    progress: 916,
-  },
-  {
-    firstName: "TK-002",
-    lastName: "پیگیری وضعیت سرمایه گذاری",
-    age: "اسما مهدوی",
-    status: "1405/01/03",
-    progress: 988,
-  },
-  {
-    firstName: "Hugo",
-    lastName: "Rossi",
-    age: "101",
-    status: "active",
-    progress: 854,
-  },
-  {
-    firstName: "Sofia",
-    lastName: "Rossi",
-    age: "10",
-    status: "pending",
-    progress: 222,
-  },
+  { id: 1, fullName: "محسن میرزایی", phoneNumber: "09123456789" },
+  { id: 2, fullName: "علی رضایی", phoneNumber: "09123456789" },
+  { id: 3, fullName: "میترا زمانی", phoneNumber: "09123456789" },
+  { id: 4, fullName: "زهرا آملی", phoneNumber: "09123456789" },
+  { id: 5, fullName: "وحید سلجوقی", phoneNumber: "09123456789" },
+  { id: 6, fullName: "ابراهیم شیروانی", phoneNumber: "09123456789" },
+  { id: 7, fullName: "محمد موسوی", phoneNumber: "09123456789" },
+  { id: 8, fullName: "فاطمه رضایی", phoneNumber: "09123456789" },
+  { id: 9, fullName: "فاطمه حقانی", phoneNumber: "09123456789" },
+  { id: 10, fullName: "اسما مهدوی", phoneNumber: "09123456789" },
+  { id: 11, fullName: "مریم احمدی", phoneNumber: "09123456789" },
+  { id: 12, fullName: "امیر محمدی", phoneNumber: "09123456789" },
 ];
 
 const selectors = [
   {
-    title: "زمان درخواست",
-    queryTitle: "hossein",
+    title: "احراز هویت",
+    queryTitle: "Identity Verification",
     options: [
       {
-        title: "امروز",
-        value: "one",
+        title: "تأیید شده",
+        value: "approved",
       },
       {
-        title: "7روز بعد",
-        value: "o21",
+        title: "رد شده",
+        value: "under Review",
       },
       {
-        title: "3روز بعد",
-        value: "21",
+        title: "در حال بررسی",
+        value: "Rejected",
+      },
+    ],
+  },
+  {
+    title: "وضعیت حساب",
+    queryTitle: "Account Status",
+    options: [
+      {
+        title: "فعال",
+        value: "Active",
+      },
+      {
+        title: "غیر فعال",
+        value: "Inactive",
       },
     ],
   },
@@ -60,7 +58,7 @@ const selectors = [
 export default function TicketsManagementPage() {
   return (
     <>
-      <PageHeader title="تیکت‌های پشتیبانی" description="بررسی درخواست‌های کاربران و مدیریت پاسخ‌گویی به آن‌ها" />
+      <PageHeader title="مدیریت کاربران" description="مشاهده اطلاعات کاربران، بررسی وضعیت حساب و احراز هویت" />
       <Suspense>
         <DataTable
           className="bg-card-color radius-all-small shadow-light"
