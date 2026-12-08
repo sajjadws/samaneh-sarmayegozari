@@ -26,7 +26,7 @@ export default function HomePage() {
         <Link href={"/user/dashboard"}>داشبورد کاربر</Link>
       </Button>
 
-      <button onClick={() => setOpen(true)}>Modal</button>
+      <Button onClick={() => setOpen(true)}>Modal</Button>
 
       <Modal title="کاربر" showCloseButton={true} isOpen={Open} onClose={() => setOpen(false)}>
         <p>محتوای داخل مودال اینجا قرار می‌گیرد.</p>
