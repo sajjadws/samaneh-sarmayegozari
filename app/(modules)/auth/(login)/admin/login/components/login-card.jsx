@@ -3,7 +3,7 @@ import { Controller, useForm } from "react-hook-form";
 import { Field, FieldError, FieldGroup, FieldLabel } from "@/miz/themes/react/field/field";
 import { Button } from "@/miz/themes/react/button/button";
 import { toast } from "@/miz/themes/react/toast/toast";
-import { loginSchema } from "../actions/auth";
+import { adminLoginSchema } from "../validations/admin-login-schema";
 import {
   InputGroup,
   InputGroupInput,
@@ -14,7 +14,7 @@ import { IconLock, IconUser } from "@tabler/icons-react";
 
 export default function LoginCard({ userData: { userName, passWord } }) {
   const form = useForm({
-    resolver: zodResolver(loginSchema),
+    resolver: zodResolver(adminLoginSchema),
     defaultValues: {
       userName,
       passWord,
