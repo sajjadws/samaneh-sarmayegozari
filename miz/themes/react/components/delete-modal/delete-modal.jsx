@@ -162,7 +162,7 @@ export default function DeleteModal({ deleteFunction, id, title, isOpen, onClose
         <p className="delete-description">آیا از حذف {title} اطمینان دارید؟ این عملیات قابل بازگشت نیست.</p>
 
         <div className="delete-actions">
-          <Button disabled={loading} variant="outline" onClick={() => onClose(false)} className="h-9">
+          <Button disabled={loading} variant="outline" onClick={onClose} className="h-9">
             لغو
           </Button>
 
