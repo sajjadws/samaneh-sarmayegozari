@@ -1,21 +1,31 @@
+"use client";
+
 import { useState } from "react";
+
 import { Button } from "@/miz/themes/react/button/button";
-import { Modal } from "@/miz/themes/react//modal/modal";
+import { Modal } from "@/miz/themes/react/modal/modal";
 import { Badge } from "@/miz/themes/react/badge/badge";
+import StatusAccount from "./account-status";
 
 export default function StatusActions({ cellData }) {
   const userId = cellData.row.original.id;
+
   const [isOpen, setIsOpen] = useState(false);
 
   return (
-    <div className="d-flex align-items-center w-fit-content gap-1">
-      <Button onClick={() => setIsOpen(true)} aria-label="ویرایش پروژه">
-        <Badge variant="secondary" className="on-primary-color radius-all-full">
-          درحال بررسی
-        </Badge>
+    <div className="flex items-center gap-2">
+      <Button variant="ghost" onClick={() => setIsOpen(true)} aria-label="ویرایش وضعیت">
+        <Badge variant="secondary">در حال بررسی</Badge>
       </Button>
 
-      <Modal title="عنوان مودال" isOpen={isOpen} onClose={() => setIsOpen(false)}></Modal>
+      <Modal
+        title="تغییر وضعیت کاربر"
+        description={`وضعیت حساب کاربر را تغییر دهید`}
+        isOpen={isOpen}
+        onClose={() => setIsOpen(false)}
+      >
+        <StatusAccount />
+      </Modal>
     </div>
   );
 }

@@ -1,6 +1,7 @@
 import { createColumnHelper } from "@tanstack/react-table";
 import CellActions from "./cellactions";
 import StatusActions from "./statusactions";
+import { Badge } from "@/miz/themes/react/badge/badge";
 
 const columnHelper = createColumnHelper();
 
@@ -34,6 +35,6 @@ export const columns = columnHelper.columns([
   }),
   columnHelper.accessor("progress", {
     header: "عملیات",
-    // cell: (cellData) => <CellActions cellData={cellData} />,
+    cell: (cellData) => <CellActions cellData={cellData} />,
   }),
 ]);

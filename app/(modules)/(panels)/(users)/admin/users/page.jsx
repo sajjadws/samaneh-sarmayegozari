@@ -4,6 +4,7 @@ import { DataTable } from "@/miz/themes/react";
 import { PageHeader } from "@/miz/themes/react/page-header/page-header";
 import { Suspense } from "react";
 import { columns } from "./components/columns";
+import "./_style.scss";
 
 const testData = [
   { id: 1, fullName: "محسن میرزایی", phoneNumber: "09123456789" },

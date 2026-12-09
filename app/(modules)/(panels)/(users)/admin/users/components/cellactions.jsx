@@ -4,6 +4,7 @@ import { Modal } from "@/miz/themes/react//modal/modal";
 import { IconEdit, IconTrash } from "@tabler/icons-react";
 import Link from "next/link";
 import DeleteModal from "@/miz/themes/react/delete-modal/delete-modal";
+import ProfileEditForm from "./profile-edit-form";
 
 export default function CellActions({ cellData }) {
   const userId = cellData.row.original.id;
@@ -22,13 +23,15 @@ export default function CellActions({ cellData }) {
         <IconEdit />
       </Button>
 
-      <Modal title="عنوان مودال" isOpen={isOpen} onClose={() => setIsOpen(false)}></Modal>
+      <Modal title="ویرایش اطلاعات" isOpen={isOpen} onClose={() => setIsOpen(false)} size="lg" variant="lg">
+        <ProfileEditForm />
+      </Modal>
 
       <Button size="icon-sm" variant="danger" onClick={() => setIsDeleteOpen(true)} aria-label="حذف پروژه">
         <IconTrash />
       </Button>
 
-      <DeleteModal isOpen={isDeleteOpen} onClose={setIsDeleteOpen}></DeleteModal>
+      <DeleteModal isOpen={isDeleteOpen} onClose={() => setIsDeleteOpen(false)}></DeleteModal>
     </div>
   );
 }
