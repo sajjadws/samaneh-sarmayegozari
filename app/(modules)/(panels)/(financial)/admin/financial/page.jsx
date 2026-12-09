@@ -102,7 +102,7 @@ const selectors = [
   },
 ];
 
-export default function AdminProjectPage() {
+export default function AdminFinancialPage() {
   return (
     <>
       <PageHeader
