@@ -877,22 +877,17 @@ const selectors = [
   },
 ];
 
-export default function HomePage() {
-  const [modalOpen, setModalOpen] = useState(false);
-  
-  const test = function (){
-    return (
-      <>
-        <Button onClick={() => setModalOpen(true)}>hosssein</Button>
-        <Modal isOpen={modalOpen} onClose={() => setModalOpen(false)}>
-          <p>test</p>
-        </Modal>
-      </>
-    );
-  };
-  return (
-    <Suspense>
-      <DataTable selectors={selectors} modalContent={test()} data={testData} columns={columns} />
-    </Suspense>
+      <Button onClick={() => setIsOpen(true)}> مودال حذف</Button>
+
+      <DeleteModal
+        isOpen={isOpen}
+        onClose={() => setIsOpen(false)}
+        // id={id}
+        title="کابر"
+        deleteFunction={handleDelete}
+      />
+
+      <p>تست عدد فارسی و انگلیسی: ۰۱۲۳۴۵۶۷۸۹ 0123456789</p>
+    </div>
   );
 }
