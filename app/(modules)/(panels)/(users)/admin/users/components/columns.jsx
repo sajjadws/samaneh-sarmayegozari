@@ -1,6 +1,6 @@
 import { createColumnHelper } from "@tanstack/react-table";
 import CellActions from "./cellactions";
-import { Badge } from "@/miz/themes/react";
+import StatusActions from "./statusactions";
 
 const columnHelper = createColumnHelper();
 
@@ -30,16 +30,10 @@ export const columns = columnHelper.columns([
   }),
   columnHelper.accessor("status", {
     header: "وضعیت احراز هویت",
-    cell: () => {
-      return (
-        <Badge variant="secondary" className="on-primary-color radius-all-full">
-          درحال بررسی
-        </Badge>
-      );
-    },
+    cell: (cellData) => <StatusActions cellData={cellData} />,
   }),
   columnHelper.accessor("progress", {
     header: "عملیات",
-    cell: (cellData) => <CellActions cellData={cellData} />,
+    // cell: (cellData) => <CellActions cellData={cellData} />,
   }),
 ]);

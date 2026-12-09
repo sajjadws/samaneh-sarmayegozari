@@ -1,14 +1,15 @@
 import { useState } from "react";
 import { Button } from "@/miz/themes/react/button/button";
-import Modal from "@/miz/themes/react//modal/modal";
+import { Modal } from "@/miz/themes/react//modal/modal";
 import { IconEdit, IconTrash } from "@tabler/icons-react";
 import Link from "next/link";
-import { DialogTitle } from "@/miz/themes/react";
+import DeleteModal from "@/miz/themes/react/delete-modal/delete-modal";
 
 export default function CellActions({ cellData }) {
   const userId = cellData.row.original.id;
-  const [open, setOpen] = useState(false);
-  const [doOpen, setDoOpen] = useState(false);
+  const [isOpen, setIsOpen] = useState(false);
+  const [isDeleteOpen, setIsDeleteOpen] = useState(false);
+
   return (
     <div className="d-flex align-items-center w-fit-content gap-1">
       <Link href={`/admin/users/${userId}`}>
@@ -17,17 +18,17 @@ export default function CellActions({ cellData }) {
         </Button>
       </Link>
 
-      <Button size="icon-sm" variant="success" onClick={() => setOpen(true)} aria-label="ویرایش پروژه">
+      <Button size="icon-sm" variant="success" onClick={() => setIsOpen(true)} aria-label="ویرایش پروژه">
         <IconEdit />
       </Button>
 
-      <Modal open={open} onOpenChange={setOpen}>
-        <p>,nd</p>
-      </Modal>
+      <Modal title="عنوان مودال" isOpen={isOpen} onClose={() => setIsOpen(false)}></Modal>
 
-      <Button size="icon-sm" variant="danger" onClick={() => setDoOpen(true)} aria-label="حذف پروژه">
+      <Button size="icon-sm" variant="danger" onClick={() => setIsDeleteOpen(true)} aria-label="حذف پروژه">
         <IconTrash />
       </Button>
+
+      <DeleteModal isOpen={isDeleteOpen} onClose={setIsDeleteOpen}></DeleteModal>
     </div>
   );
 }

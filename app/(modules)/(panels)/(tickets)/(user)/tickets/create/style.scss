@@ -1,0 +1,39 @@
+.input-group {
+  box-shadow: none !important;
+}
+
+.feild-massage {
+  background-color: var(--fields) !important;
+  outline: none !important;
+  box-shadow: none !important;
+  border: 1px solid var(--border);
+  height: 210px;
+
+  &:focus,
+  &:focus-visible,
+  &:active {
+    border: 1px solid black !important;
+    outline: none !important;
+    box-shadow: none !important;
+  }
+}
+
+.field-label {
+  color: var(--text-color) !important;
+}
+
+.field-label[data-invalid="true"] {
+  color: var(--text-color) !important;
+}
+
+.ticket-description {
+  border: 1px solid #000 !important;
+
+  &:focus,
+  &:focus-visible,
+  &[aria-invalid="true"] {
+    border-color: #000 !important;
+    outline: none !important;
+    box-shadow: none !important;
+  }
+}
