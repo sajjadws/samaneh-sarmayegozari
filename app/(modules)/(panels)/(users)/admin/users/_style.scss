@@ -1,0 +1,13 @@
+.radio-box:has(> input:checked) > label {
+  background-color: var(--primary);
+}
+
+.radio-box:has(> input:checked) > label > svg {
+  color: var(--on-primary) !important;
+  opacity: 1 !important;
+}
+
+.radio-box > label {
+  width: 18px;
+  aspect-ratio: 1;
+}
