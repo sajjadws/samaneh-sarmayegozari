@@ -41,6 +41,8 @@ export default function HomePage() {
         title="کابر"
         deleteFunction={handleDelete}
       />
+
+      <p>تست عدد فارسی و انگلیسی: ۰۱۲۳۴۵۶۷۸۹ 0123456789</p>
     </div>
   );
 }
