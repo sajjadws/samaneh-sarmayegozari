@@ -2,12 +2,13 @@
 
 import { IconArrowLeft } from "@tabler/icons-react";
 import { useRouter } from "next/navigation";
+import { Button } from "@/miz/themes/react";
 
-export default function PageHeader({ title, description }) {
+export function PageHeader({ title, description }) {
   const router = useRouter();
 
   return (
-    <section className="section justify-content-space-between align-items-end flex-row">
+    <section className="section justify-content-space-between align-items-end flex-row p-0">
       <div>
         <h1 className="txt-size-mid-title font-weight-bold text-color">{title}</h1>
         <p className="txt-size-title secondary-text-color">{description}</p>
@@ -17,8 +18,12 @@ export default function PageHeader({ title, description }) {
         className="return-link d-flex align-items-center primary-color cursor-pointer gap-1"
         onClick={() => router.back()}
       >
-        <span className="txt-size-normal user-select-none">بازگشت</span>
-        <IconArrowLeft />
+        {/* <span className="txt-size-normal user-select-none">بازگشت</span>
+        <IconArrowLeft /> */}
+        <Button className="txt-size-normal user-select-none" variant="ghost">
+          <span>بازگشت</span>
+          <IconArrowLeft />
+        </Button>
       </div>
     </section>
   );
