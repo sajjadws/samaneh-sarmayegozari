@@ -1,64 +1,37 @@
-import { IconCircleX } from "@tabler/icons-react";
+"use client";
 
-import {
-  Dialog,
-  DialogTrigger,
-  DialogContent,
-  DialogHeader,
-  DialogTitle,
-  DialogDescription,
-  DialogClose,
-} from "@/miz/themes/react/dialog/dialog";
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from "@/miz/themes/react/dialog/dialog";
 
-function Modal({
+export const Modal = ({
   title,
   description,
-  open,
-  close,
+  isOpen,
+  onClose,
   children,
-  trigger,
-  hasContent = true,
+  empty = "هیچ موردی یافت نشد",
   showCloseButton = true,
-}) {
-
-  const EmptyState = () => {
-    return <p>هیچ موردی یافت نشد.</p>
-  }
-
-  const DefaultState = () => {
-    return (
-
-      <DialogHeader>
-        <DialogTitle>
-          {title}
-        </DialogTitle>
-
-        {description && (
-          <DialogDescription>
-            {description}
-          </DialogDescription>
-        )}
-      </DialogHeader>
-    );
-  }
-
+}) => {
+  const onChange = (open) => {
+    if (!open) {
+      onClose();
+    }
+  };
 
   return (
-    <Dialog open={open} onOpenChange={close}>
-
-      <DialogContent>
-
-
-        {hasContent ? (
-          <DefaultState title={title} description={description} />
+    <Dialog open={isOpen} onOpenChange={onChange}>
+      <DialogContent showCloseButton={showCloseButton}>
+        {title || description ? (
+          <DialogHeader>
+            {title && <DialogTitle className="text-base ltr:ml-4 rtl:mr-4 rtl:text-right">{title}</DialogTitle>}
+            {description && (
+              <DialogDescription className="ltr:ml-4 rtl:mr-4 rtl:text-right">{description}</DialogDescription>
+            )}
+          </DialogHeader>
         ) : (
-          <EmptyState />
+          empty
         )}
-
-        {children}
+        <div className="w-full gap-3 ltr:flex-row-reverse rtl:ml-auto rtl:flex-row">{children}</div>
       </DialogContent>
     </Dialog>
   );
-}
-
-export default Modal;
+};
