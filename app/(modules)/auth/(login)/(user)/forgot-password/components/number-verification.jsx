@@ -47,7 +47,8 @@ export default function NumberVerification({ setStep }) {
               <InputGroup aria-invalid={fieldState.invalid}>
                 <InputGroupInput
                   {...field}
-                  type="number"
+                  type="text"
+                  inputMode="numeric"
                   placeholder="کد تایید"
                   className="font-weight-regular txt-size-subtitle py-4"
                 />

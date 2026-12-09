@@ -3,6 +3,7 @@ import { z } from "zod";
 export const PasswordRecoverySchema = z.object({
   phoneNumber: z
     .string()
-    .min(1, "شماره موبایل را وارد کنید")
-    .regex(/^09\d{9}$/, "شماره موبایل معتبر نیست"),
+    .trim()
+    .min(1, "وارد کردن شماره موبایل الزامی است")
+    .regex(/^09[0-9]{9}$/, "شماره موبایل باید فقط شامل ۱۱ رقم انگلیسی و با 09 شروع شود"),
 });

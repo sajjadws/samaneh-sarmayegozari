@@ -49,7 +49,8 @@ export default function PasswordRecovery({ setStep }) {
               <InputGroup aria-invalid={fieldState.invalid}>
                 <InputGroupInput
                   {...field}
-                  type="number"
+                  type="text"
+                  inputMode="numeric"
                   placeholder="09*********"
                   className="font-weight-regular txt-size-subtitle py-4"
                 />
@@ -63,13 +64,7 @@ export default function PasswordRecovery({ setStep }) {
             </Field>
           )}
         />
-        <SubmitButton
-          title=" ارسال کد تایید"
-          onClick={() => {
-            setStep(1);
-          }}
-          className="txt-size-normal py-5"
-        />
+        <SubmitButton title=" ارسال کد تایید" className="txt-size-normal py-5" />
       </FieldGroup>
     </form>
   );

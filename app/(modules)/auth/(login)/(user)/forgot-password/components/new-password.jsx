@@ -19,14 +19,14 @@ export default function NewPassword({ setStep }) {
     resolver: zodResolver(NewPasswordSchema),
     defaultValues: {
       password: "",
-      newpassword: "",
+      confirmPassword: "",
     },
     mode: "onChange",
   });
 
   const onSubmit = (data) => {
     console.log(data);
-    setStep(1);
+    setStep(3);
   };
 
   return (
@@ -63,7 +63,7 @@ export default function NewPassword({ setStep }) {
           )}
         />
         <Controller
-          name="newpassword"
+          name="confirmPassword"
           control={form.control}
           render={({ field, fieldState }) => (
             <Field className="d-flex flex-column gap-6">
@@ -84,13 +84,7 @@ export default function NewPassword({ setStep }) {
             </Field>
           )}
         />
-        <SubmitButton
-          title=" تایید"
-          onClick={() => {
-            setStep(3);
-          }}
-          className="txt-size-normal py-5"
-        />
+        <SubmitButton title=" تایید" className="txt-size-normal py-5" />
       </FieldGroup>
     </form>
   );
