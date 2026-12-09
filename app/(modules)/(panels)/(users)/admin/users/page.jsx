@@ -56,7 +56,7 @@ const selectors = [
   },
 ];
 
-export default function TicketsManagementPage() {
+export default function UsersManagementPage() {
   return (
     <>
       <PageHeader title="مدیریت کاربران" description="مشاهده اطلاعات کاربران، بررسی وضعیت حساب و احراز هویت" />
