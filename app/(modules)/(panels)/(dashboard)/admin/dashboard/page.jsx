@@ -3,7 +3,7 @@ import RapidManagementComponents from "./components/rapid-management";
 import ActionRequired from "./components/action-required";
 import LastProjectsTable from "./components/last-project-data-table/last-projects-table";
 import LastTicketTable from "./components/last-ticket-data-table/last-ticket-table";
-import ChartPieDonutText from "@/miz/themes/react/pie-chart/chart";
+import { ChartPieDonutText } from "@/miz/themes/react";
 import { Suspense } from "react";
 
 export default function AdminDashboardPage() {
