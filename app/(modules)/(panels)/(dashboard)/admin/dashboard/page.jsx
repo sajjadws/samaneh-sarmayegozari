@@ -1,8 +1,9 @@
 import CountComponents from "./components/count-components";
 import RapidManagementComponents from "./components/rapid-management";
 import ActionRequired from "./components/action-required";
-import DataTableDashboard from "./components/data-table-dashbord";
-import ChartPieDonutText from "@/miz/themes/react/pie-chart/chart";
+import LastProjectsTable from "./components/last-project-data-table/last-projects-table";
+import LastTicketTable from "./components/last-ticket-data-table/last-ticket-table";
+import { ChartPieDonutText } from "@/miz/themes/react";
 import { Suspense } from "react";
 
 export default function AdminDashboardPage() {
@@ -15,14 +16,14 @@ export default function AdminDashboardPage() {
           <ChartPieDonutText className="w-lg-100" />
         </Suspense>
       </div>
-      <div className="d-flex flex-lg-column w-100 gap-4">
+      <div className="d-flex align-items-start flex-lg-column w-100 gap-4">
         <div className="d-flex flex-column w-lg-100 w-70">
           <div className="d-flex flex-column gap-5">
             <Suspense fallback={<p>درحال بارگزاری</p>}>
-              <DataTableDashboard headerTitle={"آخرین طرح‌های ثبت شده"} />
+              <LastProjectsTable headerTitle={"آخرین طرح‌های ثبت شده"} />
             </Suspense>
             <Suspense fallback={<p>درحال بارگزاری</p>}>
-              <DataTableDashboard headerTitle={"آخرین تیکت ها"} />
+              <LastTicketTable headerTitle={"آخرین تیکت ها"} />
             </Suspense>
           </div>
         </div>

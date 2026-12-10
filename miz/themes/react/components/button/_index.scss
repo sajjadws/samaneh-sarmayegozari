@@ -74,11 +74,16 @@ $btn-varient: (
     color-hover: var(--information-regular),
     border-color-hover: var(--information-regular),
   ),
+  sendMassage: (
+    background: var(--success-light),
+    color: var(--success-regular),
+    background-hover: var(--success-light),
+  ),
 );
 
 $btn-sizes: (
   default: (
-    padding-block: calc(map.get($conf-paddings, "factor") * 2) + "#{map.get($conf-paddings, "unit")}",
+    padding-block: calc(map.get($conf-paddings, "factor") * 3) + "#{map.get($conf-paddings, "unit")}",
     padding-inline: calc(map.get($conf-paddings, "factor") * 4) + "#{map.get($conf-paddings, "unit")}",
   ),
   sm: (

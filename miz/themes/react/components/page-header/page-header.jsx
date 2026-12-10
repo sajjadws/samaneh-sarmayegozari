@@ -2,12 +2,14 @@
 
 import { IconArrowLeft } from "@tabler/icons-react";
 import { useRouter } from "next/navigation";
+import { Button } from "@/miz/themes/react";
+import { cn } from "cn";
 
-export default function PageHeader({ title, description }) {
+export function PageHeader({ className, title, description }) {
   const router = useRouter();
 
   return (
-    <section className="section justify-content-space-between align-items-end flex-row">
+    <div className={cn("d-flex justify-content-space-between align-items-end flex-row", className)}>
       <div>
         <h1 className="txt-size-mid-title font-weight-bold text-color">{title}</h1>
         {
@@ -24,6 +26,6 @@ export default function PageHeader({ title, description }) {
           <IconArrowLeft />
         </Button>
       </div>
-    </section>
+    </div>
   );
 }

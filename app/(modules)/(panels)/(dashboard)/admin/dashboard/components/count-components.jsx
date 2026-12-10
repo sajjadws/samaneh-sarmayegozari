@@ -36,7 +36,7 @@ export default function CountComponents() {
           <span className="secondary-text-color txt-size-small font-weight-regular">تعداد کاربران فعال</span>
           <span className="txt-size-title font-weight-semi-bold">130 کاربر</span>
         </div>
-        <div className="wrapper-icon-count d-flex align-items-center justify-content-center radius-all-small bg-primary-light-color primary-dark-color">
+        <div className="wrapper-icon-count d-flex align-items-center justify-content-center radius-all-small bg-warning-light-color primary-dark-color">
           <IconUsersGroup size={28} stroke={1.2} />
         </div>
       </div>
