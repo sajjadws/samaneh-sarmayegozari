@@ -52,7 +52,7 @@
   background-color: var(--primary-light);
 
   .table-row {
-    border-bottom: 2px solid var(--border);
+    border-bottom: 1px solid var(--border);
 
     &:hover {
       background-color: transparent;
@@ -66,9 +66,8 @@
 
 .table-head {
   height: 2.875rem;
+  font-size: map.get(map.get($conf-font-size, "sizes"), "normal");
   color: var(--text);
-  font-size: 0.75rem;
-  font-weight: 600;
   letter-spacing: 0.015em;
   border: 1px solid var(--border);
 }
@@ -111,7 +110,7 @@
 
 .table-cell {
   color: var(--text);
-  font-size: 0.875rem;
+  font-size: map.get(map.get($conf-font-size, "sizes"), "normal");
   border-inline: 1px solid var(--border);
 }
 
