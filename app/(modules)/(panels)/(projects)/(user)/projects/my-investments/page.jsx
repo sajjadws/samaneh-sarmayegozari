@@ -24,20 +24,20 @@ const testData = [
 
 const selectors = [
   {
-    title: "زمان درخواست",
-    queryTitle: "hossein",
+    title: "وضعیت طرح",
+    queryTitle: "ProjectStatus",
     options: [
       {
-        title: "امروز",
-        value: "one",
+        title: "در حال اجرا",
+        value: "InProgress",
       },
       {
-        title: "7روز بعد",
-        value: "o21",
+        title: "در حال جذب سرمایه",
+        value: "Fundraising",
       },
       {
-        title: "3روز بعد",
-        value: "21",
+        title: "تمام شده",
+        value: "Completed",
       },
     ],
   },
@@ -46,7 +46,10 @@ const selectors = [
 export default function TicketsManagementPage() {
   return (
     <>
-      <PageHeader title="تیکت‌های پشتیبانی" description="بررسی درخواست‌های کاربران و مدیریت پاسخ‌گویی به آن‌ها" />
+      <PageHeader
+        title="سرمایه گذاری‌های من"
+        description="مشاهده جزئیات سرمایه‌گذاری‌های انجام‌شده و پیگیری وضعیت طرح‌هایی که در آن‌ها سرمایه‌گذاری کرده‌اید"
+      />
       <Suspense>
         <DataTable
           className="bg-card-color radius-all-small shadow-light"
