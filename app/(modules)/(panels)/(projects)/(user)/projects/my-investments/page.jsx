@@ -47,6 +47,7 @@ export default function TicketsManagementPage() {
   return (
     <>
       <PageHeader
+        className="d-flex flex-column mb-8 gap-20"
         title="سرمایه گذاری‌های من"
         description="مشاهده جزئیات سرمایه‌گذاری‌های انجام‌شده و پیگیری وضعیت طرح‌هایی که در آن‌ها سرمایه‌گذاری کرده‌اید"
       />
