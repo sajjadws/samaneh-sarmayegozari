@@ -20,10 +20,10 @@ const testData = [
   },
 ];
 
-export default function TicketsManagementPage() {
+export default function RollsManagementPage() {
   return (
     <>
-      <PageHeader title="تیکت‌های پشتیبانی" description="بررسی درخواست‌های کاربران و مدیریت پاسخ‌گویی به آن‌ها" />
+      <PageHeader title="مدیریت نقش‌ها و سطح دسترسی" description="تنظیم دسترسی‌های هر نقش به بخش‌های مختلف سامانه" />
       <Suspense>
         <DataTable
           className="bg-card-color radius-all-small shadow-light"
