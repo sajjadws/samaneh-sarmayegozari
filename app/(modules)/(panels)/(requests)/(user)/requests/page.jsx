@@ -44,7 +44,7 @@ export default function UserRequestsPage() {
           icon={IconWallet}
           iconClassName="radius-all-normal bg-success-light-color success-regular-color p-2"
           arrowClassName=""
-          href="/wallet/add"
+          href="/wallet/deposit"
         />
         <WalletActionCard
           title="برداشت موجودی"
@@ -52,7 +52,7 @@ export default function UserRequestsPage() {
           icon={IconBrowserShare}
           iconClassName="radius-all-normal bg-warning-light-color warning-regular-color p-2"
           arrowClassName=""
-          href="/wallet/add"
+          href="/wallet/withdraw"
         />
       </div>
       <Suspense>
