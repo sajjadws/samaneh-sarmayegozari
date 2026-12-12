@@ -7,57 +7,68 @@ import { columns } from "./components/columns";
 
 const testData = [
   {
-    firstName: "TK-001",
-    lastName: "مشکل در ورود عملیات واریز وجه",
-    age: "علی رضایی",
-    status: "1405/01/01",
-    progress: 916,
+    id: 1040,
+    name: "علی رضایی",
+    activity: "ورود موفق به سامانه",
+    date: "1405/01/05",
   },
   {
-    firstName: "TK-002",
-    lastName: "پیگیری وضعیت سرمایه گذاری",
-    age: "اسما مهدوی",
-    status: "1405/01/03",
-    progress: 988,
+    id: 1041,
+    name: "محمد موسوی",
+    activity: "تغییر رمز عبور",
+    date: "1405/07/01",
   },
   {
-    firstName: "Hugo",
-    lastName: "Rossi",
-    age: "101",
-    status: "active",
-    progress: 854,
+    id: 1042,
+    name: "سارا احمدی",
+    activity: "ایجاد طرح سرمایه گذاری جدید",
+    date: "1405/07/11",
   },
   {
-    firstName: "Sofia",
-    lastName: "Rossi",
-    age: "10",
-    status: "pending",
-    progress: 222,
+    id: 1043,
+    name: "مهدی میرزایی",
+    activity: "ویرایش اطلاعات پروفایل",
+    date: "1405/07/15",
+  },
+  {
+    id: 1044,
+    name: "سهیل امینی",
+    activity: "ویرایش اطلاعات بانکی",
+    date: "1405/07/15",
+  },
+  {
+    id: 1045,
+    name: "میترا زمانی",
+    activity: "تغییر شماره موبایل",
+    date: "1405/08/01",
+  },
+  {
+    id: 1046,
+    name: "علی ضیایی",
+    activity: "ایجاد طرح سرمایه گذاری جدید",
+    date: "1405/08/03",
+  },
+  {
+    id: 1047,
+    name: "فاطمه افضلی",
+    activity: "مشارکت در طرح سرمایه گذاری",
+    date: "1405/08/10",
+  },
+  {
+    id: 1048,
+    name: "مهدیه منتظری",
+    activity: "تغییر رمز عبور",
+    date: "1405/08/11",
+  },
+  {
+    id: 1049,
+    name: "آیدا افروغ",
+    activity: "ویرایش اطلاعات پروفایل",
+    date: "1405/08/12",
   },
 ];
 
-const selectors = [
-  {
-    title: "زمان درخواست",
-    queryTitle: "hossein",
-    options: [
-      {
-        title: "امروز",
-        value: "one",
-      },
-      {
-        title: "7روز بعد",
-        value: "o21",
-      },
-      {
-        title: "3روز بعد",
-        value: "21",
-      },
-    ],
-  },
-];
-
-export default function TicketsManagementPage() {
+export default function AdminLogsManagementPage() {
   return (
     <>
       <PageHeader title="تیکت‌های پشتیبانی" description="بررسی درخواست‌های کاربران و مدیریت پاسخ‌گویی به آن‌ها" />
@@ -66,7 +77,6 @@ export default function TicketsManagementPage() {
           className="bg-card-color radius-all-small shadow-light"
           data={testData}
           columns={columns}
-          selectors={selectors}
           showRowNumber={false}
         />
       </Suspense>
