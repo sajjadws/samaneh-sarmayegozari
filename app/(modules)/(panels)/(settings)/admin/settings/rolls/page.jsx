@@ -22,7 +22,7 @@ const testData = [
 
 export default function RollsManagementPage() {
   return (
-    <>
+    <div className="d-flex flex-column gap-8">
       <PageHeader title="مدیریت نقش‌ها و سطح دسترسی" description="تنظیم دسترسی‌های هر نقش به بخش‌های مختلف سامانه" />
       <Suspense>
         <DataTable
@@ -34,6 +34,6 @@ export default function RollsManagementPage() {
           showSearchBox={false}
         />
       </Suspense>
-    </>
+    </div>
   );
 }
