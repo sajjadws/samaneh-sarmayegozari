@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { Avatar, AvatarImage } from "@/miz/themes/react/avatar/avatar";
-import { IconBell, IconMoon, IconSun, IconUser, IconShieldCheck, IconLogout } from "@tabler/icons-react";
+import { IconBell, IconMoon, IconSun, IconUser, IconShieldCheck, IconLogout, IconCheck, IconArrowLeft } from "@tabler/icons-react";
 
 import {
   DropdownMenu,
@@ -16,6 +16,9 @@ import {
 import Image from "next/image";
 
 import "./header.scss";
+import { cn } from "cn";
+import { Button } from "@/miz/themes/react";
+import Link from "next/link";
 
 export default function Header({ role, theme, setTheme }) {
   const [isDark, setIsDark] = useState(false);
@@ -55,7 +58,76 @@ export default function Header({ role, theme, setTheme }) {
           </div>
         </label>
         <div className="position-relative d-flex align-items-center cursor-pointer">
-          {isDark ? <IconBell color="white" size={30} stroke={1.2} /> : <IconBell size={30} stroke={1.2} />}
+          {/* {isDark ? <IconBell color="white" size={30} stroke={1.2} /> : <IconBell size={30} stroke={1.2} />} */}
+          <DropdownMenu key="notifications">
+            <DropdownMenuTrigger
+              nativeButton={false}
+              render={isDark ? <IconBell color="white" size={30} stroke={1.2} /> : <IconBell size={30} stroke={1.2} />}
+            />
+            <DropdownMenuContent
+              className="d-flex flex-column bg-color dropdown-content-notification radius-all-normal w-100 gap-2 px-5 py-3"
+              align="end"
+            >
+              <DropdownMenuGroup>
+                <DropdownMenuLabel className="d-flex justify-content-space-between">
+                  <span className="text-color txt-size-normal">اعلان ها</span>
+                  <span className="d-flex align-items-center success-regular-color txt-size-small gap-1">
+                    خواندن همه
+                    <IconCheck size={15} />
+                  </span>
+                </DropdownMenuLabel>
+              </DropdownMenuGroup>
+              <DropdownMenuSeparator className="divider-color" />
+              <DropdownMenuGroup className="d-flex flex-column gap-2">
+                <DropdownMenuItem
+                  className={cn(
+                    "flex-column txt-size-small radius-all-small gap-1 p-2",
+                    "bg-primary-light-color shadow-1",
+                  )}
+                >
+                  <p className="txt-size-subtitle text-color">سرمایه گذاری شما در سامانه ثبت شد</p>
+                  <p className="txt-size-small secondary-text-color">
+                    سرمایه‌گذاری شما در طرح توسعه نیروگاه خورشیدی ثبت شد.
+                  </p>
+                  <p className="txt-size-small secondary-text-color">10ساعت پیش</p>
+                </DropdownMenuItem>
+                <DropdownMenuItem
+                  className={cn(
+                    "flex-column txt-size-small radius-all-small gap-1 p-2",
+                    "bw-1 border-color border-style-solid",
+                  )}
+                >
+                  <p className="txt-size-subtitle text-color">سرمایه گذاری شما در سامانه ثبت شد</p>
+                  <p className="txt-size-small secondary-text-color">
+                    سرمایه‌گذاری شما در طرح توسعه نیروگاه خورشیدی ثبت شد.
+                  </p>
+                  <p className="txt-size-small secondary-text-color">10ساعت پیش</p>
+                </DropdownMenuItem>
+                <DropdownMenuItem
+                  className={cn(
+                    "flex-column txt-size-small radius-all-small gap-1 p-2",
+                    "bw-1 border-color border-style-solid",
+                  )}
+                >
+                  <p className="txt-size-subtitle text-color">سرمایه گذاری شما در سامانه ثبت شد</p>
+                  <p className="txt-size-small secondary-text-color">
+                    سرمایه‌گذاری شما در طرح توسعه نیروگاه خورشیدی ثبت شد.
+                  </p>
+                  <p className="txt-size-small secondary-text-color">10ساعت پیش</p>
+                </DropdownMenuItem>
+              </DropdownMenuGroup>
+              <DropdownMenuGroup>
+                <DropdownMenuItem className="flex-column px-0">
+                  <Link href="admin/notifications">
+                    <Button className="w-100" variant="outline">
+                      <span>مشاهده همه اعلان ها</span>
+                      <IconArrowLeft/>
+                    </Button>
+                  </Link>
+                </DropdownMenuItem>
+              </DropdownMenuGroup>
+            </DropdownMenuContent>
+          </DropdownMenu>
           <span className="badge bg-danger-regular-color on-primary-color aspect-ratio-1x1 radius-all-full d-flex justify-content-center align-items-center txt-size-small white-color position-absolute inset-start-0 top-0 h-50">
             3
           </span>

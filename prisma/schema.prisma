@@ -1,21 +1,18 @@
 generator client {
-  provider               = "prisma-client"
-  output                 = "@/lib/generated/prisma"
-  moduleFormat           = "esm"
-  generatedFileExtension = "ts"
-  importFileExtension    = "ts"
+  provider = "prisma-client"
+  output   = "../prisma/generated/prisma"
 }
 
 datasource db {
-  provider = "mysql"
+  provider = "postgresql"
 }
 
 model User {
-  id        String   @id @default(cuid())
-  name      String?
-  username  String?  @unique
-  phoneNumber String  @unique
-  password  String
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
+  id          String   @id @default(cuid())
+  phoneNumber String   @unique
+  username    String?  @unique
+  name        String?
+  password    String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
 }

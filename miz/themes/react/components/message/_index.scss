@@ -7,8 +7,7 @@
   display: flex;
   align-items: flex-end;
   gap: 10px;
-  width: 100%;
-  min-width: 0;
+  width: fit-content;
 
   &[data-align="end"] {
     flex-direction: row-reverse;
@@ -52,8 +51,6 @@
   flex: 0 1 auto;
   flex-direction: column;
   gap: 6px;
-  min-width: 0;
-  max-width: min(75%, 640px);
 }
 
 // Header

@@ -2,16 +2,18 @@
 @use "sass:map";
 
 $conf-fonts-react: (
-  "primary": (
-    "defaults": "sans-serif, 'Courier New', Courier, monospace",
-    "folder": "vazirmatn",
+  "primary": ("defaults": "sans-serif, 'Courier New', Courier, monospace",
+    "folder": "Vazirmatn-Farsi-Digits",
     "font-types": (
-      "black": ("Vazirmatn-Black.woff2",),
-      "bold": ("Vazirmatn-Bold.woff2",),
-      "light": ("Vazirmatn-Light.woff2",),
-      "medium": ("Vazirmatn-Medium.woff2",),
-      "regular": ("Vazirmatn-Regular.woff2",),
-      "thin": ("Vazirmatn-Thin.woff2",),
+      "black": ("Vazirmatn-FD-Black.woff2"),
+      "extra-bold": ("Vazirmatn-FD-ExtraBold.woff2"),
+      "bold": ("Vazirmatn-FD-Bold.woff2"),
+      "semi-bold": ("Vazirmatn-FD-SemiBold.woff2"),
+      "medium": ("Vazirmatn-FD-Medium.woff2"),
+      "regular": ("Vazirmatn-FD-Regular.woff2"),
+      "light": ("Vazirmatn-FD-Light.woff2"),
+      "extra-light": ("Vazirmatn-FD-ExtraLight.woff2"),
+      "thin": ("Vazirmatn-FD-Thin.woff2"),
     ),
   ),
 );

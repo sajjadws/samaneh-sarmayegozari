@@ -41,12 +41,15 @@ export const DataTable = ({
   selectors = [],
   showPagination = true,
   showSearchBox = true,
+  modalContent,
   showPerPage = true,
   showRowNumber = true,
   rowIdAccessor = "id",
   emptyState,
   rowId,
   className,
+  title,
+  description,
 }) => {
   const sp = useSearchParams();
   const pageParam = Number(sp.get("page")) || 1;
@@ -80,7 +83,13 @@ export const DataTable = ({
   const getRowId = useCallback((row) => row?.original?.[rowIdAccessor] ?? row?.id, [rowIdAccessor]);
 
   return (
-    <div className={cn("d-flex flex-column gap-4 overflow-x-scroll p-4", className)}>
+    <div className={cn("d-flex flex-column bg-surface-color gap-4 overflow-x-scroll p-4", className)}>
+      {(title || description) && (
+        <div>
+          {title && <h2 className="txt-size-mid-title font-weight-bold text-color">{title}</h2>}
+          {description && <p className="txt-size-title secondary-text-color">{description}</p>}
+        </div>
+      )}
       {selectors.length > 4 && showSearchBox !== false && (
         <SearchTable className="mis-2 min-w-44" query={queryParam} queryTitle="search" />
       )}
@@ -95,11 +104,16 @@ export const DataTable = ({
         )}
         <div
           className={cn(
+            showSearchBox === false &&
+              "d-flex justify-content-end align-items-center flex-row-md-reverse flex-md-wrap max-w-lg-fit-content justify-content-lg-end grow-1 flex-row gap-2",
             selectors.length <= 4 &&
-              "d-flex align-items-end flex-row-md-reverse flex-md-wrap max-w-lg-fit-content justify-content-lg-end max-w-42 grow-1 flex-row gap-2",
+              showSearchBox !== false &&
+              "d-flex justify-content-end align-items-center flex-row-md-reverse flex-md-wrap max-w-lg-fit-content justify-content-lg-end max-w-42 grow-1 flex-row gap-2",
             selectors.length > 4 && "d-grid grid-1 grid-md-3 grid-xl-5 gap-2",
           )}
         >
+          {modalContent && modalContent}
+
           {showPerPage !== false && (
             <FilterTable
               item={{
@@ -117,18 +131,13 @@ export const DataTable = ({
 
           {checkIsArray(selectors) &&
             selectors.map((item, idx) => (
-              <FilterTable
-                key={idx}
-                item={item}
-                queryTitle={item?.queryTitle}
-                options={item?.options}
-              />
+              <FilterTable key={idx} item={item} queryTitle={item?.queryTitle} options={item?.options} />
             ))}
         </div>
       </div>
 
       {loading ? (
-        <PublicLoader/>
+        <PublicLoader />
       ) : (data?.length ?? 0) > 0 ? (
         <Table>
           <TableHeader>

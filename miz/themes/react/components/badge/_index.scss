@@ -3,7 +3,6 @@
 @use "../../../../sass/kernel" as *;
 @use "../../config" as *;
 @use "sass:list";
-@use "sass:list";
 @use "sass:map";
 
 $badge-transition: 150ms ease;
@@ -62,6 +61,31 @@ $badge-sizes: (
     height: 44px,
     padding: 0,
   ),
+  success: (
+    background: var(--success-regular),
+    color: var(--white),
+    background-hover: color-mix(in srgb, var(--success-regular) 100%, black 20%),
+  ),
+  warning: (
+    background: var(--warning-regular),
+    color: var(--white),
+    background-hover: color-mix(in srgb, var(--warning-regular) 100%, black 20%),
+  ),
+  danger: (
+    background: var(--danger-regular),
+    color: var(--white),
+    background-hover: color-mix(in srgb, var(--danger-regular) 100%, black 20%),
+  ),
+  information: (
+    background: var(--information-regular),
+    color: var(--white),
+    background-hover: color-mix(in srgb, var(--information-regular) 100%, black 20%),
+  ),
+  disabled: (
+    background: var(--disabled-regular),
+    color: var(--white),
+    background-hover: color-mix(in srgb, var(--disabled-regular) 100%, black 20%),
+  ),
 );
 
 .badge {
@@ -74,7 +98,7 @@ $badge-sizes: (
 
   @extend .font-weight-medium,
     .txt-size-small,
-    .radius-all-small,
+    .radius-all-medium,
     .bw-1,
     .border-transparent-color,
     .border-style-solid,

@@ -1,0 +1,127 @@
+@use "../../../../sass/config/_typography" as *;
+@use "../../../../sass/kernel" as *;
+@use "../../config" as *;
+@use "sass:map";
+
+.delete-modal {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 30px 12px 12px;
+
+  .delete-icon {
+    width: 104px;
+    height: 104px;
+    border-radius: 50%;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    color: #dc3636;
+    background: #fff5f5;
+    border: 3px solid #fff;
+
+    box-shadow:
+      0 0 12px rgba(239, 68, 68, 0.35),
+      0 0 25px rgba(239, 68, 68, 0.2);
+
+    margin-bottom: 20px;
+  }
+
+  .delete-title {
+    font-size: 26px;
+    font-weight: 700;
+    color: #064e3b;
+    margin: 0 0 16px;
+  }
+
+  .delete-description {
+    font-size: 20px;
+    line-height: 1.8;
+    font-weight: 500;
+    color: #777;
+    margin: 0;
+    max-width: 600px;
+  }
+
+  .delete-actions {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+
+    margin-top: 40px;
+
+    button {
+      min-width: 145px;
+      padding: 14px 28px;
+      border: none;
+      border-radius: 9px;
+
+      font-family: inherit;
+      font-size: 20px;
+      font-weight: 600;
+
+      cursor: pointer;
+      transition: all 0.2s ease;
+
+      &:disabled {
+        opacity: 0.6;
+        cursor: not-allowed;
+      }
+    }
+
+    .delete-cancel-btn {
+      background: #21865e;
+      color: #fff;
+
+      &:hover:not(:disabled) {
+        background: #176d4b;
+      }
+    }
+
+    .delete-submit-btn {
+      background: #dc2929;
+      color: #fff;
+
+      &:hover:not(:disabled) {
+        background: #b91c1c;
+      }
+    }
+  }
+}
+
+@media (max-width: 480px) {
+  .delete-modal {
+    padding: 20px 4px 8px;
+
+    .delete-icon {
+      width: 85px;
+      height: 85px;
+    }
+
+    .delete-title {
+      font-size: 21px;
+    }
+
+    .delete-description {
+      font-size: 16px;
+    }
+
+    .delete-actions {
+      gap: 10px;
+      margin-top: 28px;
+
+      button {
+        min-width: 0;
+        flex: 1;
+        padding: 12px 16px;
+        font-size: 16px;
+      }
+    }
+  }
+}
