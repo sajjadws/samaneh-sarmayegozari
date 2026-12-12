@@ -1,37 +1,36 @@
-"use client";
-
 import { createColumnHelper } from "@tanstack/react-table";
-import CellActions from "./cell-actions";
-import { Badge } from "@/miz/themes/react";
+import CellActions from "./cellactions";
+import StatusActions from "./statusactions";
+import { Badge } from "@/miz/themes/react/badge/badge";
 
 const columnHelper = createColumnHelper();
 
 export const columns = columnHelper.columns([
-  columnHelper.accessor((row) => row.lastName, {
-    id: "lastName",
-    header: "شناسه تیکت",
+  columnHelper.accessor("fullName", {
+    header: "نام و نام خانوادگی",
   }),
-  columnHelper.accessor((row) => Number(row.age), {
-    id: "age",
-    header: "موضوع",
+  columnHelper.accessor("phoneNumber", {
+    header: "شماره موبایل",
   }),
-  columnHelper.accessor("visits", {
-    header: "زمان درخواست",
+  columnHelper.accessor("loginDate", {
+    header: "تاریخ ثبت نام",
   }),
-  columnHelper.accessor("status", {
-    header: "وضعیت انتشار",
+  columnHelper.accessor("account-status", {
+    header: "وضعیت حساب",
     cell: () => {
       return (
         <Badge variant="secondary" className="on-primary-color radius-all-full">
-          درحال بررسی
+          فعال
         </Badge>
       );
     },
   }),
+  columnHelper.accessor("status", {
+    header: "وضعیت احراز هویت",
+    cell: (cellData) => <StatusActions cellData={cellData} />,
+  }),
   columnHelper.accessor("progress", {
     header: "عملیات",
-    cell: ({ row }) => {
-      return <CellActions cellData={row.original} />;
-    },
+    cell: (cellData) => <CellActions cellData={cellData} />,
   }),
 ]);
