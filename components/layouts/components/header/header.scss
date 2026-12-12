@@ -20,11 +20,15 @@
   height: 32px;
 }
 
-.dropdown-content {
-  width: 160px;
+// .dropdown-content {
+//   width: 160px;
+// }
+
+.dropdown-content-notification {
+  width: 377px;
 }
 
-.dropdown-content,
+[class*="dropdown-content"],
 .dropdown-submenu-content {
   transform-origin: top center;
   animation: dropdown-slide-down 250ms linear;
