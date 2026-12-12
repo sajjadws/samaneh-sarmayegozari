@@ -31,7 +31,7 @@ const testData = [
 
 export default function UserRequestsPage() {
   return (
-    <>
+    <div className="d-flex flex-column gap-8">
       <PageHeader
         title="درخواست‌های من"
         description="مدیریت و پیگیری درخواست‌های مالی خود"
@@ -63,6 +63,6 @@ export default function UserRequestsPage() {
           showRowNumber={false}
         />
       </Suspense>
-    </>
+    </div>
   );
 }
