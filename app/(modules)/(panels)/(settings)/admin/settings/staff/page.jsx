@@ -1,6 +1,6 @@
 import { DataTable, PageHeader } from "@/miz/themes/react";
 import { Suspense } from "react";
-import { columns } from "../components/columns";
+import { columns } from "./components/columns";
 
 const testData = [
   { id: 1, fullName: "محسن میرزایی", phoneNumber: "09123456789" },
@@ -17,52 +17,17 @@ const testData = [
   { id: 12, fullName: "امیر محمدی", phoneNumber: "09123456789" },
 ];
 
-const selectors = [
-  {
-    title: "احراز هویت",
-    queryTitle: "Identity Verification",
-    options: [
-      {
-        title: "تأیید شده",
-        value: "approved",
-      },
-      {
-        title: "رد شده",
-        value: "under Review",
-      },
-      {
-        title: "در حال بررسی",
-        value: "Rejected",
-      },
-    ],
-  },
-  {
-    title: "وضعیت حساب",
-    queryTitle: "Account Status",
-    options: [
-      {
-        title: "فعال",
-        value: "Active",
-      },
-      {
-        title: "غیر فعال",
-        value: "Inactive",
-      },
-    ],
-  },
-];
-
 export default function StaffManagement() {
   return (
-    <div>
+    <div className="d-flex flex-column gap-6">
       <PageHeader title="مدیریت کارکنان" description="مدیریت حساب‌ها و نقش‌های کاربران سامانه" />
       <Suspense>
         <DataTable
           className="bg-card-color radius-all-small shadow-light"
           data={testData}
           columns={columns}
-          selectors={selectors}
           showRowNumber={false}
+          showPerPage={false}
         />
       </Suspense>
     </div>

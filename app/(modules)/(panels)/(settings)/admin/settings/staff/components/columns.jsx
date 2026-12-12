@@ -1,6 +1,8 @@
+"use client";
+
 import { createColumnHelper } from "@tanstack/react-table";
-import CellActions from "./cellactions";
-import StatusActions from "./statusactions";
+import CellActions from "./cell-action";
+import StatusActions from "./status-actions";
 import { Badge } from "@/miz/themes/react/badge/badge";
 
 const columnHelper = createColumnHelper();
@@ -16,7 +18,7 @@ export const columns = columnHelper.columns([
     header: "تاریخ ثبت نام",
   }),
   columnHelper.accessor("account-status", {
-    header: "وضعیت حساب",
+    header: "نقش",
     cell: () => {
       return (
         <Badge variant="secondary" className="on-primary-color radius-all-full">
@@ -26,7 +28,7 @@ export const columns = columnHelper.columns([
     },
   }),
   columnHelper.accessor("status", {
-    header: "وضعیت احراز هویت",
+    header: "وضعیت",
     cell: (cellData) => <StatusActions cellData={cellData} />,
   }),
   columnHelper.accessor("progress", {
