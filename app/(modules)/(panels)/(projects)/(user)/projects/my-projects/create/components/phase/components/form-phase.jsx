@@ -1,0 +1,124 @@
+"use client";
+
+import { zodResolver } from "@hookform/resolvers/zod";
+import { Controller, useForm } from "react-hook-form";
+import { phaseSchema } from "../validations/phase-chema";
+import { Separator, Field, FieldError, FieldGroup, FieldLabel, Input, Button } from "@/miz/themes/react";
+import { PersianDatePicker } from "@/miz/themes/react";
+
+export default function FormPhase({ initialData, onSave, onCancel }) {
+  const {
+    register,
+    handleSubmit,
+    control,
+    formState: { errors, isSubmitting },
+  } = useForm({
+    resolver: zodResolver(phaseSchema),
+
+    mode: "onChange",
+
+    defaultValues: {
+      title: initialData?.title ?? "",
+      description: initialData?.description ?? "",
+      startDate: initialData?.startDate ?? "",
+      endDate: initialData?.endDate ?? "",
+      targetAmount: initialData?.targetAmount ?? "",
+      expectedRevenue: initialData?.expectedRevenue ?? "",
+      expectedProfit: initialData?.expectedProfit ?? "",
+    },
+  });
+
+  const onSubmit = async (values) => {
+    try {
+      await onSave?.(values);
+    } catch (error) {
+      console.error("خطا در ذخیره فاز:", error);
+    }
+  };
+
+  return (
+    <div className="scroll-form overflow-hidden">
+      <div className="bg-color radius-all-normal form-phase d-flex flex-column gap-5">
+        <form onSubmit={handleSubmit(onSubmit)}>
+          <FieldGroup className="d-flex flex-column gap-5">
+            <Field className="d-flex flex-column gap-1">
+              <FieldLabel>عنوان فاز</FieldLabel>
+              <Input {...register("title")} />
+              {errors.title && <FieldError className="danger-regular-color">{errors.title.message}</FieldError>}
+            </Field>
+
+            <Field className="d-flex flex-column gap-1">
+              <FieldLabel>توضیحات</FieldLabel>
+              <textarea {...register("description")} rows={4} className="w-100" />
+              {errors.description && (
+                <FieldError className="danger-regular-color">{errors.description.message}</FieldError>
+              )}
+            </Field>
+
+            <div className="d-flex gap-3">
+              <Field className="d-flex flex-column gap-1">
+                <FieldLabel>تاریخ شروع</FieldLabel>
+
+                <Controller
+                  name="startDate"
+                  control={control}
+                  render={({ field }) => <PersianDatePicker value={field.value} onChange={field.onChange} />}
+                />
+
+                {errors.startDate && (
+                  <FieldError className="danger-regular-color">{errors.startDate.message}</FieldError>
+                )}
+              </Field>
+
+              <Field className="d-flex flex-column gap-1">
+                <FieldLabel>تاریخ پایان</FieldLabel>
+
+                <Controller
+                  name="endDate"
+                  control={control}
+                  render={({ field }) => <PersianDatePicker value={field.value} onChange={field.onChange} />}
+                />
+
+                {errors.endDate && <FieldError className="danger-regular-color">{errors.endDate.message}</FieldError>}
+              </Field>
+            </div>
+
+            <Field className="d-flex flex-column gap-1">
+              <FieldLabel>مبلغ هدف (تومان)</FieldLabel>
+              <Input type="number" {...register("targetAmount")} />
+              {errors.targetAmount && (
+                <FieldError className="danger-regular-color">{errors.targetAmount.message}</FieldError>
+              )}
+            </Field>
+
+            <Field className="d-flex flex-column gap-1">
+              <FieldLabel>درآمد پیش‌بینی شده (تومان)</FieldLabel>
+              <Input type="number" {...register("expectedRevenue")} />
+              {errors.expectedRevenue && (
+                <FieldError className="danger-regular-color">{errors.expectedRevenue.message}</FieldError>
+              )}
+            </Field>
+
+            <Field className="d-flex flex-column gap-1">
+              <FieldLabel>سود پیش‌بینی شده (تومان)</FieldLabel>
+              <Input type="number" {...register("expectedProfit")} />
+              {errors.expectedProfit && (
+                <FieldError className="danger-regular-color">{errors.expectedProfit.message}</FieldError>
+              )}
+            </Field>
+
+            <div className="d-flex justify-content-end gap-3">
+              <Button type="submit" disabled={isSubmitting}>
+                {initialData ? "ویرایش " : "تایید"}
+              </Button>
+
+              <Button type="button" onClick={onCancel} disabled={isSubmitting}>
+                انصراف
+              </Button>
+            </div>
+          </FieldGroup>
+        </form>
+      </div>
+    </div>
+  );
+}
