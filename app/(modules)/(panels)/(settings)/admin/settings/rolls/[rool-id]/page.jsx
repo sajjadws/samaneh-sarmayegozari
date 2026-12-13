@@ -4,6 +4,7 @@ import { DataTable } from "@/miz/themes/react";
 import { PageHeader } from "@/miz/themes/react/page-header/page-header";
 import { Suspense } from "react";
 import { columns } from "./components/columns";
+import { useState } from "react";
 
 const testData = [
   {
@@ -42,9 +43,9 @@ const testData = [
     key: "reports",
     title: "گزارش‌ها",
     view: true,
-    create: false,
-    edit: false,
-    delete: false,
+    create: true,
+    edit: true,
+    delete: true,
   },
 ];
 
