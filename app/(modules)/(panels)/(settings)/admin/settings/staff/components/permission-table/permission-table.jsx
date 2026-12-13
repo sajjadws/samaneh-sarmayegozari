@@ -3,6 +3,8 @@
 import { useState } from "react";
 import { DataTable } from "@/miz/themes/react";
 import { columns as createColumns } from "./components/columns";
+import SubmitButton from "@/miz/themes/react/submit-button/submit-button";
+import { Button } from "@/miz/themes/react";
 
 const permissions = [
   { id: "projects", title: "مدیریت طرح ها" },
@@ -28,14 +30,20 @@ export default function PermossionTable() {
   const tableColumns = createColumns(selectedPermissions, handlePermissionChange);
 
   return (
-    <DataTable
-      className="bg-card-color radius-all-small shadow-light"
-      columns={tableColumns}
-      data={permissions}
-      showRowNumber={false}
-      showPerPage={false}
-      showPagination={false}
-      showSearchBox={false}
-    />
+    <>
+      <DataTable
+        className="bg-color"
+        columns={tableColumns}
+        data={permissions}
+        showRowNumber={false}
+        showPerPage={false}
+        showPagination={false}
+        showSearchBox={false}
+      />
+      <div className="d-flex justify-content-end gap-3">
+        <Button variant="outline">انصراف</Button>
+        <SubmitButton title="ایجاد حساب" className="txt-size-normal py-5" />
+      </div>
+    </>
   );
 }
