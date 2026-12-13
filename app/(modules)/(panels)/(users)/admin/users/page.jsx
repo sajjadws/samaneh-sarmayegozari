@@ -56,9 +56,9 @@ const selectors = [
   },
 ];
 
-export default function TicketsManagementPage() {
+export default function UsersManagementPage() {
   return (
-    <>
+    <div className="d-flex flex-column gap-8">
       <PageHeader title="مدیریت کاربران" description="مشاهده اطلاعات کاربران، بررسی وضعیت حساب و احراز هویت" />
       <Suspense>
         <DataTable
@@ -69,6 +69,6 @@ export default function TicketsManagementPage() {
           showRowNumber={false}
         />
       </Suspense>
-    </>
+    </div>
   );
 }
