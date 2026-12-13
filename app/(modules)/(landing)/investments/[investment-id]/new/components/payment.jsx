@@ -19,16 +19,6 @@ export default function Payment() {
       <section className="section align-items-start gap-9">
         <h1 className="txt-size-high-title primary-color">مرحله دوم) پیش نمایش و پرداخت</h1>
         <div className="d-flex align-items-center justify-content-space-between bg-white-color shadow-1 radius-all-small w-100 px-10 py-5">
-          {/* <div className="w-60">
-            <div className="d-flex flex-column gap-4">
-              <p className="txt-size-high-title title-text-color">طرح توسعه مجموعه مسکونی</p>
-              <p className="txt-size-title secondary-text-color">مجری طرح : شرکت نمونه</p>
-            </div>
-            <p className="txt-size-title text-color">
-              لورم ایپسوم متن ساختگی با تولید سادگی نامفهوم از صنعت چاپ، و با استفاده از طراحان گرافیک است، چاپگرها و
-              متون بلکه روزنامه و مجله در ستون و سطرآنچنان که لازم است،
-            </p>
-          </div> */}
           <div className="w-100">
             <ul className="w-72">
               <li className="d-flex justify-content-space-between align-items-center bw-1 bb-style-solid border-color w-100 p-8">
