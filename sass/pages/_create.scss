@@ -1,0 +1,171 @@
+.scroll-form {
+  height: 500px;
+  overflow-y: scroll;
+}
+
+.border-red {
+  border: 1px solid red;
+}
+
+.height-description {
+  height: 156px;
+}
+
+.button-next-footer {
+  right: 90%;
+}
+.shadow-light {
+  box-shadow: 0px 2px 2px 0px var(--shadow);
+}
+
+.form-phase {
+  width: 575px;
+}
+
+.width-modal {
+  width: 1080px;
+}
+
+.documents-step {
+  min-width: 200px;
+  padding: 10px 20px;
+  text-align: center;
+  border-radius: 50px;
+  font-size: 14px;
+  text-wrap: nowrap;
+  max-width: 300px;
+}
+
+.documents-step.completed {
+  border: 2px solid var(--button);
+  background-color: var(--button);
+  color: var(--button-text);
+}
+
+.documents-step.active {
+  border: 3px solid var(--specific);
+  outline: 2px solid var(--primary-light);
+  box-shadow: 0 0px 10px #45b886;
+  background-color: var(--button);
+  color: var(--button-text);
+}
+
+.documents-step.pending {
+  background: #fff;
+  color: var(--secondary-text);
+  border: 1px solid var(--secondary-text);
+}
+
+.documents-step-arrow {
+  flex: 0 0 78%;
+  height: 1px;
+  background: var(--secondary-text);
+}
+
+.documents-step-arrow::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 50%;
+  width: 8px;
+  height: 8px;
+  border-left: 1.5px solid #82938f;
+  border-bottom: 1.5px solid #82938f;
+  transform: translateY(-50%) rotate(45deg);
+}
+
+.section-description {
+  font-size: 14px;
+  color: #82908c;
+  margin-bottom: 14px;
+}
+
+.cover-upload,
+.documents-upload {
+  min-height: 250px;
+  border: 1.5px dashed #9ba9a5;
+  border-radius: 50px;
+}
+
+.cover-preview {
+  height: 220px;
+}
+
+.gallery-upload {
+  min-height: 250px;
+  border: 1.5px dashed #9ba9a5;
+  border-radius: 45px;
+  justify-content: flex-start;
+  flex-wrap: wrap;
+}
+
+.add-image {
+  width: 164px;
+  height: 204px;
+  flex-shrink: 0;
+}
+
+.gallery-item {
+  width: 164px;
+  height: 204px;
+  background: #f1f4f3;
+}
+
+.gallery-item > span {
+  background: #0009;
+  text-overflow: ellipsis;
+}
+
+.remove-file {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  width: 27px;
+  height: 27px;
+}
+
+.documents-upload {
+  min-height: 250px;
+}
+
+.document-item {
+  background: #f4f7f6;
+}
+
+.delete-confirm-modal {
+  width: 350px;
+}
+
+.delete-confirm-icon {
+  width: 48px;
+  height: 48px;
+  border: 2px solid #ffffff;
+  box-shadow: 0 0 10 0px #ffcccc;
+}
+
+.delete-cancel-btn {
+  transition: all 0.2s ease;
+  border: 1px solid var(--success-regular);
+}
+
+.delete-submit-btn {
+  transition: all 0.2s ease;
+  border: 1px solid var(--danger-regular);
+}
+
+.delete-cancel-btn:hover {
+  background: var(--success-light);
+  border: 1px solid var(--success-regular);
+  color: var(--success-regular);
+}
+
+.delete-submit-btn:hover {
+  background: var(--danger-light);
+  border: 1px solid var(--danger-regular);
+  color: var(--danger-regular);
+}
+
+.delete-confirm-actions button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
