@@ -1,0 +1,17 @@
+.divider-step {
+  left: 100%;
+  transform: translateX(-100%);
+  width: 24px;
+}
+
+.divider-step::after {
+  content: "";
+  width: 1px;
+  height: calc(100% - 1rem);
+  border-color: var(--primary);
+  border-style: dashed;
+  border-width: 1px;
+  position: absolute;
+  left: 50%;
+  margin-top: 0.5rem;
+}
