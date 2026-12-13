@@ -117,15 +117,27 @@ $conf-align-self: (
 $conf-align-items: (
   responsive: true,
 );
-$conf-text-align: (
-  responsive: true,
+$conf-text-align:(
+  responsive:true
 );
-$conf-text-transform: (
-  responsive: true,
+$conf-text-transform:(
+  responsive:true
 );
-$conf-text-decoration: (
-  responsive: true,
+$conf-text-decoration-line:(
+  responsive:true
 );
-$conf-font-style: (
-  responsive: true,
+$conf-text-decoration:(
+  responsive:true
+);
+$conf-font-style:(
+  responsive:true
+);
+$conf-white-space:(
+  responsive:true
+);
+$conf-text-wrap:(
+  responsive:true
+);
+$conf-list-style:(
+  responsive:true
 );

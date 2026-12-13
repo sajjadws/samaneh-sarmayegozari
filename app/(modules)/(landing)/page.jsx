@@ -8,7 +8,6 @@ import {
   CardTitle,
   Progress,
   ProgressIndicator,
-  ProgressLabel,
   ProgressTrack,
   ProgressValue,
 } from "@/miz/themes/react";
@@ -20,14 +19,14 @@ export default function HomePage() {
   return (
     <main className="d-block">
       <section className="section">
-        <div className="container flex-row gap-3">
-          <div className="flex-column block w-52 gap-6 p-5">
+        <div className="container flex-row gap-3 flex-md-column">
+          <div className="flex-column block w-52 gap-6 p-5 order-md-2 w-md-100 align-items-md-center">
             <div className="d-flex flex-column gap-4">
-              <h1 className="txt-size-extra-title font-weight-bold title-text-color">
+              <h1 className="txt-size-extra-title font-weight-bold title-text-color txt-align-md-center">
                 حمایت از ایده ها،
                 <br /> سرمایه گذاری برای آینده
               </h1>
-              <p className="txt-size-title text-color">
+              <p className="txt-size-title text-color txt-align-md-center">
                 لورم ایپسوم متن ساختگی با تولید سادگی نامفهوم از صنعت چاپ، و با استفاده از طراحان گرافیک است، چاپگرها و
                 متون بلکه روزنامه و مجله در ستون و سطرآنچنان که لازم است، و برای شرایط فعلی تکنولوژی مورد نیاز، و
                 کاربردهای متنوع با هدف بهبود ابزارهای کاربردی می باشد، کتابهای زیادی در شصت و سه درصد گذشته حال و آینده،
@@ -40,7 +39,7 @@ export default function HomePage() {
             </Button>
           </div>
           <Image
-            className="w-64 object-cover"
+            className="w-64 w-md-100 object-cover"
             src="/media/images/sarmayeh.png"
             alt="hero image"
             width={640}
@@ -49,7 +48,7 @@ export default function HomePage() {
         </div>
       </section>
       <section className="section">
-        <div className="container w-100 flex-row gap-6">
+        <div className="container w-100 flex-row flex-md-column gap-6">
           <div className="align-items-center flex-column border-secondary-color border-style-solid bw-1 radius-all-normal bg-white-color block w-100 gap-4 py-8">
             <IconUsersGroup className="secondary-color" size={50} stroke={2} />
             <hr className="border-color bw-1 border-style-solid w-20" />
@@ -73,7 +72,7 @@ export default function HomePage() {
       <section className="section">
         <div className="align-items-center container w-100 gap-4">
           <h2 className="txt-size-high-title primary-color font-weight-bold">طرح های موفق</h2>
-          <div className="d-grid grid-3 gap-6">
+          <div className="d-grid grid-3 grid-lg-2 grid-md-1 gap-6">
             <Card className="flex-column shadow-1 radius-all-normal gap-4 p-5">
               <CardHeader className="position-relative">
                 <Image
@@ -182,7 +181,7 @@ export default function HomePage() {
       <section className="section">
         <div className="align-items-center container w-100 gap-4">
           <h2 className="txt-size-high-title primary-color font-weight-bold">فراخوان‌های جذب سرمایه</h2>
-          <div className="d-grid grid-3 gap-6">
+          <div className="d-grid grid-3 grid-lg-2 grid-md-1 gap-6">
             <Card className="flex-column radius-all-large shadow-1 gap-4 p-5">
               <CardHeader className="position-relative">
                 <Image

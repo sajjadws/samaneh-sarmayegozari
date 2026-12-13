@@ -35,14 +35,8 @@ $total-list: (
   $col-gap,
   $letter-spacing,
   $font-size,
-  $text-transform,
-  $text-align,
-  $text-decoration-line,
-  $text-decoration-style,
-  $font-style,
+  $txt-type,
   $icon-size,
-  $white-space,
-  $text-wrap,
   $top-list,
   $bottom-list,
   $left-list,
@@ -50,8 +44,6 @@ $total-list: (
   $inset-inline-start-list,
   $inset-inline-end-list,
   $line-height,
-  $list-style-type,
-  $list-style-position
 );
 
 @function get-greatest-break-point() {
