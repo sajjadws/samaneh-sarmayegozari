@@ -18,7 +18,7 @@ export default function RollModal() {
           <span className="primary-color txt-size-title font-weight-bold">اپراتور</span>
           <label
             className="border-color border-style-solid bw-1 d-flex align-items-center justify-content-center"
-            htmlFor="active"
+            htmlFor="operator"
           >
             <IconCheck size={16} className="opacity-0" />
           </label>
@@ -27,14 +27,14 @@ export default function RollModal() {
           <input
             className="position-absolute right-0 opacity-0"
             type="radio"
-            id="inActive"
+            id="supervisor"
             name="rollModal"
             value="inActive"
           />
           <span className="primary-color txt-size-title font-weight-bold"> ناظر</span>
           <label
             className="border-color border-style-solid bw-1 d-flex align-items-center justify-content-center"
-            htmlFor="inActive"
+            htmlFor="supervisor"
           >
             <IconCheck size={16} className="opacity-0" />
           </label>
@@ -43,14 +43,14 @@ export default function RollModal() {
           <input
             className="position-absolute right-0 opacity-0"
             type="radio"
-            id="inActive"
+            id="user"
             name="rollModal"
-            value="inActive"
+            value="onActive"
           />
           <span className="primary-color txt-size-title font-weight-bold"> کاربر</span>
           <label
             className="border-color border-style-solid bw-1 d-flex align-items-center justify-content-center"
-            htmlFor="inActive"
+            htmlFor="user"
           >
             <IconCheck size={16} className="opacity-0" />
           </label>

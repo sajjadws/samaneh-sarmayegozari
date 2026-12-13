@@ -7,12 +7,16 @@ import { Badge } from "@/miz/themes/react/badge/badge";
 import StatusAccount from "./account-status";
 
 export default function StatusActions({ cellData }) {
+  const userId = cellData.row.original.id;
+
   const [isOpen, setIsOpen] = useState(false);
 
   return (
     <div className="flex items-center gap-2">
       <Button variant="ghost" onClick={() => setIsOpen(true)} aria-label="ویرایش وضعیت">
-        <Badge variant="secondary">در حال بررسی</Badge>
+        <Badge variant="success" className="radius-all-full">
+          فعال
+        </Badge>
       </Button>
 
       <Modal

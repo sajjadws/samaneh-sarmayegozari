@@ -1,6 +1,8 @@
 import { DataTable, PageHeader } from "@/miz/themes/react";
 import { Suspense } from "react";
 import { columns } from "./components/columns";
+import CraeteStaff from "./components/create-staff";
+import "@/sass/pages/_staff.scss";
 
 const testData = [
   { id: 1, fullName: "محسن میرزایی", phoneNumber: "09123456789" },
@@ -21,6 +23,10 @@ export default function StaffManagement() {
   return (
     <div className="d-flex flex-column gap-6">
       <PageHeader title="مدیریت کارکنان" description="مدیریت حساب‌ها و نقش‌های کاربران سامانه" />
+      <div className="d-flex justify-content-end">
+        <CraeteStaff />
+      </div>
+
       <Suspense>
         <DataTable
           className="bg-card-color radius-all-small shadow-light"
