@@ -34,14 +34,10 @@ $dropdown-menu-sizes: (
 
 .dropdown-menu-content {
   min-width: map.get(map.get($dropdown-menu-sizes, default), min-width);
-  max-width: min(320px, calc(100vw - 16px));
+  max-width: min(400px, calc(100vw - 16px));
   max-height: var(--available-height);
   overflow-x: hidden;
   overflow-y: auto;
-
-  padding: map.get(map.get($dropdown-menu-sizes, default), padding);
-
-  color: var(--text);
   background-color: var(--background);
   border: 1px solid var(--border);
   border-radius: map.get(map.get($dropdown-menu-sizes, default), radius);
@@ -91,16 +87,12 @@ $dropdown-menu-sizes: (
   position: relative;
 
   display: flex;
-  align-items: center;
   gap: 8px;
 
   min-height: map.get(map.get($dropdown-menu-sizes, default), item-height);
-  padding-inline: 8px;
 
-  color: var(--text);
   font-size: map.get(map.get($dropdown-menu-sizes, default), font-size);
 
-  border-radius: 5px;
   outline: none;
   cursor: default;
   user-select: none;
@@ -109,11 +101,11 @@ $dropdown-menu-sizes: (
     background-color 120ms ease,
     color 120ms ease;
 
-  &[data-highlighted],
-  &[data-popup-open] {
-    background-color: var(--secondary);
-    color: var(--on-secondary);
-  }
+  // &[data-highlighted],
+  // &[data-popup-open] {
+  //   background-color: var(--secondary);
+  //   color: var(--on-secondary);
+  // }
 
   &[data-disabled] {
     opacity: 0.45;
