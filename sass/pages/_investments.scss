@@ -11,3 +11,41 @@
 .explorer-filter-item span {
   white-space: nowrap;
 }
+
+.explorer-page .input-group {
+  height: 40px !important;
+}
+
+.explorer-page .combobox-input-wrapper {
+  background-color: var(--fields) !important;
+}
+
+.explorer-page .combobox-input-wrapper,
+.range-input {
+  box-shadow: 0px 1px 2px 0px color-mix(in srgb, var(--shadow) 30%, transparent);
+}
+
+.explorer-page .range-input {
+  height: 40px !important;
+}
+
+.combobox-empty {
+  padding: 0 !important;
+}
+
+.combobox-content {
+  background-color: var(--fields);
+  box-shadow: 0px 2px 3px 0px color-mix(in srgb, var(--shadow) 30%, transparent);
+  font-weight: 600;
+  font-size: 20px;
+}
+
+.combobox-item[data-highlighted] {
+  background-color: var(--fields) !important;
+  color: var(--secondary) !important;
+}
+
+.combobox-item {
+  font-size: 16px;
+  transition: all 0.3s;
+}

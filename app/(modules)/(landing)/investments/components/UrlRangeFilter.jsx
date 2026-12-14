@@ -65,17 +65,11 @@ export default function UrlRangeFilter({
         min="0"
         value={from}
         onChange={(e) => setFrom(e.target.value)}
-        className="your-input-class h-100"
+        className="range-input h-100"
       />
       <span>تا:</span>
 
-      <Input
-        type="number"
-        min="0"
-        value={to}
-        onChange={(e) => setTo(e.target.value)}
-        className="your-input-class h-100"
-      />
+      <Input type="number" min="0" value={to} onChange={(e) => setTo(e.target.value)} className="range-input h-100" />
     </div>
   );
 }

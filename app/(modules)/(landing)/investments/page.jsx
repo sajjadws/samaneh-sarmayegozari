@@ -5,6 +5,7 @@ import "@/sass/pages/_investments.scss";
 import "@/public/css/miz.min.css";
 import ProjectsFilters from "./components/fillters";
 import { Suspense } from "react";
+import "@/sass/pages/_profille.scss";
 
 export default function ExplorerPage() {
   return (
