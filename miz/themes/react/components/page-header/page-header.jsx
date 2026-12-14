@@ -10,18 +10,16 @@ export function PageHeader({ className, title, description }) {
 
   return (
     <div className={cn("d-flex justify-content-space-between align-items-end flex-row", className)}>
-      <div>
-        <h1 className="txt-size-mid-title font-weight-bold text-color">{title}</h1>
-        {
-          description && <p className="txt-size-title secondary-text-color">{description}</p>
-        }
+      <div className="d-flex flex-column gap-4">
+        <h1 className="txt-size-title font-weight-bold text-color">{title}</h1>
+        {description && <p className="txt-size-normal secondary-text-color font-weight-semi-bold">{description}</p>}
       </div>
 
       <div
         className="return-link d-flex align-items-center primary-color cursor-pointer gap-1"
         onClick={() => router.back()}
       >
-        <Button className="txt-size-normal user-select-none" variant="ghost">
+        <Button className="txt-size-normal user-select-none text-title-color" variant="ghost">
           <span>بازگشت</span>
           <IconArrowLeft />
         </Button>

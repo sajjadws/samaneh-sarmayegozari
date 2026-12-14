@@ -1,12 +1,6 @@
 "use client";
 
-import {
-  Button,
-  Field,
-  FieldError,
-  FieldLabel,
-  Input,
-} from "@/miz/themes/react";
+import { Button, Field, FieldError, FieldLabel, Input } from "@/miz/themes/react";
 import { IconWallet } from "@tabler/icons-react";
 import Image from "next/image";
 import { Controller, useForm } from "react-hook-form";
@@ -23,14 +17,15 @@ export default function Participation() {
   return (
     <>
       <section className="section align-items-start gap-9">
-        <h1 className="txt-size-high-title primary-color">مرحله اول) انتخاب فاز، مبلغ سرمایه‌گذاری و سهم</h1>
-        <div className="d-flex align-items-center bg-white-color shadow-1 radius-all-small gap-6 px-8 py-5">
-          <div className="w-60">
-            <div className="d-flex flex-column gap-4">
-              <p className="txt-size-high-title title-text-color">طرح توسعه مجموعه مسکونی</p>
-              <p className="txt-size-title secondary-text-color">مجری طرح : شرکت نمونه</p>
-            </div>
-            <p className="txt-size-title text-color">
+        <h1 className="txt-size-high-title primary-color font-weight-bold">
+          مرحله اول) انتخاب فاز، مبلغ سرمایه‌گذاری و سهم
+        </h1>
+        <div className="d-flex align-items-center bg-white-color shadow-1 radius-all-small gap-10 px-8 py-5">
+          <div className="d-flex flex-column w-60 gap-5">
+            <p className="txt-size-high-title title-text-color font-weight-bold">طرح توسعه مجموعه مسکونی</p>
+            <p className="txt-size-title secondary-text-color font-weight-semi-bold">مجری طرح : شرکت نمونه</p>
+
+            <p className="txt-size-title text-color font-weight-semi-bold txt-align-justify">
               لورم ایپسوم متن ساختگی با تولید سادگی نامفهوم از صنعت چاپ، و با استفاده از طراحان گرافیک است، چاپگرها و
               متون بلکه روزنامه و مجله در ستون و سطرآنچنان که لازم است،
             </p>

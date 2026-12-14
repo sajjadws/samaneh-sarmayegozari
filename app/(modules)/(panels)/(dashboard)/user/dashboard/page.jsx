@@ -24,16 +24,18 @@ export default function AdminDashboardPage() {
                 <IconArrowLeft />
               </>
             }
+            className="shadow-light"
           />
           <EmptyDataTable
             headerTitle={"آخرین تراکنش ها"}
             title={"هنوز تراکنشی ثبت نشده است"}
             description={"به زودی تراکنش های شما در این بخش نمایش داده میشود."}
             imageSrc="/media/images/6105eff2-fb6a-4748-94be-be1e634d4b67 1.png"
+            className="shadow-light"
           />
         </div>
         <Suspense>
-          <Calendar className="order-lg-1 shadow-lg" lang="fa-IR" locale={faIR} />
+          <Calendar className="order-lg-1 shadow-light" lang="fa-IR" locale={faIR} />
         </Suspense>
       </div>
     </div>

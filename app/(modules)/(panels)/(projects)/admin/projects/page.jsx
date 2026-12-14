@@ -97,9 +97,20 @@ const selectors = [
 export default function AdminProjectPage() {
   return (
     <>
-      <PageHeader className="mb-8" title={"مدیریت طرح ها"} description={"مدیریت طرح های سرمایه گذاری، بررسی، تایید و مدیریت طرح های ثبت شده"}/>
+      <PageHeader
+        className="mb-8"
+        title={"مدیریت طرح ها"}
+        description={"مدیریت طرح های سرمایه گذاری، بررسی، تایید و مدیریت طرح های ثبت شده"}
+      />
       <Suspense>
-        <DataTable selectors={selectors} showRowNumber={false} className="radius-all-small shadow-1" columns={columns} data={data} showPerPage={false}/>
+        <DataTable
+          selectors={selectors}
+          showRowNumber={false}
+          className="radius-all-small shadow-light"
+          columns={columns}
+          data={data}
+          showPerPage={false}
+        />
       </Suspense>
     </>
   );

@@ -2,6 +2,7 @@ import { Button, DataTable, PageHeader } from "@/miz/themes/react";
 import { IconCashBanknoteUp, IconMinus, IconPlus, IconStairsUp, IconWallet } from "@tabler/icons-react";
 import { Suspense } from "react";
 import { columns } from "./components/columns";
+import Link from "next/link";
 
 const data = [
   {
@@ -110,7 +111,7 @@ export default function UserWallet() {
   return (
     <>
       <PageHeader className="mb-8" title="کیف پول" description="موجودی و گردش مالی حساب کاربری شما" />
-      <div className="d-grid grid-3 grid-lg-2 grid-sm-1 w-100 gap-4 mb-7">
+      <div className="d-grid grid-3 grid-lg-2 grid-sm-1 mb-7 w-100 gap-4">
         <div className="wrapper-count bg-surface-color radius-all-normal d-flex align-items-center justify-content-space-between w-100 px-4 py-4">
           <div className="d-flex flex-column gap-1">
             <span className="secondary-text-color txt-size-small font-weight-regular">مبلغ سرمایه گذاری شده</span>
@@ -124,10 +125,12 @@ export default function UserWallet() {
           <div className="d-flex flex-column gap-1">
             <span className="secondary-text-color txt-size-small font-weight-regular">موجودی کیف پول</span>
             <span className="txt-size-title font-weight-semi-bold">31/800/000 تومان</span>
-            <Button className="d-flex align-items-center gap-1" size="sm">
-              <IconPlus />
-              <span>افزایش موجودی</span>
-            </Button>
+            <Link href="/wallet/deposit">
+              <Button className="d-flex align-items-center gap-1" size="sm">
+                <IconPlus />
+                <span>افزایش موجودی</span>
+              </Button>
+            </Link>
           </div>
           <div className="wrapper-icon-count d-flex align-items-center justify-content-center radius-all-normal bg-success-light-color success-dark-color p-2">
             <IconWallet size={28} stroke={1.2} />
@@ -137,10 +140,12 @@ export default function UserWallet() {
           <div className="d-flex flex-column gap-1">
             <span className="secondary-text-color txt-size-small font-weight-regular">موجودی قابل برداشت</span>
             <span className="txt-size-title font-weight-semi-bold">5/800/000 تومان</span>
-            <Button className="d-flex align-items-center gap-1" size="sm" variant="outline">
-              <IconMinus />
-              <span>برداشت وجه</span>
-            </Button>
+            <Link href="/wallet/withdraw">
+              <Button className="d-flex align-items-center gap-1" size="sm" variant="outline">
+                <IconMinus />
+                <span>برداشت وجه</span>
+              </Button>
+            </Link>
           </div>
           <div className="wrapper-icon-count d-flex align-items-center justify-content-center radius-all-normal bg-warning-light-color warning-dark-color p-2">
             <IconCashBanknoteUp size={28} stroke={1.2} />
@@ -153,7 +158,7 @@ export default function UserWallet() {
           description={"لیست تراکنش‌های مالی شما در سامانه"}
           selectors={selectors}
           showRowNumber={false}
-          className="radius-all-small shadow-1"
+          className="radius-all-small shadow-light"
           columns={columns}
           data={data}
           showPerPage={false}
