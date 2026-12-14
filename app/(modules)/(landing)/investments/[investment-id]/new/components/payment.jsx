@@ -16,22 +16,22 @@ export default function Payment() {
 
   return (
     <>
-      <section className="section align-items-start gap-9">
-        <h1 className="txt-size-high-title primary-color">مرحله دوم) پیش نمایش و پرداخت</h1>
-        <div className="d-flex align-items-center justify-content-space-between bg-white-color shadow-1 radius-all-small w-100 px-10 py-5">
+      <section className="section align-items-start bg-color gap-9">
+        <h1 className="txt-size-high-title primary-color font-weight-bold">مرحله دوم) پیش نمایش و پرداخت</h1>
+        <div className="d-flex align-items-center justify-content-space-between bg-white-color shadow-light radius-all-small w-100 px-10 py-5">
           <div className="w-100">
             <ul className="w-72">
               <li className="d-flex justify-content-space-between align-items-center bw-1 bb-style-solid border-color w-100 p-8">
-                <span className="txt-size-title secondary-text-color">عنوان طرح</span>
-                <span className="txt-size-title primary-color">توسعه مجموعه مسکونی</span>
+                <span className="txt-size-title secondary-text-color font-weight-semi-bold">عنوان طرح</span>
+                <span className="txt-size-title primary-color font-weight-semi-bold">توسعه مجموعه مسکونی</span>
               </li>
               <li className="d-flex justify-content-space-between align-items-center bw-1 bb-style-solid border-color w-100 p-8">
-                <span className="txt-size-title secondary-text-color">مبلغ سرمایه گذاری شده</span>
-                <span className="txt-size-title primary-color">10/000/000 تومان</span>
+                <span className="txt-size-title secondary-text-color font-weight-semi-bold">مبلغ سرمایه گذاری شده</span>
+                <span className="txt-size-title primary-color font-weight-semi-bold">10/000/000 تومان</span>
               </li>
               <li className="d-flex justify-content-space-between align-items-center w-100 p-8">
-                <span className="txt-size-title secondary-text-color">تعداد سهم</span>
-                <span className="txt-size-title primary-color">50 سهم</span>
+                <span className="txt-size-title secondary-text-color font-weight-semi-bold">تعداد سهم</span>
+                <span className="txt-size-title primary-color font-weight-semi-bold">50 سهم</span>
               </li>
             </ul>
           </div>
@@ -44,9 +44,9 @@ export default function Payment() {
           />
         </div>
       </section>
-      <section className="section align-items-start gap-9">
-        <div className="bg-white-color shadow-1 radius-all-normal container w-100 gap-6 p-5">
-          <p className="primary-color txt-size-high-title">روش پرداخت</p>
+      <section className="section align-items-start bg-color gap-9">
+        <div className="bg-white-color shadow-light radius-all-normal container w-100 gap-6 p-5">
+          <p className="primary-color txt-size-high-title font-weight-bold">روش پرداخت</p>
           <div className="d-flex align-items-center radius-all-small w-100 gap-6 px-8 py-5">
             <div className="d-flex align-items-center border-color bw-1 border-style-solid radius-all-small w-50 gap-6 p-5">
               <div className="bg-primary-light-color radius-all-full aspect-ratio-1x1 h-fit-content overflow-hidden p-4">
