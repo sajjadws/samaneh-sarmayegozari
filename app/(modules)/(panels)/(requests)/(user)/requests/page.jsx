@@ -6,7 +6,7 @@ import { Suspense } from "react";
 import { columns } from "./components/columns";
 import { IconBrowserShare, IconWallet } from "@tabler/icons-react";
 import WalletActionCard from "./components/wallet-action-card";
-import "./_style.scss";
+import "@/sass/pages/_request.scss";
 
 const testData = [
   {
@@ -31,12 +31,8 @@ const testData = [
 
 export default function UserRequestsPage() {
   return (
-    <>
-      <PageHeader
-        title="درخواست‌های من"
-        description="مدیریت و پیگیری درخواست‌های مالی خود"
-        className="d-flex flex-column gap-6"
-      />
+    <div className="d-flex flex-column gap-8">
+      <PageHeader title="درخواست‌های من" description="مدیریت و پیگیری درخواست‌های مالی خود" />
       <div className="d-flex align-items-strech gap-4">
         <WalletActionCard
           title="افزودن کیف پول"
@@ -63,6 +59,6 @@ export default function UserRequestsPage() {
           showRowNumber={false}
         />
       </Suspense>
-    </>
+    </div>
   );
 }

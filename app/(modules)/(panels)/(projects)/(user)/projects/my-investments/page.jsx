@@ -45,7 +45,7 @@ const selectors = [
 
 export default function TicketsManagementPage() {
   return (
-    <>
+    <div className="d-flex flex-column gap-8">
       <PageHeader
         className="d-flex flex-column mb-8 gap-20"
         title="سرمایه گذاری‌های من"
@@ -60,6 +60,6 @@ export default function TicketsManagementPage() {
           showRowNumber={false}
         />
       </Suspense>
-    </>
+    </div>
   );
 }
