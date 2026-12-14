@@ -11,11 +11,11 @@ export default function InvestmentNewPage() {
       case 2:
         return <Payment />;
       case 3:
-        return <PaymentModalSuccessful />
+        return <PaymentModalSuccessful />;
       case 4:
-        return <PaymentModalFailed />
+        return <PaymentModalFailed />;
     }
   }
 
-  return handelStep(3);
+  return handelStep(1);
 }
