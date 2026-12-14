@@ -2,7 +2,16 @@
 
 import { useEffect, useState } from "react";
 import { Avatar, AvatarImage } from "@/miz/themes/react/avatar/avatar";
-import { IconBell, IconMoon, IconSun, IconUser, IconShieldCheck, IconLogout, IconCheck, IconArrowLeft } from "@tabler/icons-react";
+import {
+  IconBell,
+  IconMoon,
+  IconSun,
+  IconUser,
+  IconShieldCheck,
+  IconLogout,
+  IconCheck,
+  IconArrowLeft,
+} from "@tabler/icons-react";
 
 import {
   DropdownMenu,
@@ -121,7 +130,7 @@ export default function Header({ role, theme, setTheme }) {
                   <Link href="admin/notifications">
                     <Button className="w-100" variant="outline">
                       <span>مشاهده همه اعلان ها</span>
-                      <IconArrowLeft/>
+                      <IconArrowLeft />
                     </Button>
                   </Link>
                 </DropdownMenuItem>
