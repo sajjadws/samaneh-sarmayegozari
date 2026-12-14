@@ -150,7 +150,7 @@ export default function Header({ role, theme, setTheme }) {
                   <span className="secondary-text-color txt-size-subtitle">مدیر کل</span>
                 </div>
                 <div className="d-flex align-items-center avatar flex-wrap gap-6">
-                  <Avatar className="">
+                  <Avatar>
                     <AvatarImage
                       src="/media/images/profile.jpg"
                       alt="profile"
