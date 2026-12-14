@@ -6,8 +6,10 @@ $break-points: (
   sm: 478px,
 );
 // number of boxed space around should be equal with break points
-$header-space-horizontally: (20px, 20px, 17px, 14px, 14px);
-$header-space-vertically: (20px, 20px, 19px, 18px, 18px);
+// $header-space-horizontally: (20px, 20px, 17px, 14px, 14px);
+// $header-space-vertically: (20px, 20px, 19px, 18px, 18px);
+$header-space-horizontally: (80px, 80px, 60px, 30px, 20px);
+$header-space-vertically: (30px, 30px, 25px, 20px, 20px);
 $boxed-space-horizontally: (80px, 70px, 40px, 20px, 15px);
 $boxed-space-vertically: (32px, 32px, 20px, 15px, 10px);
 $conf-font-size-responsive: (1rem, 1rem, 0.8rem, 0.7rem, 0.7rem);

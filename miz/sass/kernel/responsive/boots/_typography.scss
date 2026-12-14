@@ -214,7 +214,7 @@ $class-list: (
         @for $i from 1 through list.length($conf-font-size-responsive){
             $break-point-value:list.nth($break-point-values,$i);
             $font-value:list.nth($conf-font-size-responsive,$i);
-            @if get-smallest-break-point() == $break-point-value{
+            @if get-greatest-break-point() == $break-point-value{
                 html{
                     --html-font-size: #{$font-value};
                     font-size:var(--html-font-size);
@@ -222,7 +222,7 @@ $class-list: (
             }
 
             @else{
-                @media screen and (width >= $break-point-value){
+                @media screen and (width <= $break-point-value){
                     html{
                         --html-font-size: #{$font-value};
                     }

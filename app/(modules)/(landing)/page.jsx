@@ -17,7 +17,7 @@ import Link from "next/link";
 
 export default function HomePage() {
   return (
-    <main className="d-block">
+    <>
       <section className="section">
         <div className="container flex-row gap-3 flex-md-column">
           <div className="flex-column block w-52 gap-6 p-5 order-md-2 w-md-100 align-items-md-center">
@@ -251,6 +251,6 @@ export default function HomePage() {
           </Link>
         </div>
       </section>
-    </main>
+    </>
   );
 }
