@@ -9,7 +9,12 @@ export function PageHeader({ className, title, description }) {
   const router = useRouter();
 
   return (
-    <div className={cn("d-flex justify-content-space-between align-items-end flex-row", className)}>
+    <div
+      className={cn(
+        "d-flex justify-content-space-between align-items-end flex-sm-column align-items-sm-start flex-row",
+        className,
+      )}
+    >
       <div className="d-flex flex-column gap-4">
         <h1 className="txt-size-title font-weight-bold text-color">{title}</h1>
         {description && <p className="txt-size-normal secondary-text-color font-weight-semi-bold">{description}</p>}

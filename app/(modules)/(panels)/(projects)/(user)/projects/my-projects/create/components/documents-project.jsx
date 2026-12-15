@@ -98,11 +98,13 @@ export default function DocumentsProjects({ setStep }) {
         </section>
 
         <section className="d-flex flex-column gap-4">
-          <h3 className="txt-size-title font-weight-bold">۲. تصاویر طرح</h3>
+          <h3 className="txt-size-title font-weight-bold text-color">۲. تصاویر طرح</h3>
 
-          <p className="section-description">تصاویر محیط، محصولات یا مراحل اجرای پروژه</p>
+          <p className="txt-size-normal font-weight-medium secondary-text-color">
+            تصاویر محیط، محصولات یا مراحل اجرای پروژه
+          </p>
 
-          <div className="gallery-upload d-flex align-items-center gap-4 px-5 py-5">
+          <div className="gallery-upload d-flex align-items-center flex-wrap gap-4 px-12 py-6">
             {images.map((image, index) => (
               <div className="gallery-item position-relative radius-all-normal overflow-hidden" key={index}>
                 <img src={image.preview} alt={image.name} className="h-100 w-100 object-cover" />
@@ -128,31 +130,38 @@ export default function DocumentsProjects({ setStep }) {
         <section className="documents-section d-flex flex-column gap-4">
           <h3 className="txt-size-title font-weight-bold">۳. مدارک و فایل‌ها</h3>
 
-          <div className="documents-upload">
+          <div className="documents-upload d-flex flex-column gap-4 px-12 py-6">
             {documents.map((doc, index) => (
-              <div className="document-item" key={index}>
-                <div className="document-info">
-                  <div className="document-icon">
-                    <IconFileDescription size={32} stroke={1.6} />
+              <div
+                className="document-item d-flex align-items-center justify-content-space-between bg-card-color shadow-light radius-all-medium px-6 py-4"
+                key={index}
+              >
+                <div className="d-flex align-items-center gap-3">
+                  <div className="document-icon d-flex justify-content-center align-items-center text-color bg-primary-light-color radius-all-small">
+                    <IconFileDescription size={28} stroke={1.2} />
                   </div>
                   <div className="document-details justify-content-start d-flex flex-column gap-3">
-                    <strong>{doc.name}</strong>
-                    <span>نام فایل</span>
+                    <strong className="txt-size-normal font-weight-medium text-color">{doc.name}</strong>
+                    <span className="txt-size-subtitle secondary-text-color">2.4MB</span>
                   </div>
                 </div>
-                <button type="button" className="delete-document" onClick={() => removeDocument(index)}>
+                <button
+                  type="button"
+                  className="delete-document d-flex align-items-center justify-content-center danger-regular-color border-none"
+                  onClick={() => removeDocument(index)}
+                >
                   <IconTrash size={24} stroke={1.8} />
                 </button>
               </div>
             ))}
 
-            <div className="add-document">
-              <div className="add-document-info">
-                <strong>افزودن مدرک جدید</strong>
-                <span>PDF , DOCX , XLSX</span>
+            <div className="add-document d-flex align-items-center justify-content-space-between bg-primary-light-color radius-all-normal px-6 py-4">
+              <div className="add-document-info d-flex flex-column gap-3">
+                <strong className="txt-size-normal font-weight-medium text-color">افزودن مدرک جدید</strong>
+                <span className="secondary-text-color txt-size-subtitle">PDF , DOCX , XLSX</span>
               </div>
 
-              <label className="choose-document">
+              <label className="choose-document bg-primary-color on-primary-color radius-all-small txt-size-normal font-weight-medium px-4 py-2">
                 انتخاب فایل
                 <input type="file" accept=".pdf,.docx,.xlsx" multiple onChange={handleDocuments} hidden />
               </label>
