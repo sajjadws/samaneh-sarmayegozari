@@ -10,7 +10,7 @@ export default function AdminUserManagementPage({ searchParams }) {
       <PageHeader className="mb-8" title={"تنظیمات"} description={"مدیریت کارکنان و سطح دسترسی سامانه"} />
       <div className="flex-column bg-surface-color radius-all-normal block w-100 gap-4 p-10 shadow-1">
         <Link
-          href={"admin/settings/staff"}
+          href={"/admin/settings/staff"}
           className="d-flex justify-content-space-between align-items-center bb-style-solid border-color bw-1 w-100 py-3"
         >
           <div className="d-flex align-items-center gap-4">
@@ -25,7 +25,7 @@ export default function AdminUserManagementPage({ searchParams }) {
           <IconChevronLeft />
         </Link>
         <Link
-          href={"admin/settings/roles"}
+          href={"/admin/settings/rolls"}
           className="d-flex justify-content-space-between align-items-center w-100 py-3"
         >
           <div className="d-flex align-items-center gap-4">

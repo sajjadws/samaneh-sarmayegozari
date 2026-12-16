@@ -100,7 +100,7 @@ export const DataTable = ({
         )}
       >
         {selectors.length <= 4 && showSearchBox !== false && (
-          <SearchTable className="min-w-44" query={queryParam} queryTitle="search" />
+          <SearchTable className="h-100 min-w-44" query={queryParam} queryTitle="search" />
         )}
         <div
           className={cn(

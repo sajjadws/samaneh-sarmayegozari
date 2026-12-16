@@ -6,34 +6,37 @@ import { Suspense } from "react";
 import { columns } from "./components/columns";
 import { IconBrowserShare, IconWallet } from "@tabler/icons-react";
 import WalletActionCard from "./components/wallet-action-card";
-import "@/sass/pages/_request.scss";
 
 const testData = [
   {
     tracking_code: "WP-405060",
     title: "افزایش موجودی",
     date: "1405/01/01",
-    status: "درحال بررسی",
+    status: "approved",
   },
   {
     tracking_code: "WP-405070",
     title: "تسویه حساب",
     date: "1405/01/01",
-    status: "تایید شده",
+    status: "rejected",
   },
   {
     tracking_code: "WP-405040",
     title: "تسویه حساب",
     date: "1405/01/01",
-    status: "تایید شده",
+    status: "pending",
   },
 ];
 
 export default function UserRequestsPage() {
   return (
-    <div className="d-flex flex-column gap-8">
-      <PageHeader title="درخواست‌های من" description="مدیریت و پیگیری درخواست‌های مالی خود" />
-      <div className="d-flex align-items-strech gap-4">
+    <>
+      <PageHeader
+        title="درخواست‌های من"
+        description="مدیریت و پیگیری درخواست‌های مالی خود"
+        className="mb-8"
+      />
+      <div className="d-flex flex-md-column align-items-strech gap-4 mb-8">
         <WalletActionCard
           title="افزودن کیف پول"
           description="کیف پول جدید اضافه کنید"
@@ -53,12 +56,13 @@ export default function UserRequestsPage() {
       </div>
       <Suspense>
         <DataTable
-          className="bg-card-color radius-all-small shadow-light"
+          className="radius-all-small shadow-1"
           data={testData}
           columns={columns}
           showRowNumber={false}
+          showPerPage={false}
         />
       </Suspense>
-    </div>
+    </>
   );
 }

@@ -4,7 +4,7 @@ function WalletActionCard({ title, description, icon: Icon, href, iconClassName 
   return (
     <a
       href={href}
-      className="wallet-action-card bg-specific-color d-flex align-items-center justify-content-space-between radius-all-small w-100 px-6"
+      className="shadow-1 bg-specific-color d-flex align-items-center justify-content-space-between radius-all-small w-100 px-6"
     >
       <div className="d-flex align-items-center gap-4 py-6">
         {Icon && <Icon className={iconClassName} size={45} />}

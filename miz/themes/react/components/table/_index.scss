@@ -13,15 +13,16 @@
   width: 100%;
   overflow-x: auto;
   background-color: var(--surface);
-  border: 1px solid var(--border);
   border-radius: map.get($border-radius, "small");
 
-  box-shadow:
-    0px 1px 2px 0px color-mix(in srgb, var(--shadow) 30%, transparent),
-    0px 1px 3px 1px color-mix(in srgb, var(--shadow) 15%, transparent);
+  box-shadow: 0px 2px 2px 0px color-mix(in srgb, var(--shadow) 30%, transparent);
 
   scrollbar-width: thin;
   scrollbar-color: var(--border) transparent;
+}
+
+.shadow-light {
+  box-shadow: 0px 2px 2px 0px color-mix(in srgb, var(--shadow) 30%, transparent);
 }
 
 // ----------------------------------------
@@ -37,7 +38,7 @@
 
   th,
   td {
-    padding: 0.875rem 1rem;
+    padding: 0.6rem 1rem;
     text-align: start;
     vertical-align: middle;
     white-space: nowrap;
@@ -52,7 +53,7 @@
   background-color: var(--primary-light);
 
   .table-row {
-    border-bottom: 1px solid var(--border);
+    // border-bottom: 1px solid var(--border);
 
     &:hover {
       background-color: transparent;
@@ -66,10 +67,10 @@
 
 .table-head {
   height: 2.875rem;
-  font-size: map.get(map.get($conf-font-size, "sizes"), "normal");
+  font-size: map.get(map.get($conf-font-size, "sizes"), "subtitle");
   color: var(--text);
   letter-spacing: 0.015em;
-  border: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
 }
 
 .table-row .table-head:first-child {
@@ -110,8 +111,8 @@
 
 .table-cell {
   color: var(--text);
-  font-size: map.get(map.get($conf-font-size, "sizes"), "normal");
-  border-inline: 1px solid var(--border);
+  font-size: map.get(map.get($conf-font-size, "sizes"), "small");
+  // border-inline: 1px solid var(--border);
 }
 
 .table-row .table-cell:first-child {
@@ -159,7 +160,6 @@
 
 @media (max-width: 640px) {
   .table {
-
     th,
     td {
       padding: 0.75rem;

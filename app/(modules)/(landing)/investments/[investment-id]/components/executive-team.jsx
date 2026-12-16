@@ -35,7 +35,7 @@ export default function ExecutiveTeam() {
             className="executive-team-card bg-specific-color radius-all-medium d-flex flex-column align-items-center gap-3 p-2"
             key={member.id}
           >
-            <IconUserCircle className="executive-team-avatar primary-color" size={90} stroke={1.5} />
+            <IconUserCircle className="executive-team-avatar title-text-color" size={90} stroke={1.5} />
 
             <h3 className="font-weight-bold secondary-dark-color">{member.name}</h3>
 

@@ -39,7 +39,7 @@ export default function ProjectTimeline() {
             key={stage.id}
           >
             <div className="project-timeline-info d-flex flex-column font-weight-bold gap-2">
-              <h3 className="project-timeline-stage-title font-weight-bold">{stage.title}</h3>
+              <h3 className="project-timeline-stage-title font-weight-bold title-text-color">{stage.title}</h3>
 
               <p className="project-timeline-description secondary-text-color">{stage.description}</p>
             </div>

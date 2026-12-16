@@ -68,7 +68,7 @@ export default function ProjectMedia() {
                   </div>
 
                   <div className="project-media-item-text d-flex flex-column gap-1">
-                    <span className="project-media-item-title primary-color txt-size-normal font-weight-bold">
+                    <span className="project-media-item-title primary-color txt-size-normal font-weight-bold title-text-color">
                       {media.title}
                     </span>
 

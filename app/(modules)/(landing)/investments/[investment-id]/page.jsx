@@ -35,7 +35,7 @@ const tabsData = [
 
 export default function TechnicalTabs() {
   return (
-    <main className="bg-on-primary-color d-flex flex-column w-100 gap-10">
+    <main className="bg-card-color d-flex flex-column w-100 gap-10">
       <ProjectSection />
       <section className="section">
         <Tabs defaultValue={tabsData[0]?.id} className="technical-tabs" dir="rtl">
