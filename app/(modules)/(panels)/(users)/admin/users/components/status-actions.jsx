@@ -4,8 +4,19 @@ import { useState } from "react";
 
 import { Button } from "@/miz/themes/react/button/button";
 import { Modal } from "@/miz/themes/react/modal/modal";
-import { Badge } from "@/miz/themes/react/badge/badge";
 import StatusAccount from "./account-status";
+import { Badge } from "@/miz/themes/react";
+
+function statusBadge(status){
+  switch (status){
+    case "approved":
+      return (<Badge variant="success">تایید شده</Badge>);
+    case "rejected":
+      return (<Badge variant="danger">رد شده</Badge>);
+    case "pending":
+      return (<Badge variant="warning">درحال بررسی</Badge>);
+  }
+}
 
 export default function StatusActions({ cellData }) {
   const userId = cellData.row.original.id;
@@ -15,7 +26,7 @@ export default function StatusActions({ cellData }) {
   return (
     <div className="flex items-center gap-2">
       <Button variant="ghost" onClick={() => setIsOpen(true)} aria-label="ویرایش وضعیت">
-        <Badge variant="secondary">در حال بررسی</Badge>
+        {statusBadge(cellData.getValue())}
       </Button>
 
       <Modal

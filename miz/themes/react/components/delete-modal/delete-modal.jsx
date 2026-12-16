@@ -168,7 +168,7 @@ export default function DeleteModal({ deleteFunction, id, title, isOpen, onClose
 
           <Button
             disabled={loading}
-            variant="destructive"
+            variant="danger"
             onClick={handleDelete}
             className="flex h-9 items-center justify-center gap-2"
           >

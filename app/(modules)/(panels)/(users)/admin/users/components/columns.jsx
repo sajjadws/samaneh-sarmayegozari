@@ -1,7 +1,16 @@
 import { createColumnHelper } from "@tanstack/react-table";
-import CellActions from "./cellactions";
-import StatusActions from "./statusactions";
+import CellActions from "./cell-actions";
+import StatusActions from "./status-actions";
 import { Badge } from "@/miz/themes/react/badge/badge";
+
+function accountStatusBadge(status){
+  switch (status){
+    case "active":
+      return (<Badge variant="success">فعال</Badge>);
+    case "inactive":
+      return (<Badge variant="danger">غیر فعال</Badge>);
+  }
+}
 
 const columnHelper = createColumnHelper();
 
@@ -12,22 +21,12 @@ export const columns = columnHelper.columns([
   columnHelper.accessor("phoneNumber", {
     header: "شماره موبایل",
   }),
-  // columnHelper.accessor((row) => Number(row.age), {
-  //   id: "age",
-  //   header: "کاربر ثبت کننده",
-  // }),
   columnHelper.accessor("loginDate", {
     header: "تاریخ ثبت نام",
   }),
-  columnHelper.accessor("account-status", {
+  columnHelper.accessor("accountStatus", {
     header: "وضعیت حساب",
-    cell: () => {
-      return (
-        <Badge variant="secondary" className="on-primary-color radius-all-full">
-          فعال
-        </Badge>
-      );
-    },
+    cell: (info) => accountStatusBadge(info.getValue()),
   }),
   columnHelper.accessor("status", {
     header: "وضعیت احراز هویت",
