@@ -1,8 +1,6 @@
-import { Button, DataTable, PageHeader } from "@/miz/themes/react";
+import { DataTable, PageHeader } from "@/miz/themes/react";
 import { columns } from "./components/columns";
 import "./style.scss";
-import { IconPlus } from "@tabler/icons-react";
-import Link from "next/link";
 
 const testData = [
   {
@@ -42,15 +40,6 @@ export default function MyProjects() {
         title="طرح‌های ثبت شده من"
         description="مشاهده وضعیت بررسی و پیگیری طرح‌هایی که برای جذب سرمایه ثبت کرده‌اید"
       />
-      <div className="d-flex justify-content-end">
-        <Link href="/projects/my-projects/create">
-          <Button>
-            <IconPlus />
-            ایجاد طرح جدید
-          </Button>
-        </Link>
-      </div>
-
       <DataTable data={testData} columns={columns} className="radius-all-small shadow-light" />
     </div>
   );

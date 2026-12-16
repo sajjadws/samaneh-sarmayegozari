@@ -10,15 +10,13 @@ $progress-sizes: (
 );
 
 $progress-variants: (
-  default: var(--primary),
+  default: var(--success-regular),
   secondary: var(--secondary),
   destructive: var(--danger-regular),
 );
 
 // Progress Root
 .progress {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
   align-items: center;
   column-gap: 12px;
   row-gap: 8px;
@@ -27,6 +25,10 @@ $progress-variants: (
   min-width: 0;
 
   color: var(--text);
+}
+
+.progress[class*="d-grid"]{
+  grid-template-columns: minmax(0, 1fr) auto;
 }
 
 // Label
@@ -43,11 +45,6 @@ $progress-variants: (
 // Value
 .progress-value {
   grid-column: 2;
-
-  color: var(--text-secondary);
-  font-size: 12px;
-  font-weight: 500;
-  line-height: 1.5;
   font-variant-numeric: tabular-nums;
 }
 
@@ -73,7 +70,7 @@ $progress-variants: (
   height: 100%;
 
   border-radius: inherit;
-  background-color: var(--primary);
+  background-color: var(--success-regular);
 
   transition: width 400ms ease;
 

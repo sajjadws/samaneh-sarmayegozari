@@ -9,10 +9,10 @@ $btn-icon-size: 16px;
 
 $btn-varient: (
   default: (
-    background: var(--primary),
-    color: var(--on-primary),
-    background-hover: var(--primary-light),
-    color-hover: var(--primary),
+    background: var(--button),
+    color: var(--button-text),
+    background-hover: var(--button-hover),
+    color-hover: var(--button-text-hover),
     border-color-hover: var(--primary),
   ),
   outline: (
@@ -35,7 +35,7 @@ $btn-varient: (
     border-color-hover: var(--disabled-dark),
   ),
   ghost: (
-    color: var(--primary),
+    color: var(--button),
     background: transparent,
   ),
   ghost-secondary: (
