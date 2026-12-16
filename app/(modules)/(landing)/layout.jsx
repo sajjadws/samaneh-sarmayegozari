@@ -1,7 +1,7 @@
 "use client";
 
-import Footer from "@/components/layouts/footer";
-import Header from "@/components/layouts/header";
+import Footer from "@/components/layouts/landing/footer";
+import Header from "@/components/layouts/landing/header";
 import { useState } from "react";
 
 export default function HomeLayout({ children }) {

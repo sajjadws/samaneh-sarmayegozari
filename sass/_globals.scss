@@ -1,5 +1,5 @@
 .shadow-light {
-  box-shadow: 0px 2px 2px 0px var(--shadow);
+  box-shadow: 0px 2px 2px 0px color-mix(in srgb, var(--shadow) 30%, transparent);
 }
 
 .shadow-1 {

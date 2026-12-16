@@ -45,9 +45,9 @@ const selectors = [
 
 export default function TicketsManagementPage() {
   return (
-    <>
+    <div className="d-flex flex-column gap-8">
       <PageHeader
-        className="d-flex flex-column mb-8 gap-20"
+        className="mb-8"
         title="سرمایه گذاری‌های من"
         description="مشاهده جزئیات سرمایه‌گذاری‌های انجام‌شده و پیگیری وضعیت طرح‌هایی که در آن‌ها سرمایه‌گذاری کرده‌اید"
       />
@@ -57,9 +57,10 @@ export default function TicketsManagementPage() {
           data={testData}
           columns={columns}
           selectors={selectors}
+          showPerPage={false}
           showRowNumber={false}
         />
       </Suspense>
-    </>
+    </div>
   );
 }

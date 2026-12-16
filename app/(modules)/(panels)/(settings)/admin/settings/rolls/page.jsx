@@ -23,7 +23,7 @@ const testData = [
 export default function RollsManagementPage() {
   return (
     <>
-      <PageHeader title="مدیریت نقش‌ها و سطح دسترسی" description="تنظیم دسترسی‌های هر نقش به بخش‌های مختلف سامانه" />
+      <PageHeader className="mb-8" title="مدیریت نقش‌ها و سطح دسترسی" description="تنظیم دسترسی‌های هر نقش به بخش‌های مختلف سامانه" />
       <Suspense>
         <DataTable
           className="bg-card-color radius-all-small shadow-light"

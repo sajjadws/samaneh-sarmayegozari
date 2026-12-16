@@ -31,9 +31,9 @@ export default function Footer() {
         <div className="d-flex flex-column align-items-end w-100 gap-4">
           <span className="on-primary-color txt-size-title font-weight-bold">دسترسی سریع:</span>
           <ul className="d-flex flex-column align-items-end w-100 gap-3">
-            {items.map((item) => (
-              <li className="secondary-color txt-size-normal" key={item.link}>
-                <a href={item.link} key={item.link}>
+            {items.map((item, index) => (
+              <li className="secondary-color txt-size-normal" key={index}>
+                <a href={item.link} key={index}>
                   {item.label}
                 </a>
               </li>

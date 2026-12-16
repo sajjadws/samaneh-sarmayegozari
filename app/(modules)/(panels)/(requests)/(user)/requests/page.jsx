@@ -6,7 +6,7 @@ import { Suspense } from "react";
 import { columns } from "./components/columns";
 import { IconBrowserShare, IconWallet } from "@tabler/icons-react";
 import WalletActionCard from "./components/wallet-action-card";
-import "./_style.scss";
+import "@/sass/pages/_request.scss";
 
 const testData = [
   {
@@ -32,12 +32,8 @@ const testData = [
 export default function UserRequestsPage() {
   return (
     <>
-      <PageHeader
-        title="درخواست‌های من"
-        description="مدیریت و پیگیری درخواست‌های مالی خود"
-        className="d-flex flex-column gap-6"
-      />
-      <div className="d-flex align-items-strech gap-4">
+      <PageHeader className="mb-8" title="درخواست‌های من" description="مدیریت و پیگیری درخواست‌های مالی خود" />
+      <div className="d-flex flex-lg-column gap-4 mb-8">
         <WalletActionCard
           title="افزودن کیف پول"
           description="کیف پول جدید اضافه کنید"
@@ -57,8 +53,9 @@ export default function UserRequestsPage() {
       </div>
       <Suspense>
         <DataTable
-          className="bg-card-color radius-all-small shadow-light"
+          className="radius-all-small shadow-light"
           data={testData}
+          showPerPage={false}
           columns={columns}
           showRowNumber={false}
         />

@@ -10,7 +10,7 @@ $progress-sizes: (
 );
 
 $progress-variants: (
-  default: var(--primary),
+  default: var(--success-regular),
   secondary: var(--secondary),
   destructive: var(--danger-regular),
 );
@@ -70,7 +70,7 @@ $progress-variants: (
   height: 100%;
 
   border-radius: inherit;
-  background-color: var(--primary);
+  background-color: var(--success-regular);
 
   transition: width 400ms ease;
 
