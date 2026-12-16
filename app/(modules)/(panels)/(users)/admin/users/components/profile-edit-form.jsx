@@ -4,16 +4,16 @@ import { Input } from "@/miz/themes/react/input/input";
 import { Button } from "@/miz/themes/react/button/button";
 import { IconPhotoPlus } from "@tabler/icons-react";
 
-export default function ProfileEditForm() {
+export default function ProfileEditForm({setIsOpen}) {
   return (
     <div dir="rtl" className="d-flex flex-column w-100 gap-8">
       <div className="d-grid gap-8">
         <div className="d-flex align-items-center flex-column gap-3">
-          <div className="d-flex align-items-center justify-content-center bg-primary-light-color radius-all-full p-12">
+          <div className="d-flex align-items-center cursor-pointer justify-content-center bg-primary-light-color radius-all-full p-12">
             <IconPhotoPlus size={50} stroke={1.5} />
           </div>
 
-          <span className="">ویرایش تصویر پروفایل</span>
+          <span className="txt-size-subtitle text-color">ویرایش تصویر پروفایل</span>
         </div>
 
         <div className="d-flex flex-column gap-5">
@@ -40,11 +40,11 @@ export default function ProfileEditForm() {
       </div>
 
       <div className="d-flex align-items-center justify-content-end gap-4">
-        <Button type="button" variant="outline" className="">
+        <Button type="button" variant="outline" onClick={() => setIsOpen(false2)}>
           انصراف
         </Button>
 
-        <Button type="button" className="">
+        <Button type="button">
           ذخیره تغییرات
         </Button>
       </div>

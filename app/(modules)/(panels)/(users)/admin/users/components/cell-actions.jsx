@@ -8,23 +8,23 @@ import ProfileEditForm from "./profile-edit-form";
 
 export default function CellActions({ cellData }) {
   const userId = cellData.row.original.id;
-  const [isOpen, setIsOpen] = useState(false);
+  const [isEditOpen, setIsEditOpen] = useState(false);
   const [isDeleteOpen, setIsDeleteOpen] = useState(false);
 
   return (
     <div className="d-flex align-items-center w-fit-content gap-1">
       <Link href={`/admin/users/${userId}`}>
-        <Button size="" variant="default" className="txt-size-small radius-all-small px-2 py-2">
+        <Button size="none" variant="default" className="txt-size-small radius-all-small px-2 py-2">
           مشاهده جزئیات
         </Button>
       </Link>
 
-      <Button size="icon-sm" variant="success" onClick={() => setIsOpen(true)} aria-label="ویرایش پروژه">
+      <Button size="icon-sm" variant="success" onClick={() => setIsEditOpen(true)} aria-label="ویرایش پروژه">
         <IconEdit />
       </Button>
 
-      <Modal title="ویرایش اطلاعات" isOpen={isOpen} onClose={() => setIsOpen(false)} size="lg" variant="lg">
-        <ProfileEditForm />
+      <Modal title="ویرایش اطلاعات" isOpen={isEditOpen} onClose={() => setIsEditOpen(false)} size="lg" variant="lg">
+        <ProfileEditForm setIsOpen={setIsEditOpen}/>
       </Modal>
 
       <Button size="icon-sm" variant="danger" onClick={() => setIsDeleteOpen(true)} aria-label="حذف پروژه">

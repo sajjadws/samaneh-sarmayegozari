@@ -7,14 +7,17 @@ import { columns } from "./components/columns";
 
 const testData = [
   {
+    id: 1,
     role: "ادمین",
     description: "مدیریت سامانه",
   },
   {
+    id: 2,
     role: "ناظر",
     description: "نظارت بر بخش‌های مجاز",
   },
   {
+    id: 3,
     role: "کاربر",
     description: "استفاده از پنل کاربری",
   },
@@ -23,7 +26,7 @@ const testData = [
 export default function RollsManagementPage() {
   return (
     <>
-      <PageHeader title="مدیریت نقش‌ها و سطح دسترسی" description="تنظیم دسترسی‌های هر نقش به بخش‌های مختلف سامانه" />
+      <PageHeader className="mb-8" title="مدیریت نقش‌ها و سطح دسترسی" description="تنظیم دسترسی‌های هر نقش به بخش‌های مختلف سامانه" />
       <Suspense>
         <DataTable
           className="bg-card-color radius-all-small shadow-light"
