@@ -29,7 +29,7 @@ export default function ExecutiveTeam() {
         <p className="secondary-text-color font-weight-bold txt-size-title">مشخصات و سمت های اعضای تیم</p>
       </div>
 
-      <div className="executive-team-grid d-grid grid-5 w-100 gap-4">
+      <div className="executive-team-grid d-grid grid-4 grid-lg-3 grid-md-2 grid-sm-1 w-100 gap-4">
         {teamMembers.map((member) => (
           <div
             className="executive-team-card bg-specific-color radius-all-medium d-flex flex-column align-items-center gap-3 p-2"

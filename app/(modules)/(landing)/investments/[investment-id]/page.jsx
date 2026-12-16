@@ -8,6 +8,7 @@ import ProgressReports from "./components/progress-reports";
 import QuestionsAnswers from "./components/questions-answers";
 import ProjectMedia from "./components/carousel-section";
 import ProjectTimeline from "./components/project-timeline";
+import ProjectSection from "./components/project-card";
 
 const tabsData = [
   {
@@ -35,9 +36,10 @@ const tabsData = [
 export default function TechnicalTabs() {
   return (
     <main className="bg-on-primary-color d-flex flex-column w-100 gap-10">
+      <ProjectSection />
       <section className="section">
         <Tabs defaultValue={tabsData[0]?.id} className="technical-tabs" dir="rtl">
-          <TabsList className="technical-tabs-list d-grid grid-4 align-items-center bg-specific-color gap-2 p-4">
+          <TabsList className="technical-tabs-list d-grid grid-4 align-items-center bg-specific-color gap-2 overflow-x-scroll p-4">
             {tabsData.map((tab) => (
               <TabsTrigger key={tab.id} value={tab.id}>
                 {tab.label}

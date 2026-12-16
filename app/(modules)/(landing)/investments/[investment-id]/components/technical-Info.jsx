@@ -34,15 +34,17 @@ export default function TechnicalInfo() {
         <p className="secondary-text-color font-weight-bold txt-size-title">مشخصات اصلی و جزئیات اجرایی پروژه</p>
       </div>
 
-      <div className="technical-info-card card d-flex flex-column bg-specific-color shadow-light radius-all-medium px-10 py-6">
+      <div className="technical-info-card card d-flex flex-column bg-specific-color shadow-light radius-all-medium px-md-4 px-10 py-6">
         {technicalInfo.map((item) => (
           <div
-            className="technical-info-row d-flex align-items-center justify-content-space-between bw-1 bb-style-solid border-color pt-6 pb-2"
+            className="technical-info-row d-flex align-items-center flex-sm-column justify-content-space-between bw-1 bb-style-solid border-color pt-6 pb-2"
             key={item.id}
           >
-            <div className="technical-info-title font-weight-bold text-color txt-size-title">{item.title}</div>
+            <div className="technical-info-title font-weight-bold text-color txt-size-title w-sm-100 w-50">
+              {item.title}
+            </div>
 
-            <div className="technical-info-value txt-size-title secondary-text-color font-weight-bold txt-align-end">
+            <div className="technical-info-value txt-size-title secondary-text-color font-weight-bold txt-align-end w-sm-100 w-50">
               {item.value}
             </div>
           </div>

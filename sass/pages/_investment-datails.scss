@@ -33,11 +33,15 @@
   padding: 20px 4px;
 }
 
-.technical-info-value,
-.technical-info-title {
-  max-width: 50%;
+.project-card .progress {
+  display: flex !important;
+}
+
+.project-card .progress-label {
+  color: var(--secondary-text) !important;
 }
 ////////////////////////////////////////////////////////////////////////////////////////////
+///
 ///
 ///
 ///
@@ -126,11 +130,7 @@
   }
 }
 
-/* =====================================
-   Mobile
-===================================== */
-
-@media (max-width: 480px) {
+@media (max-width: 478px) {
   .project-media {
     gap: 20px;
 
@@ -149,6 +149,14 @@
 
     &-image {
       height: 220px;
+    }
+    .project-card .progress {
+      flex-direction: column;
+    }
+
+    .technical-info-value,
+    .technical-info-title {
+      text-align: justify !important;
     }
   }
 

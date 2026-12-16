@@ -24,7 +24,7 @@ export default function ProgressReports() {
       <div className="progress-reports-list d-flex flex-column gap-6">
         {progressReports.map((report, index) => (
           <article className="progress-report-card card d-flex flex-column shadow-light gap-4 p-10" key={report.id}>
-            <div className="progress-report-title txt-size-title d-flex align-items-center gap-1 pt-6">
+            <div className="progress-report-title txt-size-title d-flex align-items-center flex-sm-column gap-1 pt-6">
               <span className="font-weight-bold text-color">گزارش ({index + 1})</span>
               <h3 className="font-weight-black text-color">{report.title}</h3>
             </div>

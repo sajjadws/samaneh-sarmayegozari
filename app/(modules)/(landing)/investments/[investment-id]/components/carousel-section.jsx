@@ -9,21 +9,22 @@ import {
 } from "@/miz/themes/react/carousel/carousel";
 
 import { IconPlayerPlay, IconFileDescription, IconFilePlus } from "@tabler/icons-react";
+import Image from "next/image";
 
 const projectImages = [
   {
     id: 1,
-    src: "/media/images/sarmayeh.png",
+    src: "/media/images/image 1.png",
     alt: "تصویر پروژه",
   },
   {
     id: 2,
-    src: "/media/images/sarmayeh.png",
+    src: "/media/images/images (1) 2.png",
     alt: "تصویر مراحل اجرای پروژه",
   },
   {
     id: 3,
-    src: "/media/images/sarmayeh.png",
+    src: "/media/images/building.png",
     alt: "تصویر ساختمان پروژه",
   },
 ];
@@ -97,10 +98,12 @@ export default function ProjectMedia() {
             {projectImages.map((image) => (
               <CarouselItem key={image.id} className="project-media-carousel-item p-0">
                 <div className="project-media-image radius-all-normal w-100 overflow-hidden">
-                  <img
+                  <Image
                     src={image.src}
                     alt={image.alt}
-                    className="d-block object-fit-cover aspect-ratio-3x2 h-100 w-100"
+                    width={500}
+                    height={300}
+                    className="d-block object-fit-cover aspect-ratio-3x2 radius-all-normal h-100 w-100"
                   />
                 </div>
               </CarouselItem>
