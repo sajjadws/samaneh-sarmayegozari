@@ -37,7 +37,9 @@ export const columns = columnHelper.columns([
   }),
   columnHelper.accessor("balanceChange", {
     header: "افزایش / کاهش موجودی",
-    cell: (cellData) => <span className="ltr d-flex justify-content-center align-items-center">{cellData.getValue()}</span>
+    cell: (cellData) => (
+      <span className="ltr d-flex justify-content-end align-items-center">{cellData.getValue()}</span>
+    ),
   }),
   columnHelper.display({
     id: "operations",
