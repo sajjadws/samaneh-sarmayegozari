@@ -1,4 +1,4 @@
-import PageHeader from "@/miz/themes/react/page-header/page-header";
+import { PageHeader } from "@/miz/themes/react/page-header/page-header";
 import TicketMessage from "./components//ticket-massage";
 import TicketInfo from "./components/ticket-info";
 
