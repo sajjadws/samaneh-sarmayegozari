@@ -12,7 +12,7 @@ export default function DocumentsSteps({ currentStep = 0 }) {
         {steps.map((step, index) => (
           <div key={step} className="d-flex align-items-center w-fit-content w-sm-100">
             <div
-              className={`documents-step ${
+              className={`documents-step radius-all-full ${
                 index < currentStep ? "completed" : index === currentStep ? "active" : "pending"
               }`}
             >

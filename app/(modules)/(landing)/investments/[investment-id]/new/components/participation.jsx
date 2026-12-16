@@ -1,12 +1,6 @@
 "use client";
 
-import {
-  Button,
-  Field,
-  FieldError,
-  FieldLabel,
-  Input,
-} from "@/miz/themes/react";
+import { Button, Field, FieldError, FieldLabel, Input } from "@/miz/themes/react";
 import { IconWallet } from "@tabler/icons-react";
 import Image from "next/image";
 import { Controller, useForm } from "react-hook-form";
@@ -22,15 +16,16 @@ export default function Participation() {
 
   return (
     <>
-      <section className="section align-items-start gap-9">
-        <h1 className="txt-size-high-title primary-color">مرحله اول) انتخاب فاز، مبلغ سرمایه‌گذاری و سهم</h1>
-        <div className="d-flex align-items-center bg-white-color shadow-1 radius-all-small gap-6 px-8 py-5">
-          <div className="w-60">
-            <div className="d-flex flex-column gap-4">
-              <p className="txt-size-high-title title-text-color">طرح توسعه مجموعه مسکونی</p>
-              <p className="txt-size-title secondary-text-color">مجری طرح : شرکت نمونه</p>
-            </div>
-            <p className="txt-size-title text-color">
+      <section className="section align-items-start bg-color gap-9">
+        <h1 className="txt-size-high-title primary-color font-weight-bold">
+          مرحله اول) انتخاب فاز، مبلغ سرمایه‌گذاری و سهم
+        </h1>
+        <div className="d-flex align-items-center bg-white-color shadow-light radius-all-small gap-10 px-8 py-5">
+          <div className="d-flex flex-column w-60 gap-5">
+            <p className="txt-size-high-title title-text-color font-weight-bold">طرح توسعه مجموعه مسکونی</p>
+            <p className="txt-size-title secondary-text-color font-weight-semi-bold">مجری طرح : شرکت نمونه</p>
+
+            <p className="txt-size-title text-color font-weight-semi-bold txt-align-justify">
               لورم ایپسوم متن ساختگی با تولید سادگی نامفهوم از صنعت چاپ، و با استفاده از طراحان گرافیک است، چاپگرها و
               متون بلکه روزنامه و مجله در ستون و سطرآنچنان که لازم است،
             </p>
@@ -44,16 +39,16 @@ export default function Participation() {
           />
         </div>
       </section>
-      <section className="section align-items-start gap-9">
-        <div className="bg-white-color shadow-1 radius-all-normal container w-100 gap-8 px-5 py-8">
-          <div className="d-flex justify-content-space-between align-items-center bg-primary-light-color radius-all-small shadow-1 w-100 px-8 py-5">
+      <section className="section align-items-start bg-color gap-9">
+        <div className="bg-white-color shadow-light radius-all-normal container w-100 gap-8 px-5 py-8">
+          <div className="d-flex justify-content-space-between align-items-center bg-primary-light-color radius-all-small shadow-light w-100 px-8 py-5">
             <div className="d-flex align-items-center gap-6">
               <div className="bg-on-primary-color radius-all-full aspect-ratio-1x1 h-fit-content overflow-hidden p-4">
-                <IconWallet size={40} />
+                <IconWallet size={40} stroke={1.4} />
               </div>
               <div className="d-flex flex-column gap-2">
-                <p className="primary-color txt-size-mid-title">موجودی کیف پول</p>
-                <p className="text-color txt-size-mid-title">30/000/000 تومان</p>
+                <p className="primary-color txt-size-mid-title font-weight-bold">موجودی کیف پول</p>
+                <p className="text-color txt-size-mid-title font-weight-bold">30/000/000 تومان</p>
               </div>
             </div>
             <Button>افزایش موجودی</Button>
@@ -66,7 +61,7 @@ export default function Participation() {
                   control={form.control}
                   render={({ field, fieldState }) => (
                     <>
-                      <FieldLabel htmlFor="price" className="text-color txt-size-title">
+                      <FieldLabel htmlFor="price" className="text-color txt-size-title font-weight-semi-bold">
                         مبلغ سرمایه گذاری (تومان) :
                       </FieldLabel>
                       <Field className="d-flex flex-column gap-6">
@@ -92,7 +87,7 @@ export default function Participation() {
                   control={form.control}
                   render={({ field, fieldState }) => (
                     <>
-                      <FieldLabel htmlFor="price" className="text-color txt-size-title">
+                      <FieldLabel htmlFor="price" className="text-color txt-size-title font-weight-semi-bold">
                         تعداد سهم :
                       </FieldLabel>
                       <Field className="d-flex flex-column gap-6">

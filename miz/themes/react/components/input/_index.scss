@@ -43,7 +43,6 @@ $input-sizes: (
   outline: none;
   transition:
     border-color 150ms ease,
-    box-shadow 150ms ease,
     background-color 150ms ease;
 
   &::placeholder {
@@ -53,7 +52,6 @@ $input-sizes: (
 
   &:focus-visible {
     border-color: var(--primary);
-    box-shadow: 0 0 0 3px color-mix(in srgb, var(--primary) 15%, transparent);
   }
 
   &:disabled,
@@ -72,7 +70,7 @@ $input-sizes: (
     border-color: var(--danger-regular);
 
     &:focus-visible {
-      box-shadow: 0 0 0 3px color-mix(in srgb, var(--danger-regular) 15%, transparent);
+      // box-shadow: 0 0 0 3px color-mix(in srgb, var(--danger-regular) 15%, transparent);
     }
   }
 

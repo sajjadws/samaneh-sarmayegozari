@@ -17,10 +17,10 @@ export default function CellActions({ cellData }) {
       <Modal showCloseButton={false} title={"جزئیات صورت حساب"} onClose={() => setOpen(false)} isOpen={open}>
         <div className="d-flex flex-column align-items-center gap-5">
           <hr className="border-color bw-1 border-style-solid w-100" />
-          <h2 className="txt-size-title title-text-color">توسعه گلخانه</h2>
+          <h2 className="txt-size-title title-text-color font-weight-semi-bold">توسعه گلخانه</h2>
           <ul className="d-flex flex-column w-100 gap-4">
             <li className="d-flex justify-content-space-between w-100">
-              <span className="txt-size-subtitle secondary-text-color">تاریخ:</span>
+              <span className="txt-size-subtitle secondary-text-color font-weight-regular">تاریخ:</span>
               <span className="txt-size-subtitle text-color">1405/01/01</span>
             </li>
             <li className="d-flex justify-content-space-between w-100">

@@ -114,7 +114,7 @@ export default function AdminFinancialPage() {
         <DataTable
           selectors={selectors}
           showRowNumber={false}
-          className="radius-all-small shadow-1"
+          className="radius-all-small shadow-light"
           columns={columns}
           data={data}
           showPerPage={false}

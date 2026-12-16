@@ -18,11 +18,11 @@
   width: 103px;
   height: 32px;
   padding-inline: #{calc(map.get($conf-paddings, "factor") * 2) + "#{map.get($conf-paddings, "unit")}"};
- padding-block: #{calc(map.get($conf-paddings, "factor") * 2) + "#{map.get($conf-paddings, "unit")}"};
+  padding-block: #{calc(map.get($conf-paddings, "factor") * 2) + "#{map.get($conf-paddings, "unit")}"};
 
   border: 1px solid var(--border);
   border-radius: 4px;
-  box-shadow: 0px 1px 2px 0px color-mix(in srgb, var(--shadow) 30%, transparent);
+  box-shadow: 0px 2px 2px 0px color-mix(in srgb, var(--shadow) 30%, transparent);
 
   background-color: var(--fields);
   color: var(--text-fields);
@@ -38,9 +38,11 @@
     box-shadow 180ms ease,
     background 180ms ease;
 
-  &:hover:not([data-disabled]) {}
+  &:hover:not([data-disabled]) {
+  }
 
-  &:focus-visible {}
+  &:focus-visible {
+  }
 
   &[data-popup-open] {
     .select-icon {
@@ -159,7 +161,6 @@
   display: flex;
   flex-direction: column;
   gap: #{calc(map.get($conf-gaps, "factor") * 1) + "#{map.get($conf-gaps, "unit")}"};
-
 }
 
 .select-label {
