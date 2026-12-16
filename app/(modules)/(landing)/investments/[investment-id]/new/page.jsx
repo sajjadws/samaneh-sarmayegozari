@@ -17,5 +17,5 @@ export default function InvestmentNewPage() {
     }
   }
 
-  return handelStep(3);
+  return handelStep(4);
 }
