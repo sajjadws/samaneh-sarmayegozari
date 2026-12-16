@@ -56,14 +56,13 @@ const selectors = [
   },
 ];
 
-export default function UsersManagementPage() {
+export default function TicketsManagementPage() {
   return (
     <>
-      <PageHeader className="mb-8" title="مدیریت کاربران" description="مشاهده اطلاعات کاربران، بررسی وضعیت حساب و احراز هویت" />
+      <PageHeader title="مدیریت کاربران" description="مشاهده اطلاعات کاربران، بررسی وضعیت حساب و احراز هویت" />
       <Suspense>
         <DataTable
           className="bg-card-color radius-all-small shadow-light"
-          showPerPage={false}
           data={testData}
           columns={columns}
           selectors={selectors}

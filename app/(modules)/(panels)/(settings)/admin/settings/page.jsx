@@ -8,37 +8,36 @@ export default function AdminUserManagementPage({ searchParams }) {
   return (
     <>
       <PageHeader className="mb-8" title={"تنظیمات"} description={"مدیریت کارکنان و سطح دسترسی سامانه"} />
-      <div className="flex-column bg-surface-color radius-all-normal shadow-1 block w-100 gap-4 p-10">
+      <div className="flex-column bg-surface-color radius-all-normal block w-100 gap-4 p-10 shadow-1">
         <Link
-          href={"settings/staff"}
+          href={"admin/settings/staff"}
           className="d-flex justify-content-space-between align-items-center bb-style-solid border-color bw-1 w-100 py-3"
         >
           <div className="d-flex align-items-center gap-4">
-            <div className="d-flex bg-primary-light-color radius-all-normal aspect-ratio-1x1 p-4">
-              <IconUsers className="text-color" />
+            <div className="d-flex bg-primary-light-color radius-all-normal p-4 aspect-ratio-1x1">
+              <IconUsers className="primary-color"/>
             </div>
             <div className="d-flex flex-column">
-              <span className="txt-size-mid-title text-color font-weight-bold">مدیریت کارکنان</span>
-              <p className="txt-size-normal secondary-text-color font-weight-medium">
-                مشاهده فهرست کاربران، تغییر نقش و فعال یا غیرفعال‌کردن حساب‌ها
-              </p>
+              <span className="txt-size-mid-title text-color">مدیریت کارکنان</span>
+              <p className="txt-size-normal secondary-text-color">مشاهده فهرست کاربران، تغییر نقش و فعال یا غیرفعال‌کردن حساب‌ها</p>
             </div>
           </div>
-          <IconChevronLeft className="secondary-text-color" />
+          <IconChevronLeft />
         </Link>
-        <Link href={"settings/rolls"} className="d-flex justify-content-space-between align-items-center w-100 py-3">
+        <Link
+          href={"admin/settings/roles"}
+          className="d-flex justify-content-space-between align-items-center w-100 py-3"
+        >
           <div className="d-flex align-items-center gap-4">
-            <div className="d-flex bg-primary-light-color radius-all-normal aspect-ratio-1x1 p-4">
-              <IconShieldCheck className="text-color" />
+            <div className="d-flex bg-primary-light-color radius-all-normal p-4 aspect-ratio-1x1">
+              <IconShieldCheck className="primary-color"/>
             </div>
             <div className="d-flex flex-column">
-              <span className="txt-size-mid-title text-color font-weight-bold">نقش‌ها و سطح دسترسی</span>
-              <p className="txt-size-normal secondary-text-color font-weight-medium">
-                تعیین مجوز مشاهده، ایجاد، ویرایش و حذف برای هر نقش
-              </p>
+              <span className="txt-size-mid-title text-color">نقش‌ها و سطح دسترسی</span>
+              <p className="txt-size-normal secondary-text-color">تعیین مجوز مشاهده، ایجاد، ویرایش و حذف برای هر نقش</p>
             </div>
           </div>
-          <IconChevronLeft className="secondary-text-color" />
+          <IconChevronLeft />
         </Link>
       </div>
     </>

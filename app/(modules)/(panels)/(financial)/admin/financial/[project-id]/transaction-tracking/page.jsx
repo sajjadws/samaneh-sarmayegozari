@@ -106,18 +106,21 @@ const selectors = [
 
 export default function AdminFinancialProfitReportsPage() {
   return (
-    <div className="d-flex flex-column gap-6">
-      <PageHeader title={"پیگیری تراکنش‌ها"} />
+    <>
+      <PageHeader
+        className="mb-8"
+        title={"پیگیری تراکنش‌ها"}
+      />
       <Suspense>
         <DataTable
           selectors={selectors}
           showRowNumber={false}
-          className="radius-all-small shadow-light"
+          className="radius-all-small shadow-1"
           columns={columns}
           data={data}
           showPerPage={false}
         />
       </Suspense>
-    </div>
+    </>
   );
 }

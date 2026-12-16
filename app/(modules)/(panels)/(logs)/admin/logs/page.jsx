@@ -71,11 +71,10 @@ const testData = [
 export default function LogsManagementPage() {
   return (
     <>
-      <PageHeader className="mb-8" title="مدیریت لاگ ها" description="مشاهده و پیگیری سوابق فعالیت‌ها و تغییرات انجام‌شده در سامانه" />
+      <PageHeader title="مدیریت لاگ ها" description="مشاهده و پیگیری سوابق فعالیت‌ها و تغییرات انجام‌شده در سامانه" />
       <Suspense>
         <DataTable
           className="bg-card-color radius-all-small shadow-light"
-          showPerPage={false}
           data={testData}
           columns={columns}
           showRowNumber={false}
