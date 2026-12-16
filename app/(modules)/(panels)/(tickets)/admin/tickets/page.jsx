@@ -7,77 +7,131 @@ import { columns } from "./components/columns";
 
 const testData = [
   {
-    id: 1040,
-    name: "علی رضایی",
-    activity: "ورود موفق به سامانه",
-    date: "1405/01/05",
+    id: "TK-001",
+    title: "مشکل در ورود عملیات واریز وجه",
+    user: "علی رضایی",
+    date: "1405/01/01",
+    status: "جدید",
   },
   {
-    id: 1041,
-    name: "محمد موسوی",
-    activity: "تغییر رمز عبور",
+    id: "TK-002",
+    title: "پیگیری وضعیت سرمایه گذاری",
+    user: "اسما مهدوی",
+    date: "1405/01/02",
+    status: "بسته شده",
+  },
+  {
+    id: "TK-003",
+    title: "پیگیری برداشت وجه",
+    user: "محمد موسوی",
+    date: "1405/02/11",
+    status: "درحال بررسی",
+  },
+  {
+    id: "TK-004",
+    title: "مشکل در ورود به حساب",
+    user: "محسن میرزایی",
+    date: "1405/02/11",
+    status: "درحال بررسی",
+  },
+  {
+    id: "TK-005",
+    title: "درخواست تغییر ایمیل",
+    user: "میترا زمانی",
+    date: "1405/02/20",
+    status: "درحال بررسی",
+  },
+  {
+    id: "TK-006",
+    title: "مشکل در دریافت پیامک",
+    user: "مهدیه منتظری",
     date: "1405/07/01",
+    status: "درحال بررسی",
   },
   {
-    id: 1042,
-    name: "سارا احمدی",
-    activity: "ایجاد طرح سرمایه گذاری جدید",
-    date: "1405/07/11",
+    id: "TK-007",
+    title: "پیگیری وضعیت سرمایه گذاری",
+    user: "فاطمه رضاییان",
+    date: "1405/07/19",
+    status: "درحال بررسی",
   },
   {
-    id: 1043,
-    name: "مهدی میرزایی",
-    activity: "ویرایش اطلاعات پروفایل",
-    date: "1405/07/15",
+    id: "TK-008",
+    title: "خطا در شارژ کیف پول",
+    user: "سهیل سعیدی",
+    date: "1405/07/20",
+    status: "درحال بررسی",
   },
   {
-    id: 1044,
-    name: "سهیل امینی",
-    activity: "ویرایش اطلاعات بانکی",
-    date: "1405/07/15",
-  },
-  {
-    id: 1045,
-    name: "میترا زمانی",
-    activity: "تغییر شماره موبایل",
-    date: "1405/08/01",
-  },
-  {
-    id: 1046,
-    name: "علی ضیایی",
-    activity: "ایجاد طرح سرمایه گذاری جدید",
-    date: "1405/08/03",
-  },
-  {
-    id: 1047,
-    name: "فاطمه افضلی",
-    activity: "مشارکت در طرح سرمایه گذاری",
+    id: "TK-009",
+    title: "درخواست تغییر ایمیل",
+    user: "علی رهبری",
     date: "1405/08/10",
+    status: "درحال بررسی",
   },
   {
-    id: 1048,
-    name: "مهدیه منتظری",
-    activity: "تغییر رمز عبور",
+    id: "TK-010",
+    title: "مشکل در ورود به سامانه",
+    user: "حسین شریفی",
     date: "1405/08/11",
+    status: "درحال بررسی",
+  },
+];
+
+const selectors = [
+  {
+    title: "زمان درخواست",
+    queryTitle: "request-time",
+    options: [
+      {
+        title: "امروز",
+        value: "today",
+      },
+      {
+        title: "3 روز اخیر",
+        value: "3daya-ago",
+      },
+      {
+        title: "7 روز اخیر",
+        value: "7day-ago",
+      },
+    ],
   },
   {
-    id: 1049,
-    name: "آیدا افروغ",
-    activity: "ویرایش اطلاعات پروفایل",
-    date: "1405/08/12",
+    title: "وضعیت",
+    queryTitle: " Status",
+    options: [
+      {
+        title: "جدید",
+        value: "new",
+      },
+      {
+        title: "بسته شده",
+        value: "closeed",
+      },
+      {
+        title: "در حال بررسی",
+        value: "in-proggress",
+      },
+    ],
   },
 ];
 
 export default function AdminLogsManagementPage() {
   return (
     <>
-      <PageHeader title="تیکت‌های پشتیبانی" description="بررسی درخواست‌های کاربران و مدیریت پاسخ‌گویی به آن‌ها" />
+      <PageHeader
+        title="تیکت‌های پشتیبانی"
+        description="بررسی درخواست‌های کاربران و مدیریت پاسخ‌گویی به آن‌ها"
+        className="mb-4"
+      />
       <Suspense>
         <DataTable
           className="bg-card-color radius-all-small shadow-light"
           data={testData}
           columns={columns}
           showRowNumber={false}
+          selectors={selectors}
         />
       </Suspense>
     </>
