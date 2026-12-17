@@ -5,7 +5,7 @@ import { Badge } from "@/miz/themes/react";
 const columnHelper = createColumnHelper();
 
 export const columns = columnHelper.columns([
-  columnHelper.accessor("id", {
+  columnHelper.accessor("firstName", {
     header: "شناسه",
   }),
   columnHelper.accessor("title", {

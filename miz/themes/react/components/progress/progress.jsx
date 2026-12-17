@@ -7,7 +7,7 @@ function Progress({ className, size = "default", variant = "default", ...props }
       data-slot="progress"
       data-size={size}
       data-variant={variant}
-      className={cn("progress", className)}
+      className={cn("progress", `d-${(className.includes("d-flex") ? "flex" : "grid")}`, className)}
       {...props}
     />
   );

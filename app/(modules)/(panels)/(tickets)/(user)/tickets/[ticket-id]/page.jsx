@@ -1,11 +1,11 @@
-import PageHeader from "@/miz/themes/react/page-header/page-header";
+import { PageHeader } from "@/miz/themes/react/page-header/page-header";
 import TicketMessage from "./components//ticket-massage";
 import TicketInfo from "./components/ticket-info";
 
 export default function DetailsTickets() {
   return (
     <>
-      <PageHeader title="جزئیات تیکت" />
+      <PageHeader title="جزئیات تیکت" className="mb-4" />
 
       <div className="d-flex flex-lg-column gap-4">
         <TicketInfo />

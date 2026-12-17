@@ -36,7 +36,7 @@ export default function SignUpCard({ setStep }) {
     >
       <div className="d-flex flex-column align-items-center justify-content-center gap-2">
         <h1 className="txt-size-big-title primary-color font-weight-bold txt-wrap-nowrap">ایجاد حساب کاربری</h1>
-        <p className="txt-size-normal text-color font-weight-medium">
+        <p className="txt-size-normal text-color font-weight-medium secondary-text-color">
           برای شروع، شماره تلفن همراه خود را جهت ارسال کد تایید، وارد کنید.
         </p>
       </div>
@@ -70,7 +70,7 @@ export default function SignUpCard({ setStep }) {
           }}
           className="txt-size-normal py-5"
         />
-        <div className="text-center">
+        <div className="d-flex align-items-center justify-content-center gap-1 text-center">
           <span className="txt-size-normal text-color font-weight-medium">حساب کاربری ندارید؟</span>
           <Link href="" className="txt-size-normal secondary-color font-weight-medium">
             ورود به حساب

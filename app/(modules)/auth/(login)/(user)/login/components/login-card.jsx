@@ -29,7 +29,7 @@ export default function LoginCard() {
     <form className="d-flex flex-column txt-align-center w-100 gap-8" id="form-rhf-input">
       <div className="d-flex flex-column align-items-center justify-content-center gap-2">
         <h1 className="txt-size-big-title primary-color font-weight-bold txt-wrap-nowrap">ورور به حساب کاربری</h1>
-        <p className="txt-size-normal text-color font-weight-medium">
+        <p className="txt-size-normal text-color font-weight-medium secondary-text-color">
           برای ادامه، شماره موبایل و رمز عبور خود را وارد کنید.
         </p>
       </div>
@@ -97,9 +97,9 @@ export default function LoginCard() {
             رمز عبور خود را فراموش کرده اید؟
           </Link>
         </div>
-        <div className="text-center">
+        <div className="d-flex align-items-center justify-content-center gap-1 text-center">
           <span className="txt-size-normal text-color font-weight-medium">حساب کاربری ندارید؟</span>
-          <Link href="" className="txt-size-normal secondary-color font-weight-medium">
+          <Link href="/auth/signup" className="txt-size-normal secondary-color font-weight-medium">
             ثبت نام کنید.
           </Link>
         </div>

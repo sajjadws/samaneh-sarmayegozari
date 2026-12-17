@@ -97,9 +97,12 @@ const selectors = [
       },
     ],
   },
+];
+
+const selectors = [
   {
     title: "وضعیت",
-    queryTitle: " Status",
+    queryTitle: " status",
     options: [
       {
         title: "جدید",
@@ -117,7 +120,7 @@ const selectors = [
   },
 ];
 
-export default function AdminLogsManagementPage() {
+export default function TicketsManagementPage() {
   return (
     <>
       <PageHeader
@@ -130,6 +133,7 @@ export default function AdminLogsManagementPage() {
           className="bg-card-color radius-all-small shadow-light"
           data={testData}
           columns={columns}
+          selectors={selectors}
           showRowNumber={false}
           selectors={selectors}
         />

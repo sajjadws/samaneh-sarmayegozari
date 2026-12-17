@@ -36,7 +36,9 @@ export default function NumberVerification({ setStep }) {
     >
       <div className="d-flex flex-column align-items-center justify-content-center gap-2">
         <h1 className="txt-size-big-title primary-color font-weight-bold txt-wrap-nowrap">تایید شماره همراه</h1>
-        <p className="txt-size-normal text-color font-weight-medium">کد تایید به شماره 09123456789 ارسال شد.</p>
+        <p className="txt-size-normal text-color font-weight-medium secondary-text-color">
+          کد تایید به شماره 09123456789 ارسال شد.
+        </p>
       </div>
       <FieldGroup className="d-flex flex-column gap-6">
         <Controller
@@ -63,11 +65,11 @@ export default function NumberVerification({ setStep }) {
           )}
         />
         <SubmitButton title="تایید" className="txt-size-normal py-5" />
-        <div className="d-flex justify-content-center align-items-center">
+        <div className="d-flex justify-content-center align-items-center gap-1">
           <span className="secondary-text-color txt-size-subtitle">ارسال دوباره کد تا</span>
           <span className="txt-size-normal text-color">۰۱:۵۶</span>
         </div>
-        <div className="text-center">
+        <div className="d-flex align-items-center justify-content-center gap-1 text-center">
           <span className="txt-size-normal text-color font-weight-medium">کدی دریافت نکرده اید؟</span>
           <Link href="" className="txt-size-normal secondary-color font-weight-medium">
             دریافت مجدد کد

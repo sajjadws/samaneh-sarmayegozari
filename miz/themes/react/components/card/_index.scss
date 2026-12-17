@@ -16,18 +16,11 @@ $card-sizes: (
 );
 
 .card {
-  --card-spacing: #{$card-spacing};
-  gap: var(--card-spacing);
-  padding-block: var(--card-spacing);
 
   @extend .d-flex,
     .overflow-hidden,
     .bg-card-color,
     .text-color,
-    .border-style-solid,
-    .bw-1,
-    .border-color,
-    .radius-all-normal,
     .txt-size-subtitle;
 
   &:has(> img:first-child) {
@@ -49,15 +42,8 @@ $card-sizes: (
   }
 }
 
-@each $size, $properties in $card-sizes {
-  .card-size-#{$size} {
-    --card-spacing: #{map.get($properties, spacing)};
-  }
-}
-
 .card-header {
   grid-auto-rows: min-content;
-  padding-inline: var(--card-spacing);
 
   @extend .d-grid, .align-items-start, .gap-1;
 
@@ -75,18 +61,14 @@ $card-sizes: (
 
     @extend .justify-content-end, .align-self-start;
   }
-
-  &:has(> .border-b) {
-    padding-block-end: var(--card-spacing);
-  }
 }
 
 .card-title {
-  @extend .font-weight-semi-bold, .lh-6;
+  @extend .font-weight-semi-bold;
 }
 
 .card-description {
-  @extend .txt-size-subtitle, .lh-6, .text-color;
+  @extend .txt-size-subtitle, .text-color;
 }
 
 .card-action {
@@ -96,12 +78,6 @@ $card-sizes: (
   @extend .justify-content-end, .align-self-start;
 }
 
-.card-content {
-  padding-inline: var(--card-spacing);
-}
-
 .card-footer {
-  padding: var(--card-spacing);
-
   @extend .d-flex, .align-items-center, .bw-1, .border-color, .bt-style-solid, .bg-color;
 }
