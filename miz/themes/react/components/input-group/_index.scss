@@ -40,7 +40,7 @@ $input-group-button-sizes: (
   gap: 12px;
 
   max-height: 58px;
-  min-width: 100%;
+  max-width: 100%;
 
   color: var(--text);
   background-color: var(--fields);
@@ -101,8 +101,6 @@ $input-group-button-sizes: (
   height: 40px;
   width: 100%;
   min-width: 0;
-  // height: 100%;
-
   padding-inline: 0;
   padding-block: 12px;
 
