@@ -12,7 +12,7 @@ export default function CellActions({ cellData }) {
 
   return (
     <div className="d-flex align-items-center w-fit-content gap-1">
-      <Button variant="default" onClick={() => setIsOpen(true)}>
+      <Button variant="default" size="sm" onClick={() => setIsOpen(true)}>
         ویرایش دسترسی ها
       </Button>
 

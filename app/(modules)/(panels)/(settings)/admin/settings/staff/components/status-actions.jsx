@@ -13,7 +13,7 @@ export default function StatusActions({ cellData }) {
 
   return (
     <div className="flex items-center gap-2">
-      <Button variant="ghost" onClick={() => setIsOpen(true)} aria-label="ویرایش وضعیت">
+      <Button variant="ghost" size="sm" onClick={() => setIsOpen(true)} aria-label="ویرایش وضعیت">
         <Badge variant="success" className="radius-all-full">
           فعال
         </Badge>
