@@ -20,7 +20,7 @@ export default function UserForgotPassword() {
       <div className="d-grid grid-2 grid-md-1 container w-100">
         <div className="h-100vh block p-5">
           <div className="card bg-color radius-all-large d-flex flex-column align-items-center justify-content-center h-100 w-100 gap-4 overflow-hidden">
-            <div className="d-flex flex-column align-items-center justify-content-center h-100 w-100 gap-5 p-12">
+            <div className="d-flex flex-column align-items-center justify-content-center p-md-6 h-100 w-100 gap-5 p-12">
               {step === 0 ? (
                 <PasswordRecovery setStep={setStep} />
               ) : step === 1 ? (
@@ -42,7 +42,7 @@ export default function UserForgotPassword() {
             <IconArrowLeft />
           </div>
           <Image
-            className="h-100vh w-100 object-cover"
+            className="h-100vh d-md-none w-100 object-cover"
             src={isDark ? "/media/images/sarmayeh-dark.jpg" : "/media/images/sarmayeh.png"}
             alt="login"
             width={1200}
