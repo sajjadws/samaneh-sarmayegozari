@@ -2,6 +2,16 @@
   height: 45px;
 }
 
+.message {
+  max-width: 70%;
+}
+
+@media (max-width: 480px) {
+  .message {
+    max-width: 90%;
+  }
+}
+
 .feild-send-massage {
   background-color: var(--fields) !important;
   border: none !important;

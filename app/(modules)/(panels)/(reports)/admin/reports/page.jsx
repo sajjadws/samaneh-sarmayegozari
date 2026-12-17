@@ -1,5 +1,5 @@
 import { PageHeader } from "@/miz/themes/react/page-header/page-header";
-import Reports from "./components/reports";
+import Reports from "./components/reports.jsx";
 
 export default function ActivityReport() {
   return (
@@ -7,7 +7,7 @@ export default function ActivityReport() {
       <PageHeader
         title="گزارش فعالیت‌ها"
         description="مشاهده سوابق فعالیت‌ها و تغییرات ثبت‌شده در پنل مدیریت"
-        className="mb-4"
+        className="mb-8"
       />
       <Reports />
     </>
