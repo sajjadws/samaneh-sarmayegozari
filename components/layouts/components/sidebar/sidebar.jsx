@@ -1,13 +1,11 @@
 "use client";
 
-import { useEffect, useState, useMemo } from "react";
+import { useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
-
 import { userNavItems } from "@/lib/nav-items/user";
 import { adminNavItems } from "@/lib/nav-items/admin";
-
 
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/miz/themes/react/collapsible/collapsible";
 import { cn } from "cn";
