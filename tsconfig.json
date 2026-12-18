@@ -31,7 +31,8 @@
     "**/*.mts",
     "**/*.ts",
     "**/*.tsx",
-    "lib/seed.js"
+    "lib/seed.js",
+    "prisma/prismadb.ts"
   ],
   "exclude": ["node_modules"]
 }

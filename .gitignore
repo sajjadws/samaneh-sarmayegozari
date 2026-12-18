@@ -39,9 +39,7 @@ yarn-error.log*
 next-env.d.ts
 
 # prisma
-/prisma/*
-!/prisma/schema.prisma
-!/prisma/seed.js
+/prisma/generated
 
 # miz
 /public/css
