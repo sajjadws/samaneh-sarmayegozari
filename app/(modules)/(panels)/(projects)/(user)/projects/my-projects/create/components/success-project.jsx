@@ -1,7 +1,7 @@
 "use client";
 
 import { Button } from "@/miz/themes/react";
-import { IconCheck, IconCircleCheck } from "@tabler/icons-react";
+import { IconCircleCheck } from "@tabler/icons-react";
 import Link from "next/link";
 
 export default function SuccessProject({ project, onViewDetails, onDashboard }) {
@@ -12,7 +12,7 @@ export default function SuccessProject({ project, onViewDetails, onDashboard }) 
       className="project-success-overlay position-fixed z-index-10 d-flex align-items-center bg-color justify-content-center w-100 px-3 py-3"
       dir="rtl"
     >
-      <div className="bg-color radius-all-medium d-flex flex-column align-items-center h-80 w-80 gap-4 p-10">
+      <div className="bg-color radius-all-medium d-flex position-relative flex-column align-items-center w-md-80 w-sm-100 h-80 w-60 gap-4 p-10">
         <div className="success-icon-wrapper radius-all-full bg-primary-light-color">
           <IconCircleCheck size={90} stroke={1.1} />
         </div>
@@ -20,7 +20,7 @@ export default function SuccessProject({ project, onViewDetails, onDashboard }) 
         <div className="d-flex flex-column align-items-center justify-content-center">
           <h1 className="txt-size-mid-title title-text-color font-weight-bold">طرح شما با موفقیت ثبت شد!</h1>
 
-          <p className="txt-size-normal secondary-text-color font-weight-medium">
+          <p className="txt-size-normal secondary-text-color txt-align-center font-weight-medium">
             اطلاعات و مدارک طرح شما ثبت شده و برای بررسی به تیم کارشناسی ارسال شده است.
           </p>
         </div>

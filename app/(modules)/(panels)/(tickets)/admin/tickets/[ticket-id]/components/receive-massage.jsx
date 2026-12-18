@@ -2,7 +2,7 @@ import { Message, MessageContent, MessageHeader, MessageFooter } from "@/miz/the
 
 export default function ReceiveMessage() {
   return (
-    <Message className="radius-tl-large radius-tr-large radius-br-large w-fit-content bg-warning-light-color align-self-end p-5">
+    <Message className="receive-massage radius-tl-large radius-tr-large radius-br-large w-fit-content bg-warning-light-color align-self-end p-5">
       <MessageContent className="d-flex flex-column w-100 gap-2">
         <MessageHeader className="txt-size-normal title-text-color font-weight-medium">کاربر</MessageHeader>
 

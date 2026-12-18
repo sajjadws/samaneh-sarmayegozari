@@ -42,7 +42,7 @@ export default function Header({ role, theme, setTheme }) {
   }, [theme]);
 
   return (
-    <header className="header bg-menu-color d-flex justify-content-space-between align-items-center w-100 px-8">
+    <header className="header position-relative z-index-1 bg-menu-color d-flex justify-content-space-between align-items-center w-100 px-8">
       <div className="d-flex cursor-pointer gap-11">
         <Image
           src={isDark ? "/media/images/Logo-dark.png" : "/media/images/Logo.png"}

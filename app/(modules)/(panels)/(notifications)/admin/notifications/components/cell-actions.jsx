@@ -20,12 +20,14 @@ export default function CellActions() {
           مشاهده جزئیات
         </Button>
       </Link>
-      <Modal
-        isOpen={open}
-        onClose={() => setOpen(false)}
-        title={"طرح جدید ثبت شد."}
-        description={"طرح “ توسعه نیروگاه خورشیدی “ توسط کاربر جدید ثبت شد."}
-      />
+      <Modal isOpen={open} onClose={() => setOpen(false)} title={"طرح جدید ثبت شد."}>
+        <div className="d-flex flex-column gap-4">
+          <p className="txt-size-subtitle">سرمایه گذاری شما در طرح “ توسعه نیروگاه خورشیدی “ ثبت شد.</p>
+          <p className="txt-size-small secondary-text-color d-flex justify-content-end w-100">
+            <span>1405/01/01</span>-<span>14:30</span>
+          </p>
+        </div>
+      </Modal>
     </>
   );
 }

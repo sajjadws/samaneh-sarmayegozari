@@ -52,7 +52,7 @@ export default function FormTeame({ initialData, onSave, onCancel }) {
               control={control}
               render={({ field }) => (
                 <Combobox value={field.value} onValueChange={field.onChange} className="bg-card-color">
-                  <ComboboxInput placeholder="نام کاربر را انتخاب کنید..." showTrigger showClear />
+                  <ComboboxInput placeholder="نام کاربر را انتخاب کنید..." showTrigger />
 
                   <ComboboxContent>
                     <ComboboxEmpty>کاربری پیدا نشد.</ComboboxEmpty>

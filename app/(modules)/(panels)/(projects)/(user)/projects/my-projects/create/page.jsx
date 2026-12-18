@@ -37,7 +37,7 @@ export default function CreateProject() {
 
       {step === 3 && <DocumentsProjects formData={formData} updateField={updateField} setStep={setStep} />}
 
-      {/* {step === 4 && <SuccessProject formData={formData} updateField={updateField} setStep={setStep} />} */}
+      {step === 4 && <SuccessProject formData={formData} updateField={updateField} setStep={setStep} />}
     </div>
   );
 }

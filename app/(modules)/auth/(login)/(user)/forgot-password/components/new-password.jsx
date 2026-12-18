@@ -37,9 +37,7 @@ export default function NewPassword({ setStep }) {
     >
       <div className="d-flex flex-column align-items-center justify-content-center gap-2">
         <h1 className="txt-size-big-title primary-color font-weight-bold txt-wrap-nowrap">رمز عبور جدید</h1>
-        <p className="txt-size-normal text-color font-weight-medium secondary-text-color">
-          رمز عبور جدید خود را وارد کنید.
-        </p>
+        <p className="txt-size-normal text-color font-weight-medium">رمز عبور جدید خود را وارد کنید.</p>
       </div>
       <FieldGroup className="d-flex flex-column gap-6">
         <Controller
