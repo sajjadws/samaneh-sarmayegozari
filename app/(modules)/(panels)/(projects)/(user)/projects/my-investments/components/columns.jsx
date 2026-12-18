@@ -2,52 +2,72 @@ import { createColumnHelper } from "@tanstack/react-table";
 import CellActions from "./cellactions";
 import { Badge } from "@/miz/themes/react";
 
+function projectStatusBadge(status) {
+  switch (status) {
+    case "in_progress":
+      return <Badge variant="success">در حال اجرا</Badge>;
+
+    case "fundraising":
+      return <Badge variant="warning">در حال جذب سرمایه</Badge>;
+
+    case "completed":
+      return <Badge variant="danger">تمام شده</Badge>;
+  }
+}
+
+function profitPaymentStatusBadge(status) {
+  switch (status) {
+    case "in_progress":
+      return <Badge variant="success">در حال اجرا</Badge>;
+
+    case "fundraising":
+      return <Badge variant="warning">در حال جذب سرمایه</Badge>;
+
+    case "completed":
+      return <Badge variant="danger">تمام شده</Badge>;
+  }
+}
+
+function refundStatusBadge(status) {
+  switch (status) {
+    case "in_progress":
+      return <Badge variant="success">در حال اجرا</Badge>;
+
+    case "fundraising":
+      return <Badge variant="warning">در حال جذب سرمایه</Badge>;
+
+    case "completed":
+      return <Badge variant="danger">تمام شده</Badge>;
+  }
+}
+
 const columnHelper = createColumnHelper();
 
 export const columns = columnHelper.columns([
-  columnHelper.accessor("ProjectTitle", {
+  columnHelper.accessor("projectTitle", {
     header: "عنوان طرح",
   }),
-  columnHelper.accessor("InvestmentAmount", {
+  columnHelper.accessor("investmentAmount", {
     header: "مبلغ مشارکت",
   }),
   columnHelper.accessor("date", {
     header: "تاریخ سرمایه گذاری",
   }),
-  columnHelper.accessor("project-status", {
+  columnHelper.accessor("projectStatus", {
     header: "وضعیت طرح",
-    cell: () => {
-      return (
-        <Badge variant="secondary" className="on-primary-color radius-all-full">
-          درحال اجرا
-        </Badge>
-      );
-    },
+    cell: (cellData) => projectStatusBadge(cellData.getValue()),
   }),
-  columnHelper.accessor("Profit", {
+  columnHelper.accessor("profit", {
     header: "سود",
   }),
-  columnHelper.accessor("status-pay", {
+  columnHelper.accessor("statusPay", {
     header: " وضعیت پرداخت سود",
-    cell: () => {
-      return (
-        <Badge variant="secondary" className="on-primary-color radius-all-full">
-          وضعیت
-        </Badge>
-      );
-    },
+    cell: (cellData) => profitPaymentStatusBadge(cellData.getValue()),
   }),
-  columnHelper.accessor("Refund-status", {
+  columnHelper.accessor("refundStatus", {
     header: " وضعیت عودت",
-    cell: () => {
-      return (
-        <Badge variant="secondary" className="on-primary-color radius-all-full">
-          وضعیت
-        </Badge>
-      );
-    },
+    cell: (cellData) => refundStatusBadge(cellData.getValue()),
   }),
-
   columnHelper.accessor("veiw", {
     header: "عملیات",
     cell: (cellData) => <CellActions cellData={cellData} />,

@@ -15,7 +15,7 @@ export function PageHeader({ className, title, description }) {
         className,
       )}
     >
-      <div className="d-flex flex-column gap-4">
+      <div className="d-flex flex-column gap-2">
         <h1 className="txt-size-title font-weight-bold text-color">{title}</h1>
         {description && <p className="txt-size-normal secondary-text-color font-weight-semi-bold">{description}</p>}
       </div>

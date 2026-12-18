@@ -2,6 +2,17 @@ import { createColumnHelper } from "@tanstack/react-table";
 import CellActions from "./cellactions";
 import { Badge } from "@/miz/themes/react";
 
+function statusBadge(status){
+  switch (status){
+    case "approved":
+      return (<Badge variant="success">تایید شده</Badge>);
+    case "rejected":
+      return (<Badge variant="danger">رد شده</Badge>);
+    case "pending":
+      return (<Badge variant="warning">درحال بررسی</Badge>);
+  }
+}
+
 const columnHelper = createColumnHelper();
 
 export const columns = columnHelper.columns([
@@ -17,13 +28,7 @@ export const columns = columnHelper.columns([
 
   columnHelper.accessor("status", {
     header: "وضعیت",
-    cell: () => {
-      return (
-        <Badge variant="secondary" className="on-primary-color radius-all-full">
-          درحال بررسی
-        </Badge>
-      );
-    },
+    cell: (info) => statusBadge(info.getValue()),
   }),
   columnHelper.accessor("progress", {
     header: "عملیات",

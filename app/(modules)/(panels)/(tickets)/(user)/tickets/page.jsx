@@ -1,9 +1,12 @@
 "use client";
 
 import { DataTable } from "@/miz/themes/react";
-import PageHeader from "@/miz/themes/react/page-header/page-header";
+import { PageHeader } from "@/miz/themes/react/page-header/page-header";
 import { Suspense } from "react";
 import { columns } from "./components/columns";
+import Link from "next/link";
+import { Button } from "@/miz/themes/react";
+import { IconPlus } from "@tabler/icons-react";
 
 const testData = [
   {
@@ -39,11 +42,22 @@ const testData = [
 export default function Tickets() {
   return (
     <div>
-      <PageHeader title="تیکت‌های پشتیبانی" description="ثبت درخواست جدید و پیگیری پاسخ تیکت‌های قبلی" />
+      <PageHeader
+        title="تیکت‌های پشتیبانی"
+        description="ثبت درخواست جدید و پیگیری پاسخ تیکت‌های قبلی"
+        className="mb-4"
+      />
       <div className="bg-card-color radius-all-small shadow-light d-flex flex-column">
         <div className="d-flex justify-content-space-between align-items-center px-5 pt-5">
           <h2 className="txt-size-mid-title title-text-color font-weight-bold">تیکت‌های شما</h2>
+          <Link href="/tickets/create">
+            <Button>
+              <IconPlus />
+              تیکت جدید
+            </Button>
+          </Link>
         </div>
+
         <Suspense>
           <DataTable
             showRowNumber={false}

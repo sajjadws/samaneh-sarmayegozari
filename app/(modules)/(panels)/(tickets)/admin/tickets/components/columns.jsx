@@ -8,23 +8,21 @@ export const columns = columnHelper.columns([
   columnHelper.accessor("firstName", {
     header: "شناسه",
   }),
-  columnHelper.accessor((row) => row.lastName, {
-    id: "lastName",
+  columnHelper.accessor("title", {
     header: "موضوع",
   }),
-  columnHelper.accessor((row) => Number(row.age), {
-    id: "age",
+  columnHelper.accessor("user", {
     header: "کاربر ثبت کننده",
   }),
-  columnHelper.accessor("visits", {
+  columnHelper.accessor("date", {
     header: "زمان درخواست",
   }),
-  columnHelper.accessor("status", {
+  columnHelper.accessor("account-status", {
     header: "وضعیت",
     cell: () => {
       return (
-        <Badge variant="secondary" className="on-primary-color radius-all-full">
-          درحال بررسی
+        <Badge variant="success" className="on-primary-color radius-all-full">
+          فعال
         </Badge>
       );
     },

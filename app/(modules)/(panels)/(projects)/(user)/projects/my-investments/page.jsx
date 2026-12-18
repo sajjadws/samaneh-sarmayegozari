@@ -7,18 +7,31 @@ import { columns } from "./components/columns";
 
 const testData = [
   {
-    ProjectTitle: "توسعه گلخانه",
-    InvestmentAmount: "1/000/000/000",
+    projectTitle: "توسعه گلخانه",
+    investmentAmount: "1/000/000/000",
     date: "1405/01/01",
-    status: true,
-    Profit: 0,
+    profit: 0,
+    projectStatus: "in_progress",
+    statusPay: "fundraising",
+    refundStatus: "completed",
   },
   {
-    ProjectTitle: "تولید داروی گیاهی",
-    InvestmentAmount: "50/000/000",
+    projectTitle: "تولید داروی گیاهی",
+    investmentAmount: "50/000/000",
     date: "1405/01/01",
-    status: false,
-    Profit: 0,
+    profit: 0,
+    projectStatus: "in_progress",
+    statusPay: "fundraising",
+    refundStatus: "completed",
+  },
+  {
+    projectTitle: "تولید داروی گیاهی",
+    investmentAmount: "50/000/000",
+    date: "1405/01/01",
+    profit: 0,
+    projectStatus: "in_progress",
+    statusPay: "fundraising",
+    refundStatus: "completed",
   },
 ];
 
@@ -47,7 +60,7 @@ export default function TicketsManagementPage() {
   return (
     <>
       <PageHeader
-        className="d-flex flex-column mb-8 gap-20"
+        className="mb-8"
         title="سرمایه گذاری‌های من"
         description="مشاهده جزئیات سرمایه‌گذاری‌های انجام‌شده و پیگیری وضعیت طرح‌هایی که در آن‌ها سرمایه‌گذاری کرده‌اید"
       />
@@ -58,6 +71,7 @@ export default function TicketsManagementPage() {
           columns={columns}
           selectors={selectors}
           showRowNumber={false}
+          showPerPage={false}
         />
       </Suspense>
     </>

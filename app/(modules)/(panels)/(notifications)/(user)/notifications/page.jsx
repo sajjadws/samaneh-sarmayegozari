@@ -102,7 +102,7 @@ const selectors = [
 export default function AdminNotificationsPage(){
   return (
     <>
-      <PageHeader title={"اعلان ها"} description={"مشاهده و مدیریت اعلان های حساب کاربری"}/>
+      <PageHeader className="mb-8" title={"اعلان ها"} description={"مشاهده و مدیریت اعلان های حساب کاربری"}/>
       <Suspense>
         <DataTable
           selectors={selectors}

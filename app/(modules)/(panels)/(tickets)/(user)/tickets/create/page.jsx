@@ -1,6 +1,6 @@
 "use client";
 
-import PageHeader from "@/miz/themes/react/page-header/page-header";
+import { PageHeader } from "@/miz/themes/react/page-header/page-header";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Controller, useForm } from "react-hook-form";
 import {
@@ -32,7 +32,7 @@ export default function CreateTickets() {
 
   return (
     <div>
-      <PageHeader title="ثبت تیکت جدید" />
+      <PageHeader title="ثبت تیکت جدید" className="mb-4" />
       <form
         className="d-flex flex-column txt-align-center bg-card-color radius-all-normal shadow-light w-100 gap-8 p-5"
         id="form-rhf-input"

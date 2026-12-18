@@ -4,6 +4,20 @@ main:has(.sidebar) {
   height: calc(100vh - 10vh);
 }
 
+.main-background {
+  background-image: radial-gradient(circle, var(--primary-light) 30%, transparent 60%);
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  top: -150px;
+  right: -215px;
+  z-index: -1;
+}
+
+.section-layout {
+  z-index: -1;
+}
+
 .sidebar {
   width: 15%;
   min-width: 67px;
