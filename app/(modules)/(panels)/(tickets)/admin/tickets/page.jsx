@@ -99,27 +99,6 @@ const selectors = [
   },
 ];
 
-const selectors = [
-  {
-    title: "وضعیت",
-    queryTitle: " status",
-    options: [
-      {
-        title: "جدید",
-        value: "new",
-      },
-      {
-        title: "بسته شده",
-        value: "closeed",
-      },
-      {
-        title: "در حال بررسی",
-        value: "in-proggress",
-      },
-    ],
-  },
-];
-
 export default function TicketsManagementPage() {
   return (
     <>
@@ -135,7 +114,6 @@ export default function TicketsManagementPage() {
           columns={columns}
           selectors={selectors}
           showRowNumber={false}
-          selectors={selectors}
         />
       </Suspense>
     </>
