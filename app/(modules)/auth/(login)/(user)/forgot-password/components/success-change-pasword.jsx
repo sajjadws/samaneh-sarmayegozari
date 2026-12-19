@@ -18,7 +18,7 @@ export default function SuccessChangePassword({ setStep }) {
         <h1 className="txt-size-big-title primary-color font-weight-bold txt-wrap-nowrap">
           رمز عبور با موفقیت تغییر کرد!
         </h1>
-        <p className="txt-size-normal text-color font-weight-medium secondary-text-color">
+        <p className="txt-size-normal text-color font-weight-medium">
           اکنون میتوانید با رمز عبور جدید وارد حساب کاربری خود شوید.
         </p>
       </div>

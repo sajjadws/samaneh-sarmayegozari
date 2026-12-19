@@ -36,7 +36,7 @@ export function ChartPieDonutText() {
 
   return (
     <Card className="shadow-light radius-all-normal d-flex justify-content-space-between w-lg-100 flex-md-column-reverse align-items-md-center w-58 flex-row gap-12 border-none p-5">
-      <CardContent className="d-flex flex-column w-sm-100 w-60 gap-6">
+      <CardContent className="d-flex flex-column w-md-100 w-60 gap-6">
         <span className="font-weight-medium txt-size-normal title-text-color">وضعیت طرح ها</span>
         <div className="d-flex flex-column gap-1">
           <div className="d-flex justify-content-space-between align-items-center">

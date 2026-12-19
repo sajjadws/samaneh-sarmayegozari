@@ -7,8 +7,8 @@ $break-points: (
 );
 // number of boxed space around should be equal with break points
 $header-space-horizontally: (80px, 80px, 60px, 30px, 20px);
-$header-space-vertically: (30px, 30px, 25px, 20px, 20px);
-$boxed-space-horizontally: (80px, 70px, 40px, 20px, 15px);
+$header-space-vertically: (30px, 30px, 25px, 15px, 15px);
+$boxed-space-horizontally: (80px, 70px, 40px, 15px, 15px);
 $boxed-space-vertically: (32px, 32px, 20px, 15px, 10px);
 $conf-font-size-responsive: (1rem, 1rem, 0.8rem, 0.7rem, 0.7rem);
 
@@ -117,27 +117,27 @@ $conf-align-self: (
 $conf-align-items: (
   responsive: true,
 );
-$conf-text-align:(
-  responsive:true
+$conf-text-align: (
+  responsive: true,
 );
-$conf-text-transform:(
-  responsive:true
+$conf-text-transform: (
+  responsive: true,
 );
-$conf-text-decoration-line:(
-  responsive:true
+$conf-text-decoration-line: (
+  responsive: true,
 );
-$conf-text-decoration:(
-  responsive:true
+$conf-text-decoration: (
+  responsive: true,
 );
-$conf-font-style:(
-  responsive:true
+$conf-font-style: (
+  responsive: true,
 );
-$conf-white-space:(
-  responsive:true
+$conf-white-space: (
+  responsive: true,
 );
-$conf-text-wrap:(
-  responsive:true
+$conf-text-wrap: (
+  responsive: true,
 );
-$conf-list-style:(
-  responsive:true
+$conf-list-style: (
+  responsive: true,
 );

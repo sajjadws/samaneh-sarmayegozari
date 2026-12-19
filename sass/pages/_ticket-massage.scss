@@ -2,13 +2,23 @@
   height: 45px;
 }
 
-.message {
+.send-massage {
+  background: color-mix(in srgb, var(--primary-light) 50%, transparent);
+  border-top: 3px solid var(--success-regular);
+  border-right: 3px solid var(--success-regular);
   max-width: 70%;
+}
+
+.receive-massage {
+  background: color-mix(in srgb, var(--warning-light) 50%, transparent);
+  border-top: 3px solid var(--warning-regular);
+  border-left: 3px solid var(--warning-regular);
+  width: 100%;
 }
 
 @media (max-width: 480px) {
   .message {
-    max-width: 90%;
+    max-width: 100%;
   }
 }
 

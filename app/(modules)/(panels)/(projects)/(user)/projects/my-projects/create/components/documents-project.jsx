@@ -47,7 +47,7 @@ export default function DocumentsProjects({ setStep }) {
 
   return (
     <>
-      <div className="bg-card-color radius-all-normal shadow-light d-flex flex-column gap-6 px-6 py-6">
+      <div id="documents" className="bg-card-color radius-all-normal shadow-light d-flex flex-column gap-6 px-6 py-6">
         <div className="documents-header d-flex flex-column gap-1">
           <h2 className="txt-size-title font-weight-bold">اسناد و رسانه‌های طرح</h2>
 
@@ -61,7 +61,7 @@ export default function DocumentsProjects({ setStep }) {
         <section className="d-flex flex-column gap-4">
           <h3 className="txt-size-title font-weight-bold">۱. تصویر شاخص طرح</h3>
 
-          <div className="cover-upload d-flex flex-column align-items-center justify-content-center bg-primary-light-color gap-3 px-7 py-7">
+          <div className="cover-upload d-flex flex-column align-items-center justify-content-center gradient-light-primary gap-3 px-7 py-7">
             {coverImage ? (
               <div className="cover-preview position-relative w-100">
                 <Image
@@ -119,7 +119,7 @@ export default function DocumentsProjects({ setStep }) {
               </div>
             ))}
 
-            <label className="add-image bg-primary-light-color radius-all-normal d-flex flex-column align-items-center justify-content-center cursor-pointer gap-2">
+            <label className="add-image gradient-light-primary radius-all-normal d-flex flex-column align-items-center justify-content-center cursor-pointer gap-2">
               <IconPlus />
               <small className="txt-size-subtitle">افزودن تصویر</small>
               <input type="file" accept="image/png,image/jpeg" multiple onChange={handleImages} hidden />
@@ -133,7 +133,7 @@ export default function DocumentsProjects({ setStep }) {
           <div className="documents-upload d-flex flex-column gap-4 px-12 py-6">
             {documents.map((doc, index) => (
               <div
-                className="document-item d-flex align-items-center justify-content-space-between bg-card-color shadow-light radius-all-medium px-6 py-4"
+                className="document-item d-flex align-items-center primary-border-right justify-content-space-between bg-card-color shadow-light radius-all-normal px-6 py-4"
                 key={index}
               >
                 <div className="d-flex align-items-center gap-3">
@@ -155,13 +155,13 @@ export default function DocumentsProjects({ setStep }) {
               </div>
             ))}
 
-            <div className="add-document d-flex align-items-center justify-content-space-between bg-primary-light-color radius-all-normal px-6 py-4">
+            <div className="add-document d-flex align-items-center justify-content-space-between gradient-light-primary primary-border-right radius-all-normal px-6 py-4">
               <div className="add-document-info d-flex flex-column gap-3">
                 <strong className="txt-size-normal font-weight-medium text-color">افزودن مدرک جدید</strong>
                 <span className="secondary-text-color txt-size-subtitle">PDF , DOCX , XLSX</span>
               </div>
 
-              <label className="choose-document bg-primary-color on-primary-color radius-all-small txt-size-normal font-weight-medium px-4 py-2">
+              <label className="choose-document bg-primary-color on-primary-color radius-all-small txt-size-normal font-size-sm-small font-weight-medium px-4 py-2">
                 انتخاب فایل
                 <input type="file" accept=".pdf,.docx,.xlsx" multiple onChange={handleDocuments} hidden />
               </label>
@@ -180,13 +180,7 @@ export default function DocumentsProjects({ setStep }) {
         </div>
       </div>
 
-      <Modal
-        title="افزودن عضو جدید"
-        description="اطلاعات فردی که در اجرای این طرح مشارکت دارد را وارد کنید."
-        isOpen={isOpen}
-        onClose={() => setIsOpen(false)}
-        className="radius-all-large bg-color"
-      >
+      <Modal isOpen={isOpen} onClose={() => setIsOpen(false)} className="modal-success">
         <SuccessProject />
       </Modal>
     </>

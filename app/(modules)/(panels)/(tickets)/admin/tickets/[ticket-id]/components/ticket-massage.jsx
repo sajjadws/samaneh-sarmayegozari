@@ -11,7 +11,7 @@ export default function TicketMessage() {
         <h2 className="title-text-color txt-size-mid-title font-weight-bold">گفت‌وگو و پاسخ</h2>
         <Separator />
       </div>
-      <div className="d-flex flex-column h-25vh w-100 gap-6 overflow-y-scroll">
+      <div className="d-flex flex-column w-100 gap-6">
         <SendMessage />
         <ReceiveMessage />
       </div>

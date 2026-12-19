@@ -1,4 +1,3 @@
-import "./rapid-management.scss";
 import {
   IconChartBar,
   IconChevronLeft,
