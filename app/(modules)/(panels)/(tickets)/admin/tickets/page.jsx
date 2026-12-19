@@ -80,20 +80,20 @@ const testData = [
 
 const selectors = [
   {
-    title: "زمان درخواست",
-    queryTitle: "request-time",
+    title: "وضعیت",
+    queryTitle: " status",
     options: [
       {
-        title: "امروز",
-        value: "today",
+        title: "جدید",
+        value: "new",
       },
       {
-        title: "3 روز اخیر",
-        value: "3daya-ago",
+        title: "بسته شده",
+        value: "closeed",
       },
       {
-        title: "7 روز اخیر",
-        value: "7day-ago",
+        title: "در حال بررسی",
+        value: "in-proggress",
       },
     ],
   },

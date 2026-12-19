@@ -36,7 +36,7 @@ export default function PasswordRecovery({ setStep }) {
     >
       <div className="d-flex flex-column align-items-center justify-content-center gap-2">
         <h1 className="txt-size-big-title primary-color font-weight-bold txt-wrap-nowrap">بازیابی رمز عبور</h1>
-        <p className="txt-size-normal text-color font-weight-medium secondary-text-color">
+        <p className="txt-size-normal text-color font-weight-medium">
           برای ادامه، شماره تلفن همراه خود را جهت ارسال کد تایید، وارد کنید.
         </p>
       </div>

@@ -60,7 +60,7 @@ export default function PhaseInfo({ setStep }) {
               مرحله قبل
             </Button>
 
-            <Button type="button" onClick={() => setStep(2)}>
+            <Button variant="default" type="button" onClick={() => setStep(2)}>
               مرحله بعد
               <IconArrowLeft />
             </Button>

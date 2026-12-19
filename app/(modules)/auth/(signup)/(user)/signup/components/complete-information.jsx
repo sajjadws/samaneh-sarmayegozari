@@ -45,9 +45,7 @@ export default function CompleteInformation() {
     >
       <div className="d-flex flex-column align-items-center justify-content-center gap-2">
         <h1 className="txt-size-big-title primary-color font-weight-bold txt-wrap-nowrap">تکمیل اطلاعات حساب</h1>
-        <p className="txt-size-normal text-color font-weight-medium secondary-text-color">
-          اطلاعات خود را برای ساخت حساب کاربری وارد کنید.
-        </p>
+        <p className="txt-size-normal text-color font-weight-medium">اطلاعات خود را برای ساخت حساب کاربری وارد کنید.</p>
       </div>
       <FieldGroup className="d-flex flex-column gap-6">
         <Controller
