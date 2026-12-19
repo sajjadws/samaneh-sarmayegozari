@@ -1,17 +1,11 @@
-import { PaymentModalFailed } from "./components/modal-failed";
-import { PaymentModalSuccessful } from "./components/modal-successful";
+"use client";
+
+import { useState } from "react";
 import Participation from "./components/participation";
 import Payment from "./components/payment";
 
 export default function InvestmentNewPage() {
-  function handelStep(step) {
-    switch (step) {
-      case 1:
-        return <Participation />;
-      case 2:
-        return <Payment />;
-    }
-  }
+  const [step, setStep] = useState(1);
 
-  return handelStep(1);
+  return step === 1 ? <Participation /> : <Payment />;
 }
