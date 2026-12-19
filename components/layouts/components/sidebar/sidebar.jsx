@@ -1,13 +1,15 @@
 "use client";
 
-import { useEffect, useState, useMemo } from "react";
+import { useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { getSidebarItems } from "@/components/config/main-layout/sidebar";
+
+import { userNavItems } from "@/lib/nav-items/user";
+import { adminNavItems } from "@/lib/nav-items/admin";
+
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/miz/themes/react/collapsible/collapsible";
 import { cn } from "cn";
 import { IconMenu2, IconChevronLeft } from "@tabler/icons-react";
-import "./sidebar.scss";
 
 function isPathActive(pathname, href) {
   if (!pathname || !href) return false;
@@ -20,8 +22,8 @@ function isPathActive(pathname, href) {
 
 function hasActiveDescendant(item, pathname) {
   return (
-    item.subList?.some((subItem) => {
-      return isPathActive(pathname, subItem.link) || hasActiveDescendant(subItem, pathname);
+    item.subMenu?.some((subItem) => {
+      return isPathActive(pathname, subItem.href) || hasActiveDescendant(subItem, pathname);
     }) ?? false
   );
 }
@@ -30,20 +32,14 @@ export default function Sidebar({ role, ...props }) {
   const pathname = usePathname();
 
   const [isClosed, setIsClosed] = useState(false);
-  const [isOpening, setIsOpening] = useState(false);
+  const [isOpening, setIsOpening] = useState(true);
 
   const [hiddenTitles, setHiddenTitles] = useState(() => new Set());
   const [openItems, setOpenItems] = useState(() => new Set());
 
   const { asideClassName, titleClassName, linkClassName } = props;
 
-  const items = useMemo(() => {
-    return [...getSidebarItems()]
-      .filter((item) => {
-        return item.role === role;
-      })
-      .sort((a, b) => a.order - b.order);
-  }, [role]);
+  const items = (pathname.split("/")[1] == "admin") ? adminNavItems : userNavItems;
 
   function isActive(href) {
     return isPathActive(pathname, href);
@@ -51,19 +47,15 @@ export default function Sidebar({ role, ...props }) {
 
   function getItemClassName(href, isParent = false) {
     const active = isParent
-      ? isActive(href) || items.some((item) => item.link === href && hasActiveDescendant(item, pathname))
+      ? isActive(href) || items.some((item) => item.href === href && hasActiveDescendant(item, pathname))
       : isActive(href);
 
     return cn(
-      "link-item d-flex align-items-center radius-all-normal gap-2 overflow-hidden p-2",
+      "link-item d-flex align-items-center radius-all-normal gap-2 overflow-hidden p-2 w-92",
       linkClassName,
-      active ? "bg-on-primary-color primary-color" : "on-primary-color",
+      active ? "border-on-primary-color bw-1 border-style-solid on-primary-color" : "on-primary-color",
     );
   }
-
-  useEffect(() => {
-    const activeParents = items.filter((item) => hasActiveDescendant(item, pathname)).map((item) => item.link);
-  }, [pathname, items]);
 
   function handleOpenChange(itemLink, open) {
     setOpenItems((previous) => {
@@ -79,31 +71,7 @@ export default function Sidebar({ role, ...props }) {
     });
   }
 
-  useEffect(() => {
-    const mediaQuery = window.matchMedia("(max-width: 768px)");
-
-    function handleScreenChange(event) {
-      if (event.matches) {
-        setIsClosed(false);
-        setIsOpening(true);
-        setHiddenTitles(new Set());
-      }
-    }
-
-    handleScreenChange(mediaQuery);
-
-    mediaQuery.addEventListener("change", handleScreenChange);
-
-    return () => {
-      mediaQuery.removeEventListener("change", handleScreenChange);
-    };
-  }, []);
-
   function handleCloseSideBar() {
-    if (window.matchMedia("(max-width: 768px)").matches) {
-      return;
-    }
-
     if (isClosed) {
       setHiddenTitles(new Set());
       setIsClosed(false);
@@ -144,16 +112,16 @@ export default function Sidebar({ role, ...props }) {
         {items.map((item) => {
           const ItemIcon = item.icon;
 
-          const parentIsActive = isActive(item.link) || hasActiveDescendant(item, pathname);
+          const parentIsActive = isActive(item.href) || hasActiveDescendant(item, pathname);
 
-          return item.subList?.length > 0 ? (
+          return item.subMenu?.length > 0 ? (
             <Collapsible
-              key={item.id ?? item.link}
-              open={openItems.has(item.link)}
-              onOpenChange={(open) => handleOpenChange(item.link, open)}
+              key={item.id ?? item.href}
+              open={openItems.has(item.href) && isOpening}
+              onOpenChange={(open) => handleOpenChange(item.href, open)}
               className="d-flex flex-column gap-2"
             >
-              <CollapsibleTrigger
+              <CollapsibleTrigger              
                 nativeButton={false}
                 render={
                   <div
@@ -163,45 +131,45 @@ export default function Sidebar({ role, ...props }) {
                       parentIsActive ? "bg-on-primary-color primary-color" : "on-primary-color",
                     )}
                   >
-                    <ItemIcon size={22} stroke={1.8} />
+                    {ItemIcon()}
                     <span
                       className={cn(
-                        "title txt-size-normal d-md-none",
+                        "title txt-size-normal",
                         titleClassName,
-                        hiddenTitles.has(item.link) ? "d-none" : "d-inline",
+                        hiddenTitles.has(item.href) ? "d-none" : "d-inline",
                       )}
-                      onAnimationEnd={(event) => handleTitleAnimationEnd(event, item.link)}
+                      onAnimationEnd={(event) => handleTitleAnimationEnd(event, item.href)}
                     >
-                      {item.label}
+                      {item.title}
                     </span>
-                    <IconChevronLeft
+                    {isOpening && <IconChevronLeft
                       size={18}
                       stroke={1.8}
-                      className={cn("ms-auto", openItems.has(item.link) && "rotate-90")}
-                    />
+                      className={cn("ms-auto")}
+                    />}
                   </div>
                 }
               />
 
-              <CollapsibleContent className="d-flex flex-column gap-2">
-                {item.subList.map((subItem) => {
+              <CollapsibleContent className="d-flex flex-column gap-2 align-items-end">
+                {item.subMenu.map((subItem) => {
                   const SubItemIcon = subItem.icon;
                   return (
                     <Link
-                      key={subItem.id ?? subItem.link}
-                      href={subItem.link}
-                      className={getItemClassName(subItem.link)}
+                      key={subItem.id ?? subItem.href}
+                      href={subItem.href}
+                      className={getItemClassName(subItem.href)}
                     >
-                      <SubItemIcon size={20} stroke={1.8} />
+                      {SubItemIcon()}
                       <span
                         className={cn(
-                          "title txt-size-subtitle d-md-none",
+                          "title txt-size-subtitle",
                           titleClassName,
-                          hiddenTitles.has(subItem.link) ? "d-none" : "d-inline",
+                          hiddenTitles.has(subItem.href) ? "d-none" : "d-inline",
                         )}
-                        onAnimationEnd={(event) => handleTitleAnimationEnd(event, subItem.link)}
+                        onAnimationEnd={(event) => handleTitleAnimationEnd(event, subItem.href)}
                       >
-                        {subItem.label}
+                        {subItem.title}
                       </span>
                     </Link>
                   );
@@ -209,17 +177,17 @@ export default function Sidebar({ role, ...props }) {
               </CollapsibleContent>
             </Collapsible>
           ) : (
-            <Link key={item.id ?? item.link} href={item.link} className={getItemClassName(item.link)}>
-              <ItemIcon size={22} stroke={1.8} />
+            <Link key={item.id ?? item.href} href={item.href} className={getItemClassName(item.href)}>
+              {ItemIcon()}
               <span
                 className={cn(
-                  "title txt-size-normal d-md-none",
+                  "title txt-size-normal",
                   titleClassName,
-                  hiddenTitles.has(item.link) ? "d-none" : "d-inline",
+                  hiddenTitles.has(item.href) ? "d-none" : "d-inline",
                 )}
-                onAnimationEnd={(event) => handleTitleAnimationEnd(event, item.link)}
+                onAnimationEnd={(event) => handleTitleAnimationEnd(event, item.href)}
               >
-                {item.label}
+                {item.title}
               </span>
             </Link>
           );
