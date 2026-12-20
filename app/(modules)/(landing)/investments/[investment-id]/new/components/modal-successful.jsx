@@ -1,5 +1,7 @@
+import { routes } from "@/lib/routes/routes";
 import { Button } from "@/miz/themes/react";
 import { IconCircleCheck } from "@tabler/icons-react";
+import Link from "next/link";
 
 export function PaymentModalSuccessful() {
   return (
@@ -34,10 +36,14 @@ export function PaymentModalSuccessful() {
         </li>
       </ul>
       <div className="d-flex justify-content-space-between align-items-center w-100 gap-2">
-        <Button className="grow-1">مشاهده جزئیات سرمایه گذاری</Button>
-        <Button className="grow-1" variant="outline">
-          مشاهده جزئیات سرمایه گذاری
-        </Button>
+        <Link className="grow-1" href={routes.panels.user.wallet.root}>
+          <Button className="w-100">مشاهده جزئیات سرمایه گذاری</Button>
+        </Link>
+        <Link className="grow-1" href={routes.landing.root}>
+          <Button className="w-100" variant="outline">
+            بازگشت به صفحه اصلی
+          </Button>
+        </Link>
       </div>
     </div>
   );

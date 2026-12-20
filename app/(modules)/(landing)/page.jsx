@@ -1,3 +1,4 @@
+import { routes } from "@/lib/routes/routes";
 import {
   Badge,
   Button,
@@ -33,13 +34,15 @@ export default function HomePage() {
                 شناخت فراوان جامعه و متخصصان را می طلبد.
               </p>
             </div>
-            <Button className="radius-all-full">
-              <span>مشاهده طرح ها</span>
-              <IconArrowLeft />
-            </Button>
+            <Link href={routes.landing.investments.root}>
+              <Button className="radius-all-full">
+                <span>مشاهده طرح ها</span>
+                <IconArrowLeft />
+              </Button>
+            </Link>
           </div>
           <Image
-            className="w-64 w-md-100 object-cover"
+            className="w-md-100 w-64 object-cover"
             src="/media/images/sarmayeh.png"
             alt="hero image"
             width={640}
@@ -99,13 +102,15 @@ export default function HomePage() {
                   <span className="on-primary-color txt-size-subtitle">مبلغ جذب شده:</span>
                   <span className="on-primary-color txt-size-subtitle">25/000/000/0000 تومان</span>
                 </div>
-                <Button>
-                  <span>مشاهده جزئیات</span>
-                  <IconArrowLeft />
-                </Button>
+                <Link href={routes.landing.investments.details("test")} className="w-100">
+                  <Button className="w-100">
+                    <span>مشاهده جزئیات</span>
+                    <IconArrowLeft />
+                  </Button>
+                </Link>
               </CardContent>
             </Card>
-            <Card className="flex-column shadow-1 radius-all-normal gap-4 p-5 border-color border-style-solid bw-1">
+            <Card className="flex-column shadow-1 radius-all-normal border-color border-style-solid bw-1 gap-4 p-5">
               <CardHeader className="position-relative">
                 <Image
                   className="aspect-ratio-2x1 radius-all-normal w-100 object-cover"
@@ -131,13 +136,15 @@ export default function HomePage() {
                   <span className="on-primary-color txt-size-subtitle">مبلغ جذب شده:</span>
                   <span className="on-primary-color txt-size-subtitle">25/000/000/0000 تومان</span>
                 </div>
-                <Button>
-                  <span>مشاهده جزئیات</span>
-                  <IconArrowLeft />
-                </Button>
+                <Link href={routes.landing.investments.details("test")} className="w-100">
+                  <Button className="w-100">
+                    <span>مشاهده جزئیات</span>
+                    <IconArrowLeft />
+                  </Button>
+                </Link>
               </CardContent>
             </Card>
-            <Card className="flex-column shadow-1 radius-all-normal gap-4 p-5 border-color border-style-solid bw-1">
+            <Card className="flex-column shadow-1 radius-all-normal border-color border-style-solid bw-1 gap-4 p-5">
               <CardHeader className="position-relative">
                 <Image
                   className="aspect-ratio-2x1 radius-all-normal w-100 object-cover"
@@ -163,14 +170,16 @@ export default function HomePage() {
                   <span className="on-primary-color txt-size-subtitle">مبلغ جذب شده:</span>
                   <span className="on-primary-color txt-size-subtitle">25/000/000/0000 تومان</span>
                 </div>
-                <Button>
-                  <span>مشاهده جزئیات</span>
-                  <IconArrowLeft />
-                </Button>
+                <Link href={routes.landing.investments.details("test")} className="w-100">
+                  <Button className="w-100">
+                    <span>مشاهده جزئیات</span>
+                    <IconArrowLeft />
+                  </Button>
+                </Link>
               </CardContent>
             </Card>
           </div>
-          <Link href={""}>
+          <Link href={routes.landing.investments.root}>
             <Button variant="ghost">
               <span>مشاهده همه</span>
               <IconArrowLeft />
@@ -236,14 +245,16 @@ export default function HomePage() {
                   </ProgressTrack>
                   <ProgressValue className="text-color txt-size-normal font-weight-medium" />
                 </Progress>
-                <Button>
-                  <span>مشاهده جزئیات</span>
-                  <IconArrowLeft />
-                </Button>
+                <Link href={routes.landing.investments.details("test")} className="w-100">
+                  <Button className="w-100">
+                    <span>مشاهده جزئیات</span>
+                    <IconArrowLeft />
+                  </Button>
+                </Link>
               </CardContent>
             </Card>
           </div>
-          <Link href={""}>
+          <Link href={routes.landing.investments.root}>
             <Button variant="ghost">
               <span>مشاهده همه</span>
               <IconArrowLeft />

@@ -1,18 +1,13 @@
 "use client";
 
-import { Button, Field, FieldError, FieldLabel, Input } from "@/miz/themes/react";
+import { Button, Modal } from "@/miz/themes/react";
 import { IconWallet } from "@tabler/icons-react";
 import Image from "next/image";
-import { Controller, useForm } from "react-hook-form";
+import { PaymentModalSuccessful } from "./modal-successful";
+import { useState } from "react";
 
 export default function Payment() {
-  const form = useForm({
-    defaultValues: {
-      phoneNumber: "",
-      password: "",
-    },
-    mode: "onChange",
-  });
+  const [open, setOpen] = useState(false);
 
   return (
     <>
@@ -67,9 +62,13 @@ export default function Payment() {
               </div>
             </div>
           </div>
-          <Button className="w-100">پرداخت و ثبت سرمایه گذاری</Button>
+          <Button onClick={() => setOpen(true)} className="w-100">
+            پرداخت و ثبت سرمایه گذاری
+          </Button>
         </div>
       </section>
+
+      <Modal isOpen={open} onClose={() => setOpen(false)}>{true ? <PaymentModalSuccessful /> : <PaymentModalFailed />}</Modal>
     </>
   );
 }

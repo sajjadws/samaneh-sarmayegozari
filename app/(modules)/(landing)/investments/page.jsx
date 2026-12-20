@@ -21,6 +21,8 @@ import {
 } from "@/miz/themes/react";
 import Image from "next/image";
 import { IconArrowLeft, IconTarget, IconUsersGroup } from "@tabler/icons-react";
+import Link from "next/link";
+import { routes } from "@/lib/routes/routes";
 
 export default function ExplorerPage() {
   return (
@@ -49,7 +51,9 @@ export default function ExplorerPage() {
             </CardHeader>
             <CardContent className="d-flex flex-column gap-4">
               <div className="d-flex flex-column gap-2">
-                <CardTitle className="txt-size-high-title title-text-color">عنوان طرح</CardTitle>
+                <Link href={routes.landing.investments.details("test")}>
+                  <CardTitle className="txt-size-high-title title-text-color">عنوان طرح</CardTitle>
+                </Link>
                 <CardDescription className="txt-size-normal secondary-text-color font-weight-medium">
                   لورم ایپسوم متن ساختگی با تولید سادگی نامفهوم از صنعت چاپ .لورم ایپسوم متن ساختگی با تولید سادگی
                   نامفهوم از صنعت چاپ
@@ -87,10 +91,12 @@ export default function ExplorerPage() {
                 </ProgressTrack>
                 <ProgressValue className="text-color txt-size-normal font-weight-medium" />
               </Progress>
-              <Button>
-                <span>مشاهده جزئیات</span>
-                <IconArrowLeft />
-              </Button>
+              <Link href={routes.landing.investments.details("test")} className="w-100">
+                <Button className="w-100">
+                  <span>مشاهده جزئیات</span>
+                  <IconArrowLeft />
+                </Button>
+              </Link>
             </CardContent>
           </Card>
           <Card className="flex-column radius-all-large shadow-1 gap-4 p-5">
@@ -109,7 +115,9 @@ export default function ExplorerPage() {
             </CardHeader>
             <CardContent className="d-flex flex-column gap-4">
               <div className="d-flex flex-column gap-2">
-                <CardTitle className="txt-size-high-title title-text-color">عنوان طرح</CardTitle>
+                <Link href={routes.landing.investments.details("test")}>
+                  <CardTitle className="txt-size-high-title title-text-color">عنوان طرح</CardTitle>
+                </Link>
                 <CardDescription className="txt-size-normal secondary-text-color font-weight-medium">
                   لورم ایپسوم متن ساختگی با تولید سادگی نامفهوم از صنعت چاپ .لورم ایپسوم متن ساختگی با تولید سادگی
                   نامفهوم از صنعت چاپ
@@ -147,10 +155,12 @@ export default function ExplorerPage() {
                 </ProgressTrack>
                 <ProgressValue className="text-color txt-size-normal font-weight-medium" />
               </Progress>
-              <Button>
-                <span>مشاهده جزئیات</span>
-                <IconArrowLeft />
-              </Button>
+              <Link href={routes.landing.investments.details("test")} className="w-100">
+                <Button className="w-100">
+                  <span>مشاهده جزئیات</span>
+                  <IconArrowLeft />
+                </Button>
+              </Link>
             </CardContent>
           </Card>
           <Card className="flex-column radius-all-large shadow-1 gap-4 p-5">
@@ -169,7 +179,9 @@ export default function ExplorerPage() {
             </CardHeader>
             <CardContent className="d-flex flex-column gap-4">
               <div className="d-flex flex-column gap-2">
-                <CardTitle className="txt-size-high-title title-text-color">عنوان طرح</CardTitle>
+                <Link href={routes.landing.investments.details("test")}>
+                  <CardTitle className="txt-size-high-title title-text-color">عنوان طرح</CardTitle>
+                </Link>
                 <CardDescription className="txt-size-normal secondary-text-color font-weight-medium">
                   لورم ایپسوم متن ساختگی با تولید سادگی نامفهوم از صنعت چاپ .لورم ایپسوم متن ساختگی با تولید سادگی
                   نامفهوم از صنعت چاپ
@@ -207,10 +219,12 @@ export default function ExplorerPage() {
                 </ProgressTrack>
                 <ProgressValue className="text-color txt-size-normal font-weight-medium" />
               </Progress>
-              <Button>
-                <span>مشاهده جزئیات</span>
-                <IconArrowLeft />
-              </Button>
+              <Link href={routes.landing.investments.details("test")} className="w-100">
+                <Button className="w-100">
+                  <span>مشاهده جزئیات</span>
+                  <IconArrowLeft />
+                </Button>
+              </Link>
             </CardContent>
           </Card>
           <Card className="flex-column radius-all-large shadow-1 gap-4 p-5">
@@ -229,7 +243,9 @@ export default function ExplorerPage() {
             </CardHeader>
             <CardContent className="d-flex flex-column gap-4">
               <div className="d-flex flex-column gap-2">
-                <CardTitle className="txt-size-high-title title-text-color">عنوان طرح</CardTitle>
+                <Link href={routes.landing.investments.details("test")}>
+                  <CardTitle className="txt-size-high-title title-text-color">عنوان طرح</CardTitle>
+                </Link>
                 <CardDescription className="txt-size-normal secondary-text-color font-weight-medium">
                   لورم ایپسوم متن ساختگی با تولید سادگی نامفهوم از صنعت چاپ .لورم ایپسوم متن ساختگی با تولید سادگی
                   نامفهوم از صنعت چاپ
@@ -267,10 +283,12 @@ export default function ExplorerPage() {
                 </ProgressTrack>
                 <ProgressValue className="text-color txt-size-normal font-weight-medium" />
               </Progress>
-              <Button>
-                <span>مشاهده جزئیات</span>
-                <IconArrowLeft />
-              </Button>
+              <Link href={routes.landing.investments.details("test")} className="w-100">
+                <Button className="w-100">
+                  <span>مشاهده جزئیات</span>
+                  <IconArrowLeft />
+                </Button>
+              </Link>
             </CardContent>
           </Card>
         </div>

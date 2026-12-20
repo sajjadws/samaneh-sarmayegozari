@@ -14,6 +14,7 @@ import { IconDeviceMobile, IconLock } from "@tabler/icons-react";
 import { Checkbox } from "@/miz/themes/react/checkbox/checkbox";
 import Link from "next/link";
 import SubmitButton from "@/miz/themes/react/submit-button/submit-button";
+import { routes } from "@/lib/routes/routes";
 
 export default function LoginCard() {
   const form = useForm({
@@ -29,7 +30,7 @@ export default function LoginCard() {
     <form className="d-flex flex-column txt-align-center w-100 gap-8" id="form-rhf-input">
       <div className="d-flex flex-column align-items-center justify-content-center gap-2">
         <h1 className="txt-size-big-title primary-color font-weight-bold txt-wrap-nowrap">ورور به حساب کاربری</h1>
-        <p className="txt-size-normal text-color font-weight-medium secondary-text-color">
+        <p className="txt-size-normal secondary-text-color font-weight-medium">
           برای ادامه، شماره موبایل و رمز عبور خود را وارد کنید.
         </p>
       </div>
@@ -48,7 +49,11 @@ export default function LoginCard() {
                 />
                 <InputGroupAddon>
                   <InputGroupText>
-                    <IconDeviceMobile size={35} className="text-color bl-style-solid border-color bw-1 pl-3" />
+                    <IconDeviceMobile
+                      size={35}
+                      stroke={1.4}
+                      className="secondary-text-color bl-style-solid border-color bw-1 pl-3"
+                    />
                   </InputGroupText>
                 </InputGroupAddon>
               </InputGroup>
@@ -91,15 +96,17 @@ export default function LoginCard() {
             من را به خاطر بسپار.
           </FieldLabel>
         </Field>
-        <SubmitButton title="ورود" className="txt-size-normal py-5" />
+        <Link className="w-100" href={routes.panels.user.dashboard}>
+          <SubmitButton title="ورود" className="txt-size-normal py-5 w-100" />
+        </Link>
         <div className="text-center">
-          <Link href="/auth/forgot-password" className="txt-size-subtitle secondary-color">
+          <Link href={routes.auth.user.forgotPassword} className="txt-size-subtitle secondary-color">
             رمز عبور خود را فراموش کرده اید؟
           </Link>
         </div>
-        <div className="d-flex align-items-center justify-content-center gap-1 text-center">
+        <div className="text-center">
           <span className="txt-size-normal text-color font-weight-medium">حساب کاربری ندارید؟</span>
-          <Link href="/auth/signup" className="txt-size-normal secondary-color font-weight-medium">
+          <Link href={routes.auth.user.signUp} className="txt-size-normal secondary-color font-weight-medium">
             ثبت نام کنید.
           </Link>
         </div>

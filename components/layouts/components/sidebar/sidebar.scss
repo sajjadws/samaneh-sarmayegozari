@@ -3,16 +3,10 @@ main:has(.sidebar) {
 }
 
 .main-background {
-  background-image: radial-gradient(circle, var(--primary-light) 30%, transparent 60%);
+  background-image: radial-gradient(ellipse at top right, var(--primary-light) 30%, transparent 50%);
   width: 100%;
   height: 100%;
-  position: absolute;
-  top: -150px;
-  right: -215px;
-  z-index: -1;
-}
-
-.section-layout {
+  position: fixed;
   z-index: -1;
 }
 

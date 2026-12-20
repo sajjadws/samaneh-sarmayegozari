@@ -1,4 +1,4 @@
-import "./rapid-management.scss";
+import { routes } from "@/lib/routes/routes";
 import {
   IconChartBar,
   IconChevronLeft,
@@ -8,6 +8,7 @@ import {
   IconUser,
   IconWallet,
 } from "@tabler/icons-react";
+import Link from "next/link";
 
 export default function RapidManagementComponents() {
   return (
@@ -17,7 +18,7 @@ export default function RapidManagementComponents() {
     >
       <span className="font-weight-medium txt-size-normal title-text-color">مدیریت سریع</span>
       <div className="d-flex flex-column gap-5">
-        <div className="d-flex primary-border-right justify-content-space-between align-items-center shadow-light bg-section-color radius-all-normal p-3">
+        <Link href={routes.panels.admin.projects} className="d-flex primary-border-right justify-content-space-between align-items-center shadow-light bg-section-color radius-all-normal p-3">
           <div className="d-flex align-items-center gap-2">
             <div className="wrapper-icon-manegement radius-all-small bg-primary-light-color information-dark-color d-flex justify-content-center align-items-center">
               <IconFileDescription size={20} stroke={1.2} />
@@ -28,8 +29,8 @@ export default function RapidManagementComponents() {
             </div>
           </div>
           <IconChevronLeft size={28} stroke={1.2} className="secondary-text-color" />
-        </div>
-        <div className="d-flex primary-border-right justify-content-space-between align-items-center shadow-light bg-section-color radius-all-normal p-3">
+        </Link>
+        <Link href={routes.panels.admin.users} className="d-flex primary-border-right justify-content-space-between align-items-center shadow-light bg-section-color radius-all-normal p-3">
           <div className="d-flex align-items-center gap-2">
             <div className="wrapper-icon-manegement d-flex justify-content-center align-items-center radius-all-small bg-primary-light-color information-dark-color">
               <IconUser size={20} stroke={1.2} />
@@ -40,8 +41,8 @@ export default function RapidManagementComponents() {
             </div>
           </div>
           <IconChevronLeft size={28} stroke={1.2} className="secondary-text-color" />
-        </div>
-        <div className="d-flex primary-border-right justify-content-space-between align-items-center shadow-light bg-section-color radius-all-normal p-3">
+        </Link>
+        <Link href={routes.panels.admin.financial.root} className="d-flex primary-border-right justify-content-space-between align-items-center shadow-light bg-section-color radius-all-normal p-3">
           <div className="d-flex align-items-center gap-2">
             <div className="wrapper-icon-manegement d-flex justify-content-center align-items-center radius-all-small bg-primary-light-color information-dark-color">
               <IconWallet size={20} stroke={1.2} />
@@ -52,8 +53,8 @@ export default function RapidManagementComponents() {
             </div>
           </div>
           <IconChevronLeft size={28} stroke={1.2} className="secondary-text-color" />
-        </div>
-        <div className="d-flex primary-border-right justify-content-space-between align-items-center shadow-light bg-section-color radius-all-normal p-3">
+        </Link>
+        <Link href={routes.panels.admin.tickets.root} className="d-flex primary-border-right justify-content-space-between align-items-center shadow-light bg-section-color radius-all-normal p-3">
           <div className="d-flex align-items-center gap-2">
             <div className="wrapper-icon-manegement d-flex justify-content-center align-items-center radius-all-small bg-primary-light-color information-dark-color">
               <IconMessageDots size={20} stroke={1.2} />
@@ -64,8 +65,8 @@ export default function RapidManagementComponents() {
             </div>
           </div>
           <IconChevronLeft size={28} stroke={1.2} className="secondary-text-color" />
-        </div>
-        <div className="d-flex primary-border-right justify-content-space-between align-items-center shadow-light bg-section-color radius-all-normal p-3">
+        </Link>
+        <Link href={routes.panels.admin.reports} className="d-flex primary-border-right justify-content-space-between align-items-center shadow-light bg-section-color radius-all-normal p-3">
           <div className="d-flex align-items-center gap-2">
             <div className="wrapper-icon-manegement d-flex justify-content-center align-items-center radius-all-small bg-primary-light-color information-dark-color">
               <IconChartBar size={20} stroke={1.2} />
@@ -76,8 +77,8 @@ export default function RapidManagementComponents() {
             </div>
           </div>
           <IconChevronLeft size={28} stroke={1.2} className="secondary-text-color" />
-        </div>
-        <div className="d-flex primary-border-right justify-content-space-between align-items-center shadow-light bg-section-color radius-all-normal p-3">
+        </Link>
+        <Link href={routes.panels.admin.logs} className="d-flex primary-border-right justify-content-space-between align-items-center shadow-light bg-section-color radius-all-normal p-3">
           <div className="d-flex align-items-center gap-2">
             <div className="wrapper-icon-manegement d-flex justify-content-center align-items-center radius-all-small bg-primary-light-color information-dark-color">
               <IconReceipt size={20} stroke={1.2} />
@@ -88,7 +89,7 @@ export default function RapidManagementComponents() {
             </div>
           </div>
           <IconChevronLeft size={28} stroke={1.2} className="secondary-text-color" />
-        </div>
+        </Link>
       </div>
     </div>
   );
