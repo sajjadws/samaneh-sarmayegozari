@@ -28,6 +28,8 @@ import "./header.scss";
 import { cn } from "cn";
 import { Button } from "@/miz/themes/react";
 import Link from "next/link";
+import { routes } from "@/lib/routes/routes";
+import { usePathname } from "next/navigation";
 
 export default function Header({ role, theme, setTheme }) {
   const [isDark, setIsDark] = useState(false);
@@ -40,6 +42,8 @@ export default function Header({ role, theme, setTheme }) {
   useEffect(() => {
     document.documentElement.classList.toggle("dark", theme === "dark");
   }, [theme]);
+
+  const pathname = usePathname();
 
   return (
     <header className="header position-relative z-index-1 bg-menu-color d-flex justify-content-space-between align-items-center w-100 px-8">
@@ -127,7 +131,7 @@ export default function Header({ role, theme, setTheme }) {
               </DropdownMenuGroup>
               <DropdownMenuGroup>
                 <DropdownMenuItem className="flex-column px-0">
-                  <Link href="admin/notifications">
+                  <Link href={(pathname.split("/")[1] == "admin") ? routes.panels.admin.notifications : routes.panels.user.notifications}>
                     <Button className="w-100" variant="outline">
                       <span>مشاهده همه اعلان ها</span>
                       <IconArrowLeft />

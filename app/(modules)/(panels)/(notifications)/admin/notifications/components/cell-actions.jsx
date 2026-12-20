@@ -10,16 +10,14 @@ export default function CellActions() {
 
   return (
     <>
-      <Link href="">
-        <Button
-          onClick={() => setOpen(true)}
-          size="sm"
-          variant="default"
-          className="txt-size-small radius-all-small px-2 py-2"
-        >
-          مشاهده جزئیات
-        </Button>
-      </Link>
+      <Button
+        onClick={() => setOpen(true)}
+        size="sm"
+        variant="default"
+        className="txt-size-small radius-all-small px-2 py-2"
+      >
+        مشاهده جزئیات
+      </Button>
       <Modal isOpen={open} onClose={() => setOpen(false)} title={"طرح جدید ثبت شد."}>
         <div className="d-flex flex-column gap-4">
           <p className="txt-size-subtitle">سرمایه گذاری شما در طرح “ توسعه نیروگاه خورشیدی “ ثبت شد.</p>

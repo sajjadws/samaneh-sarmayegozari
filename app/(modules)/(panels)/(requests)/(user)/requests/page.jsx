@@ -6,6 +6,7 @@ import { Suspense } from "react";
 import { columns } from "./components/columns";
 import { IconBrowserShare, IconWallet } from "@tabler/icons-react";
 import WalletActionCard from "./components/wallet-action-card";
+import { routes } from "@/lib/routes/routes";
 
 const testData = [
   {
@@ -40,8 +41,7 @@ export default function UserRequestsPage() {
           iconClassName="radius-all-normal bg-success-light-color success-regular-color p-2"
           arrowClassName=""
           className="primary-border-right shadow-1 bg-specific-color d-flex align-items-center justify-content-space-between radius-all-small primary-border-right w-100 px-6"
-
-          href="/wallet/deposit"
+          href={routes.panels.user.wallet.deposit}
         />
         <WalletActionCard
           title="برداشت موجودی"
@@ -50,7 +50,7 @@ export default function UserRequestsPage() {
           iconClassName="radius-all-normal bg-warning-light-color warning-regular-color p-2"
           arrowClassName=""
           className="secondary-border-right shadow-1 bg-specific-color d-flex align-items-center justify-content-space-between radius-all-small primary-border-right w-100 px-6"
-          href="/wallet/withdraw"
+          href={routes.panels.user.wallet.withdraw}
         />
       </div>
       <Suspense>
