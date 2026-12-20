@@ -30,7 +30,7 @@ export default function LoginCard() {
     <form className="d-flex flex-column txt-align-center w-100 gap-8" id="form-rhf-input">
       <div className="d-flex flex-column align-items-center justify-content-center gap-2">
         <h1 className="txt-size-big-title primary-color font-weight-bold txt-wrap-nowrap">ورور به حساب کاربری</h1>
-        <p className="txt-size-normal text-color font-weight-medium">
+        <p className="txt-size-normal secondary-text-color font-weight-medium">
           برای ادامه، شماره موبایل و رمز عبور خود را وارد کنید.
         </p>
       </div>
@@ -49,7 +49,11 @@ export default function LoginCard() {
                 />
                 <InputGroupAddon>
                   <InputGroupText>
-                    <IconDeviceMobile size={35} className="text-color bl-style-solid border-color bw-1 pl-3" />
+                    <IconDeviceMobile
+                      size={35}
+                      stroke={1.4}
+                      className="secondary-text-color bl-style-solid border-color bw-1 pl-3"
+                    />
                   </InputGroupText>
                 </InputGroupAddon>
               </InputGroup>

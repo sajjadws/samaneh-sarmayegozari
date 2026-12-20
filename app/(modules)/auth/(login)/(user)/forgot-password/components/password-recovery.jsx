@@ -36,7 +36,7 @@ export default function PasswordRecovery({ setStep }) {
     >
       <div className="d-flex flex-column align-items-center justify-content-center gap-2">
         <h1 className="txt-size-big-title primary-color font-weight-bold txt-wrap-nowrap">بازیابی رمز عبور</h1>
-        <p className="txt-size-normal text-color font-weight-medium">
+        <p className="txt-size-normal secondary-text-color font-weight-medium">
           برای ادامه، شماره تلفن همراه خود را جهت ارسال کد تایید، وارد کنید.
         </p>
       </div>
@@ -56,7 +56,10 @@ export default function PasswordRecovery({ setStep }) {
                 />
                 <InputGroupAddon>
                   <InputGroupText>
-                    <IconDeviceMobile size={35} className="text-color bl-style-solid border-color bw-1 pl-3" />
+                    <IconDeviceMobile
+                      size={35}
+                      className="secondary-text-color bl-style-solid border-color bw-1 pl-3"
+                    />
                   </InputGroupText>
                 </InputGroupAddon>
               </InputGroup>

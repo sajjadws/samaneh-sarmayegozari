@@ -1,5 +1,5 @@
 import { CardHeader, CardTitle, CardDescription, Card, CardContent } from "@/miz/themes/react/card/card";
-import { IconPremiumRights, IconStopwatch, IconUsersGroup, IconWallet } from "@tabler/icons-react";
+import { IconArrowLeft, IconPremiumRights, IconStopwatch, IconUsersGroup, IconWallet } from "@tabler/icons-react";
 import {
   Progress,
   ProgressTrack,

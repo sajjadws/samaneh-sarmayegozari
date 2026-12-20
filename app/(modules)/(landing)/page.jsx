@@ -20,8 +20,8 @@ export default function HomePage() {
   return (
     <>
       <section className="section">
-        <div className="flex-md-column container flex-row gap-3">
-          <div className="flex-column order-md-2 w-md-100 align-items-md-center block w-52 gap-6 p-5">
+        <div className="container flex-row gap-3 flex-md-column">
+          <div className="flex-column block w-52 gap-6 p-5 order-md-2 w-md-100 align-items-md-center">
             <div className="d-flex flex-column gap-4">
               <h1 className="txt-size-extra-title font-weight-bold title-text-color txt-align-md-center">
                 حمایت از ایده ها،
@@ -51,7 +51,7 @@ export default function HomePage() {
         </div>
       </section>
       <section className="section">
-        <div className="flex-md-column container w-100 flex-row gap-6">
+        <div className="container w-100 flex-row flex-md-column gap-6">
           <div className="align-items-center flex-column border-secondary-color border-style-solid bw-1 radius-all-normal bg-card-color block w-100 gap-4 py-8">
             <IconUsersGroup className="secondary-color" size={50} stroke={2} />
             <hr className="border-color bw-1 border-style-solid w-20" />
@@ -76,7 +76,7 @@ export default function HomePage() {
         <div className="align-items-center container w-100 gap-4">
           <h2 className="txt-size-high-title section-title-text-color font-weight-bold">طرح های موفق</h2>
           <div className="d-grid grid-3 grid-lg-2 grid-md-1 gap-6">
-            <Card className="flex-column shadow-1 radius-all-normal border-color border-style-solid bw-1 gap-4 p-5">
+            <Card className="flex-column shadow-1 radius-all-normal gap-4 p-5 border-color border-style-solid bw-1">
               <CardHeader className="position-relative">
                 <Image
                   className="aspect-ratio-2x1 radius-all-normal w-100 object-cover"

@@ -130,13 +130,13 @@ export default function Sidebar({ role, ...props }) {
   return (
     <aside
       className={cn(
-        "sidebar d-flex flex-column bg-primary-color align-items-md-center h-100 w-15 gap-3 overflow-hidden p-3",
+        "sidebar d-flex z-index-1 flex-column bg-primary-color align-items-md-center h-100 w-15 gap-3 overflow-hidden p-3",
         asideClassName,
         isClosed && "close",
         isOpening && "opening",
       )}
     >
-      <div className="scrollbar-width-none overflow-scroll">
+      <div className="scrollbar-width-none z-index-1 overflow-scroll">
         <div className="d-flex flex-column align-items-center wrapper-iconmenu2">
           <IconMenu2 onClick={handleCloseSideBar} color="white" size={24} stroke={1.8} className="cursor-pointer" />
         </div>

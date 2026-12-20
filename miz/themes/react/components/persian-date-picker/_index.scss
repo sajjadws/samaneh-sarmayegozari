@@ -2,7 +2,7 @@
 
 // Dimensions
 $dp-width: 290px;
-$dp-width-mobile: 270px;
+$dp-width-mobile: 240px;
 
 $dp-input-height: 2.5rem;
 
@@ -52,10 +52,9 @@ $dp-shadow:
     font-weight: 400;
 
     color: var(--text);
-    background-color: var(--background);
 
     border: 1px solid var(--border);
-    border-radius: var(--radius);
+    border-radius: 8px;
 
     outline: none;
 
@@ -74,8 +73,6 @@ $dp-shadow:
 
     &:focus {
       border-color: var(--primary);
-
-      box-shadow: 0 0 0 3px color-mix(in srgb, var(--primary) 13%, transparent);
     }
 
     &:disabled {
@@ -99,7 +96,7 @@ $dp-shadow:
   font-family: inherit;
   color: var(--text) !important;
 
-  background-color: var(--background) !important;
+  background-color: var(--white) !important;
 
   border: 1px solid var(--border) !important;
   border-radius: $dp-popup-radius !important;

@@ -7,51 +7,93 @@ import { columns } from "./components/columns";
 
 const testData = [
   {
-    firstName: "TK-001",
-    lastName: "مشکل در ورود عملیات واریز وجه",
-    age: "علی رضایی",
-    status: "1405/01/01",
-    progress: 916,
+    id: "TK-001",
+    title: "مشکل در ورود عملیات واریز وجه",
+    user: "علی رضایی",
+    date: "1405/01/01",
+    status: "جدید",
   },
   {
-    firstName: "TK-002",
-    lastName: "پیگیری وضعیت سرمایه گذاری",
-    age: "اسما مهدوی",
-    status: "1405/01/03",
-    progress: 988,
+    id: "TK-002",
+    title: "پیگیری وضعیت سرمایه گذاری",
+    user: "اسما مهدوی",
+    date: "1405/01/02",
+    status: "بسته شده",
   },
   {
-    firstName: "Hugo",
-    lastName: "Rossi",
-    age: "101",
-    status: "active",
-    progress: 854,
+    id: "TK-003",
+    title: "پیگیری برداشت وجه",
+    user: "محمد موسوی",
+    date: "1405/02/11",
+    status: "درحال بررسی",
   },
   {
-    firstName: "Sofia",
-    lastName: "Rossi",
-    age: "10",
-    status: "pending",
-    progress: 222,
+    id: "TK-004",
+    title: "مشکل در ورود به حساب",
+    user: "محسن میرزایی",
+    date: "1405/02/11",
+    status: "درحال بررسی",
+  },
+  {
+    id: "TK-005",
+    title: "درخواست تغییر ایمیل",
+    user: "میترا زمانی",
+    date: "1405/02/20",
+    status: "درحال بررسی",
+  },
+  {
+    id: "TK-006",
+    title: "مشکل در دریافت پیامک",
+    user: "مهدیه منتظری",
+    date: "1405/07/01",
+    status: "درحال بررسی",
+  },
+  {
+    id: "TK-007",
+    title: "پیگیری وضعیت سرمایه گذاری",
+    user: "فاطمه رضاییان",
+    date: "1405/07/19",
+    status: "درحال بررسی",
+  },
+  {
+    id: "TK-008",
+    title: "خطا در شارژ کیف پول",
+    user: "سهیل سعیدی",
+    date: "1405/07/20",
+    status: "درحال بررسی",
+  },
+  {
+    id: "TK-009",
+    title: "درخواست تغییر ایمیل",
+    user: "علی رهبری",
+    date: "1405/08/10",
+    status: "درحال بررسی",
+  },
+  {
+    id: "TK-010",
+    title: "مشکل در ورود به سامانه",
+    user: "حسین شریفی",
+    date: "1405/08/11",
+    status: "درحال بررسی",
   },
 ];
 
 const selectors = [
   {
-    title: "زمان درخواست",
-    queryTitle: "hossein",
+    title: "وضعیت",
+    queryTitle: " status",
     options: [
       {
-        title: "امروز",
-        value: "one",
+        title: "جدید",
+        value: "new",
       },
       {
-        title: "7روز بعد",
-        value: "o21",
+        title: "بسته شده",
+        value: "closeed",
       },
       {
-        title: "3روز بعد",
-        value: "21",
+        title: "در حال بررسی",
+        value: "in-proggress",
       },
     ],
   },
@@ -60,7 +102,11 @@ const selectors = [
 export default function TicketsManagementPage() {
   return (
     <>
-      <PageHeader title="تیکت‌های پشتیبانی" description="بررسی درخواست‌های کاربران و مدیریت پاسخ‌گویی به آن‌ها" />
+      <PageHeader
+        title="تیکت‌های پشتیبانی"
+        description="بررسی درخواست‌های کاربران و مدیریت پاسخ‌گویی به آن‌ها"
+        className="mb-4"
+      />
       <Suspense>
         <DataTable
           className="bg-card-color radius-all-small shadow-light"

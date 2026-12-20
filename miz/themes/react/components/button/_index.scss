@@ -9,18 +9,18 @@ $btn-icon-size: 16px;
 
 $btn-varient: (
   default: (
-    background: var(--primary),
-    color: var(--on-primary),
-    background-hover: var(--primary-light),
-    color-hover: var(--primary),
+    background: var(--button),
+    color: var(--button-text),
+    background-hover: var(--button-hover),
+    color-hover: var(--button-text-hover),
     border-color-hover: var(--primary),
   ),
   outline: (
     background: var(--primary-light),
-    color: var(--primary),
-    border-color: var(--primary),
-    background-hover: var(--primary),
-    color-hover: var(--on-primary),
+    color: var(--button),
+    border-color: var(--button),
+    background-hover: var(--button),
+    color-hover: var(--button-text),
   ),
   secondary: (
     background: var(--secondary),
@@ -35,7 +35,7 @@ $btn-varient: (
     border-color-hover: var(--disabled-dark),
   ),
   ghost: (
-    color: var(--primary),
+    color: var(--button),
     background: transparent,
   ),
   ghost-secondary: (
@@ -201,5 +201,13 @@ $btn-sizes: (
     @each $property, $value in $properties {
       #{$property}: #{$value};
     }
+  }
+}
+
+@media (max-width: 460px) {
+  .btn {
+    font-size: 10px;
+    padding-block: 0.5rem;
+    padding-inline: 0.65rem;
   }
 }
