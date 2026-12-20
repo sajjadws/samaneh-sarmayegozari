@@ -1,6 +1,8 @@
 "use client";
 
+import { routes } from "@/lib/routes/routes";
 import Image from "next/image";
+import Link from "next/link";
 
 export default function Footer() {
   const items = [
@@ -18,7 +20,9 @@ export default function Footer() {
     <footer className="footer-test bg-primary-color d-flex flex-column align-items-center w-100 gap-6 px-12 pt-17 pb-11">
       <div className="d-flex justify-content-space-between align-items-center bw-1 border-style-solid border-secondary-color radius-all-large p-5">
         <div className="d-flex align-items-start w-100">
-          <Image width={220} height={40} alt="logo" src={"/media/images/Logo-dark.png"} />
+          <Link href={routes.landing.root}>
+            <Image width={220} height={40} alt="logo" src={"/media/images/Logo-dark.png"} />
+          </Link>
         </div>
         <div className="w-100">
           <span className="on-primary-color txt-size-title font-weight-bold">درباره سامانه</span>
@@ -33,9 +37,9 @@ export default function Footer() {
           <ul className="d-flex flex-column align-items-end w-100 gap-3">
             {items.map((item, index) => (
               <li className="secondary-color txt-size-normal" key={index}>
-                <a href={item.link} key={index}>
+                <Link href={item.link} key={index}>
                   {item.label}
-                </a>
+                </Link>
               </li>
             ))}
           </ul>

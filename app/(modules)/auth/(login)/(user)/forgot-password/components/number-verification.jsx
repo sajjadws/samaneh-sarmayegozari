@@ -71,9 +71,9 @@ export default function NumberVerification({ setStep }) {
         </div>
         <div className="text-center">
           <span className="txt-size-normal text-color font-weight-medium">کدی دریافت نکرده اید؟</span>
-          <Link href="" className="txt-size-normal secondary-color font-weight-medium">
+          <div className="d-inline txt-size-normal secondary-color font-weight-medium">
             دریافت مجدد کد
-          </Link>
+          </div>
         </div>
       </FieldGroup>
     </form>

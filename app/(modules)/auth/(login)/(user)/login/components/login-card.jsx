@@ -14,6 +14,7 @@ import { IconDeviceMobile, IconLock } from "@tabler/icons-react";
 import { Checkbox } from "@/miz/themes/react/checkbox/checkbox";
 import Link from "next/link";
 import SubmitButton from "@/miz/themes/react/submit-button/submit-button";
+import { routes } from "@/lib/routes/routes";
 
 export default function LoginCard() {
   const form = useForm({
@@ -95,15 +96,17 @@ export default function LoginCard() {
             من را به خاطر بسپار.
           </FieldLabel>
         </Field>
-        <SubmitButton title="ورود" className="txt-size-normal py-5" />
+        <Link className="w-100" href={routes.panels.user.dashboard}>
+          <SubmitButton title="ورود" className="txt-size-normal py-5 w-100" />
+        </Link>
         <div className="text-center">
-          <Link href="/auth/forgot-password" className="txt-size-subtitle secondary-color">
+          <Link href={routes.auth.user.forgotPassword} className="txt-size-subtitle secondary-color">
             رمز عبور خود را فراموش کرده اید؟
           </Link>
         </div>
         <div className="text-center">
           <span className="txt-size-normal text-color font-weight-medium">حساب کاربری ندارید؟</span>
-          <Link href="" className="txt-size-normal secondary-color font-weight-medium">
+          <Link href={routes.auth.user.signUp} className="txt-size-normal secondary-color font-weight-medium">
             ثبت نام کنید.
           </Link>
         </div>

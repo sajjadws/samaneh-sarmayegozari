@@ -37,7 +37,7 @@ export default function SuccessProject({ project, onViewDetails, onDashboard }) 
           </div>
 
           <div className="d-flex flex-column gap-4">
-            <Link href="">
+            <Link href={""}>
               <Button
                 variant="default"
                 className="radius-all-normal d-flex justify-content-center align-items-center txt-size-normal font-weight-medium w-100"
@@ -46,7 +46,7 @@ export default function SuccessProject({ project, onViewDetails, onDashboard }) 
               </Button>
             </Link>
 
-            <Link href="/user/dashboard">
+            <Link href={routes.panels.user.dashboard}>
               <Button
                 variant="outline"
                 className="radius-all-normal d-flex justify-content-center align-items-center txt-size-normal font-weight-medium w-100"

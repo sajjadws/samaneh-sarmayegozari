@@ -13,6 +13,7 @@ import {
 import { IconDeviceMobile } from "@tabler/icons-react";
 import Link from "next/link";
 import SubmitButton from "@/miz/themes/react/submit-button/submit-button";
+import { routes } from "@/lib/routes/routes";
 
 export default function SignUpCard({ setStep }) {
   const form = useForm({
@@ -72,7 +73,7 @@ export default function SignUpCard({ setStep }) {
         />
         <div className="text-center">
           <span className="txt-size-normal text-color font-weight-medium">حساب کاربری ندارید؟</span>
-          <Link href="" className="txt-size-normal secondary-color font-weight-medium">
+          <Link href={routes.auth.user.login} className="txt-size-normal secondary-color font-weight-medium">
             ورود به حساب
           </Link>
         </div>

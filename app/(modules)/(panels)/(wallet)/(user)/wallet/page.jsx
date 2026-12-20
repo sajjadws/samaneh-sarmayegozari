@@ -3,6 +3,7 @@ import { IconCashBanknoteUp, IconMinus, IconPlus, IconStairsUp, IconWallet } fro
 import { Suspense } from "react";
 import { columns } from "./components/columns";
 import Link from "next/link";
+import { routes } from "@/lib/routes/routes";
 
 const data = [
   {
@@ -125,7 +126,7 @@ export default function UserWallet() {
           <div className="d-flex flex-column gap-1">
             <span className="secondary-text-color txt-size-small font-weight-regular">موجودی کیف پول</span>
             <span className="txt-size-title font-weight-semi-bold">31/800/000 تومان</span>
-            <Link href="/wallet/deposit">
+            <Link href={routes.panels.user.wallet.deposit}>
               <Button className="d-flex align-items-center gap-1" size="sm">
                 <IconPlus />
                 <span>افزایش موجودی</span>
@@ -140,7 +141,7 @@ export default function UserWallet() {
           <div className="d-flex flex-column gap-1">
             <span className="secondary-text-color txt-size-small font-weight-regular">موجودی قابل برداشت</span>
             <span className="txt-size-title font-weight-semi-bold">5/800/000 تومان</span>
-            <Link href="/wallet/withdraw">
+            <Link href={routes.panels.user.wallet.withdraw}>
               <Button className="d-flex align-items-center gap-1" size="sm" variant="outline">
                 <IconMinus />
                 <span>برداشت وجه</span>

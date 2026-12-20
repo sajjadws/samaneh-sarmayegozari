@@ -3,6 +3,7 @@ import { columns } from "./components/columns";
 import "./style.scss";
 import { IconPlus } from "@tabler/icons-react";
 import Link from "next/link";
+import { routes } from "@/lib/routes/routes";
 
 const testData = [
   {
@@ -43,7 +44,7 @@ export default function MyProjects() {
         description="مشاهده وضعیت بررسی و پیگیری طرح‌هایی که برای جذب سرمایه ثبت کرده‌اید"
       />
       <div className="d-flex justify-content-end">
-        <Link href="/projects/my-projects/create">
+        <Link href={routes.panels.user.projects.myProjects.create}>
           <Button>
             <IconPlus />
             ایجاد طرح جدید

@@ -7,5 +7,5 @@ import Payment from "./components/payment";
 export default function InvestmentNewPage() {
   const [step, setStep] = useState(1);
 
-  return step === 1 ? <Participation /> : <Payment />;
+  return step === 1 ? <Participation handelChangeStep={setStep} /> : <Payment />;
 }

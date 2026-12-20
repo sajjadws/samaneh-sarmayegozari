@@ -6,6 +6,8 @@ import { Suspense } from "react";
 import { faIR } from "date-fns/locale";
 import { IconArrowLeft } from "@tabler/icons-react";
 import EmptyDataTable from "./components/empty-data-table";
+import Link from "next/link";
+import { routes } from "@/lib/routes/routes";
 
 export default function AdminDashboardPage() {
   return (

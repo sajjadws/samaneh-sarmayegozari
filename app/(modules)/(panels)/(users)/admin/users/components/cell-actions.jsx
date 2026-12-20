@@ -5,6 +5,7 @@ import { IconEdit, IconTrash } from "@tabler/icons-react";
 import Link from "next/link";
 import DeleteModal from "@/miz/themes/react/delete-modal/delete-modal";
 import ProfileEditForm from "./profile-edit-form";
+import { routes } from "@/lib/routes/routes";
 
 export default function CellActions({ cellData }) {
   const userId = cellData.row.original.id;
@@ -13,7 +14,8 @@ export default function CellActions({ cellData }) {
 
   return (
     <div className="d-flex align-items-center w-fit-content gap-1">
-      <Link href={`/admin/users/${userId}`}>
+      {/* <Link href={`/admin/users/${userId}`}> */}
+      <Link href={routes.panels.admin.profile.detials(userId)}>
         <Button size="sm" variant="default" className="txt-size-small radius-all-small px-2 py-2">
           مشاهده جزئیات
         </Button>

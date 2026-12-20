@@ -1,3 +1,4 @@
+import { routes } from "@/lib/routes/routes";
 import { Button } from "@/miz/themes/react";
 import Link from "next/link";
 
@@ -11,7 +12,7 @@ export default function EmptyDataTable({ headerTitle, title, description, button
           <h3 className="primary-color txt-size-title font-weight-semi-bold">{title}</h3>
           <p className="secondary-text-color txt-size-normal">{description}</p>
           {buttonContent && (
-            <Link href={"/"}>
+            <Link href={routes.panels.admin.projects}>
               <Button className="w-fit-content">{buttonContent}</Button>
             </Link>
           )}
