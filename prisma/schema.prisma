@@ -34,16 +34,14 @@ model Ticket {
   @@index([title])
 }
 
-model TicketMessage {
+model Message {
   id        String     @id @default(uuid())
   content   String
   sender    SenderType
   createdAt DateTime   @default(now())
   ticketId  String
-  userId    String
 
   ticket Ticket @relation(fields: [ticketId], references: [id], onDelete: Cascade)
-  user   User   @relation("TicketMessageSender", fields: [userId], references: [id], onDelete: Restrict)
 
   @@index([userId, createdAt])
 }
@@ -104,6 +102,7 @@ enum TicketStatus {
 enum SenderType {
   USER
   ADMIN
+  OPERATOR
 }
 
 enum WalletRequestType {
