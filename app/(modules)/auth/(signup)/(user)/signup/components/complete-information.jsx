@@ -13,6 +13,8 @@ import {
 } from "@/miz/themes/react/input-group/input-group";
 import { IconUser, IconUserCircle, IconListCheck, IconDeviceMobile, IconLock } from "@tabler/icons-react";
 import SubmitButton from "@/miz/themes/react/submit-button/submit-button.jsx";
+import { routes } from "@/lib/routes/routes.js";
+import Link from "next/link.js";
 
 export default function CompleteInformation() {
   const form = useForm({
@@ -158,7 +160,9 @@ export default function CompleteInformation() {
             </Field>
           )}
         />
-        <SubmitButton title="ایجاد حساب" className="txt-size-normal py-5" />
+        <Link href={routes.auth.user.login}>
+          <SubmitButton title="ایجاد حساب" className="txt-size-normal py-5" />
+        </Link>
       </FieldGroup>
     </form>
   );
