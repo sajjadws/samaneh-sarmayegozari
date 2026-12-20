@@ -36,7 +36,7 @@ export default function SignUpCard({ setStep }) {
     >
       <div className="d-flex flex-column align-items-center justify-content-center gap-2">
         <h1 className="txt-size-big-title primary-color font-weight-bold txt-wrap-nowrap">ایجاد حساب کاربری</h1>
-        <p className="txt-size-normal text-color font-weight-medium">
+        <p className="txt-size-normal secondary-text-color font-weight-medium">
           برای شروع، شماره تلفن همراه خود را جهت ارسال کد تایید، وارد کنید.
         </p>
       </div>
