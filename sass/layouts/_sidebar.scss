@@ -1,3 +1,5 @@
+@use "../../miz/sass/global-functions/_break-point" as *;
+
 main:has(.sidebar) {
   height: calc(100vh - 10vh);
 }
@@ -14,9 +16,27 @@ main:has(.sidebar) {
   width: 15%;
   min-width: 67px;
   transition: width 300ms linear;
+
+  @media screen and (max-width: get-break-point-value("md")) {
+    &.opening {
+      width: 50%;
+      position: absolute;
+      z-index: 10;
+      padding: 0.75rem 2rem;
+    }
+  }
+
+  @media screen and (max-width: get-break-point-value("sm")) {
+    &.opening {
+      width: 70%;
+      position: absolute;
+      z-index: 10;
+      padding: 0.75rem 2rem;
+    }
+  }
 }
 
-.sidebar > [class*="icon-menu"] {
+.sidebar>[class*="icon-menu"] {
   width: fit-content;
   transition: 300ms linear all;
 }
@@ -29,7 +49,7 @@ main:has(.sidebar) {
   justify-content: center;
 }
 
-.sidebar.close:not(.align-items-lg-center) > [class*="icon-menu"] {
+.sidebar.close:not(.align-items-lg-center)>[class*="icon-menu"] {
   transform: translateX(-40%);
 }
 
@@ -56,7 +76,8 @@ main:has(.sidebar) {
   transition: 225ms linear all;
 }
 
-.sidebar .link-item[data-panel-open] i[class*="arrow"] {
+.sidebar .link-item[data-panel-open] svg[class*="left"],
+.sidebar .link-item[data-panel-open] i[class*="left"] {
   transform: rotateZ(-90deg);
 }
 
