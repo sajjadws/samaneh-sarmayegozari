@@ -49,7 +49,7 @@ export default function UserRequestsPage() {
           icon={IconBrowserShare}
           iconClassName="radius-all-normal bg-warning-light-color warning-regular-color p-2"
           arrowClassName=""
-          className="secondary-border-right shadow-1 bg-specific-color d-flex align-items-center justify-content-space-between radius-all-small primary-border-right w-100 px-6"
+          className="secondary-border-right shadow-1 bg-specific-color d-flex align-items-center justify-content-space-between radius-all-small w-100 px-6"
           href={routes.panels.user.wallet.withdraw}
         />
       </div>

@@ -20,7 +20,14 @@
 }
 
 .primary-border-right {
-  border-right: 4px solid var(--success-regular);
+  border-inline-start-style: solid;
+  border-inline-start-width: 4px;
+  border-inline-start-color: transparent;
+  transition: 300ms linear;
+  
+  &:hover{
+    border-inline-start-color: var(--success-regular);
+  }
 }
 
 #action-required .box-icon {

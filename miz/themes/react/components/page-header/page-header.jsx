@@ -11,7 +11,7 @@ export function PageHeader({ className, title, description, showBackLink = true 
   return (
     <div
       className={cn(
-        "d-flex justify-content-space-between align-items-end flex-sm-column align-items-sm-start flex-row",
+        "d-flex justify-content-space-between align-items-end align-items-md-center flex-row mb-8",
         className,
       )}
     >
@@ -22,7 +22,7 @@ export function PageHeader({ className, title, description, showBackLink = true 
 
       {showBackLink && (
         <div
-          className="return-link d-flex align-items-center primary-color w-sm-100 justify-content-sm-end cursor-pointer gap-1"
+          className="return-link d-flex align-items-center primary-color w-md-fit-content justify-content-sm-end cursor-pointer gap-1"
           onClick={() => router.back()}
         >
           <Button className="txt-size-normal user-select-none text-title-color" variant="ghost">

@@ -1,6 +1,6 @@
-@use "../../miz/sass/global-functions/_break-point" as *;
+@use "../../../miz/sass/global-functions/_break-point" as *;
 
-main:has(.sidebar) {
+main:has(aside.sidebar) {
   height: calc(100vh - 10vh);
 }
 
@@ -12,7 +12,7 @@ main:has(.sidebar) {
   z-index: -1;
 }
 
-.sidebar {
+aside.sidebar {
   width: 15%;
   min-width: 67px;
   transition: width 300ms linear;
@@ -36,48 +36,48 @@ main:has(.sidebar) {
   }
 }
 
-.sidebar>[class*="icon-menu"] {
+aside.sidebar>[class*="icon-menu"] {
   width: fit-content;
   transition: 300ms linear all;
 }
 
-.sidebar.close {
+aside.sidebar.close {
   width: 67px;
 }
 
-.sidebar.close .link-item {
+aside.sidebar.close .link-item {
   justify-content: center;
 }
 
-.sidebar.close:not(.align-items-lg-center)>[class*="icon-menu"] {
+aside.sidebar.close:not(.align-items-lg-center)>[class*="icon-menu"] {
   transform: translateX(-40%);
 }
 
-.sidebar .title {
+aside.sidebar .title {
   opacity: 1;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
 }
 
-.sidebar.close .title {
+aside.sidebar.close .title {
   animation: FadeOut 300ms linear forwards;
 }
 
-.sidebar.opening .title {
+aside.sidebar.opening .title {
   animation: FadeIn 300ms linear forwards;
 }
 
-.sidebar .link-item {
+aside.sidebar .link-item {
   transition: 225ms linear all;
 }
 
-.sidebar .link-item i[class*="arrow"] {
+aside.sidebar .link-item i[class*="arrow"] {
   transition: 225ms linear all;
 }
 
-.sidebar .link-item[data-panel-open] svg[class*="left"],
-.sidebar .link-item[data-panel-open] i[class*="left"] {
+aside.sidebar .link-item[data-panel-open] svg[class*="left"],
+aside.sidebar .link-item[data-panel-open] i[class*="left"] {
   transform: rotateZ(-90deg);
 }
 

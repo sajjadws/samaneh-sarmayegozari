@@ -85,14 +85,6 @@ export default function MyProjects() {
         title="طرح‌های ثبت شده من"
         description="مشاهده وضعیت بررسی و پیگیری طرح‌هایی که برای جذب سرمایه ثبت کرده‌اید"
       />
-      <div className="d-flex justify-content-end">
-        <Link href={routes.panels.user.projects.myProjects.create}>
-          <Button>
-            <IconPlus />
-            ایجاد طرح جدید
-          </Button>
-        </Link>
-      </div>
 
       <DataTable
         data={testData}
@@ -100,6 +92,16 @@ export default function MyProjects() {
         selectors={selectors}
         className="radius-all-small shadow-light"
         showPerPage={false}
+        modalContent={
+          <div className="d-flex justify-content-end">
+            <Link href={routes.panels.user.projects.myProjects.create}>
+              <Button>
+                <IconPlus />
+                ایجاد طرح جدید
+              </Button>
+            </Link>
+          </div>
+        }
       />
     </div>
   );

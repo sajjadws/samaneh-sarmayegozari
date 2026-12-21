@@ -24,7 +24,7 @@ export default function CellActions({ cellData }) {
         <IconEdit />
       </Button>
 
-      <Modal title="ویرایش اطلاعات" isOpen={isEditOpen} onClose={() => setIsEditOpen(false)} size="lg" variant="lg">
+      <Modal classNameContent="max-w-50 max-w-lg-70 max-w-md-90 max-w-sm-98" title="ویرایش اطلاعات" isOpen={isEditOpen} onClose={() => setIsEditOpen(false)} size="lg" variant="lg">
         <ProfileEditForm setIsOpen={setIsEditOpen} />
       </Modal>
 

@@ -3,9 +3,10 @@
 import { Button } from "@/miz/themes/react";
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
-import { IconMenu, IconMenu2, IconMoon, IconSun } from "@tabler/icons-react";
+import { IconMenu, IconMenu2, IconMoon, IconSun, IconX } from "@tabler/icons-react";
 import { routes } from "@/lib/routes/routes";
 import Link from "next/link";
+import { cn } from "cn";
 
 const items = [
   {
@@ -20,6 +21,8 @@ const items = [
 
 export default function Header({ theme, setTheme }) {
   const [isDark, setIsDark] = useState(false);
+
+  const [isOpenSidebar, setIsOpenSidebar] = useState(false);
 
   const headerRef = useRef(null);
 
@@ -44,13 +47,6 @@ export default function Header({ theme, setTheme }) {
 
     window.addEventListener("scroll", handelScroll);
 
-    console.log(header.get);
-    if (header) {
-      const main = document.body.querySelector("main");
-      const headerHeight = header.getBoundingClientRect().height;
-      main.style.marginTop = `${headerHeight}px`;
-    }
-
     return () => {
       window.removeEventListener("scroll", handelScroll);
     };
@@ -62,14 +58,75 @@ export default function Header({ theme, setTheme }) {
 
   return (
     <header ref={headerRef} className="header position-fixed animation-sticky z-index-10 top-0 w-100">
-      <div className="radius-all-medium bg-surface-color d-flex justify-content-space-between align-items-center container w-100 flex-row px-5 py-7">
-        <div className="d-flex align-items-center justify-content-lg-space-between gap-11 w-lg-66">
-          <IconMenu2 className="d-none d-lg-inline-block"/>
-          <Link href={routes.landing.root}>
+      <div className="radius-all-medium bg-surface-color d-flex justify-content-space-between align-items-center container w-100 flex-row p-5">
+        <div className="d-flex align-items-center justify-content-lg-space-between w-lg-50 gap-11">
+          <IconMenu2
+            onClick={() => setIsOpenSidebar(!isOpenSidebar)}
+            className="d-none d-lg-inline-block cursor-pointer"
+          />
+          <div
+            className={cn(
+              "sidebar d-flex flex-column h-100vh bg-surface-color position-absolute inset-start-0 top-0 w-70 gap-5 px-5 py-7",
+              isOpenSidebar ? "open" : "close",
+            )}
+          >
+            <IconX onClick={() => setIsOpenSidebar(false)} className="text-color cursor-pointer" />
+            <hr className="border-color bw-1 border-style-solid" />
+            <div className="backdrop position-absolute w-100vw h-100vh bg-primary-color top-0 left-0"></div>
+            <div className="d-flex flex-column gap-4">
+              <Link href={routes.landing.root}>
+                {isDark ? (
+                  <Image width={97} height={17} alt="logo" src={"/media/images/Logo-dark.png"} />
+                ) : (
+                  <Image width={97} height={17} alt="logo" src={"/media/images/Logo.png"} />
+                )}
+              </Link>
+              <ul className="d-flex flex-column gap-4">
+                {items.map((item, index) => (
+                  <li>
+                    <Link className="text-color txt-size-normal" href={item.link} key={index}>
+                      {item.label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+          <Link className="d-flex" href={routes.landing.root}>
             {isDark ? (
-              <Image width={220} height={40} alt="logo" src={"/media/images/Logo-dark.png"} />
+              <>
+                <Image
+                  className="d-inline-block d-lg-none"
+                  width={220}
+                  height={40}
+                  alt="logo"
+                  src={"/media/images/Logo-dark.png"}
+                />
+                <Image
+                  className="d-none d-lg-inline-block"
+                  width={24}
+                  height={21}
+                  alt="logo"
+                  src={"/media/images/logomark-dark.png"}
+                />
+              </>
             ) : (
-              <Image width={220} height={40} alt="logo" src={"/media/images/Logo.png"} />
+              <>
+                <Image
+                  className="d-inline-block d-lg-none"
+                  width={220}
+                  height={40}
+                  alt="logo"
+                  src={"/media/images/Logo.png"}
+                />
+                <Image
+                  className="d-none d-lg-inline-block"
+                  width={24}
+                  height={21}
+                  alt="logo"
+                  src={"/media/images/logomark.png"}
+                />
+              </>
             )}
           </Link>
           <nav className="d-flex d-lg-none align-items-center gap-7">
@@ -80,7 +137,7 @@ export default function Header({ theme, setTheme }) {
             ))}
           </nav>
         </div>
-        <div className="d-flex gap-7 w-lg-33 justify-content-lg-end">
+        <div className="d-flex w-lg-25 justify-content-lg-end gap-7">
           <input
             type="checkbox"
             checked={theme == "light" ? true : false}

@@ -40,11 +40,11 @@ export default function ProfileEditForm() {
       </div>
 
       <div className="d-flex align-items-center justify-content-end gap-4">
-        <Button type="button" variant="outline" className="">
+        <Button type="button" variant="outline">
           انصراف
         </Button>
 
-        <Button type="button" className="">
+        <Button type="button">
           ذخیره تغییرات
         </Button>
       </div>

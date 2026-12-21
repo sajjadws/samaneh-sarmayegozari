@@ -19,8 +19,8 @@ import Link from "next/link";
 export default function HomePage() {
   return (
     <>
-      <section className="section">
-        <div className="container flex-row gap-3 flex-md-column">
+      <section id="hero" className="section">
+        <div className="container radius-all-normal overflow-hidden align-items-center flex-row gap-3 flex-md-column">
           <div className="flex-column block w-52 gap-6 p-5 order-md-2 w-md-100 align-items-md-center">
             <div className="d-flex flex-column gap-4">
               <h1 className="txt-size-extra-title font-weight-bold title-text-color txt-align-md-center">
@@ -50,29 +50,39 @@ export default function HomePage() {
           />
         </div>
       </section>
-      <section className="section">
-        <div className="container w-100 flex-row flex-md-column gap-6">
-          <div className="align-items-center flex-column border-secondary-color border-style-solid bw-1 radius-all-normal bg-card-color block w-100 gap-4 py-8">
-            <IconUsersGroup className="secondary-color" size={50} stroke={2} />
-            <hr className="border-color bw-1 border-style-solid w-20" />
-            <span className="txt-size-high-title title-text-color">+125</span>
-            <span className="txt-size-mid-title secondary-color font-weight-bold">طرح سرمایه گذاری</span>
+      <section id="informations" className="section">
+        <div className="container w-100 row justify-content-center g-6">
+          <div className="info align-items-center flex-column border-secondary-dark-color border-style-solid bw-1 radius-all-medium bg-card-color block gap-2 py-8 col-3 col-lg-4 col-md-6 col-sm-12">
+            <div className="p-2 radius-all-full bg-secondary-light-color d-flex">
+              <IconUsersGroup className="secondary-color" size={24} stroke={2} />
+            </div>
+            <span className="txt-size-mid-title font-weight-semi-bold title-text-color">+125</span>
+            <span className="txt-size-normal secondary-text-color font-weight-bold">طرح سرمایه گذاری</span>
           </div>
-          <div className="align-items-center flex-column border-secondary-color border-style-solid bw-1 radius-all-normal bg-card-color block w-100 gap-4 py-8">
-            <IconUserCheck className="secondary-color" size={50} stroke={2} />
-            <hr className="border-color bw-1 border-style-solid w-20" />
-            <span className="txt-size-high-title title-text-color">872 نفر</span>
-            <span className="txt-size-mid-title secondary-color font-weight-bold">سرمایه گذار فعال</span>
+          <div className="info align-items-center flex-column border-secondary-dark-color border-style-solid bw-1 radius-all-medium bg-card-color block gap-2 py-8 col-3 col-lg-4 col-md-6 col-sm-12">
+            <div className="p-2 radius-all-full bg-secondary-light-color d-flex">
+              <IconUserCheck className="secondary-color" size={24} stroke={2} />
+            </div>
+            <span className="txt-size-mid-title font-weight-semi-bold title-text-color">872 نفر</span>
+            <span className="txt-size-normal secondary-text-color font-weight-bold">سرمایه گذار فعال</span>
           </div>
-          <div className="align-items-center flex-column border-secondary-color border-style-solid bw-1 radius-all-normal bg-card-color block w-100 gap-4 py-8">
-            <IconCoin className="secondary-color" size={50} stroke={2} />
-            <hr className="border-color bw-1 border-style-solid w-20" />
-            <span className="txt-size-high-title title-text-color">18 میلیارد</span>
-            <span className="txt-size-mid-title secondary-color font-weight-bold">سرمایه گذاری انجام شده</span>
+          <div className="info align-items-center flex-column border-secondary-dark-color border-style-solid bw-1 radius-all-medium bg-card-color block gap-2 py-8 col-3 col-lg-4 col-md-6 col-sm-12">
+            <div className="p-2 radius-all-full bg-secondary-light-color d-flex">
+              <IconCoin className="secondary-color" size={24} stroke={2} />
+            </div>
+            <span className="txt-size-mid-title font-weight-semi-bold title-text-color">18 میلیارد</span>
+            <span className="txt-size-normal secondary-text-color font-weight-bold">سرمایه گذاری انجام شده</span>
+          </div>
+          <div className="info align-items-center flex-column border-secondary-dark-color border-style-solid bw-1 radius-all-medium bg-card-color block gap-2 py-8 col-3 col-lg-4 col-md-6 col-sm-12">
+            <div className="p-2 radius-all-full bg-secondary-light-color d-flex">
+              <IconCoin className="secondary-color" size={24} stroke={2} />
+            </div>
+            <span className="txt-size-mid-title font-weight-semi-bold title-text-color">18 میلیارد</span>
+            <span className="txt-size-normal secondary-text-color font-weight-bold">سرمایه گذاری انجام شده</span>
           </div>
         </div>
       </section>
-      <section className="section">
+      <section id="successful-projects" className="section">
         <div className="align-items-center container w-100 gap-4">
           <h2 className="txt-size-high-title section-title-text-color font-weight-bold">طرح های موفق</h2>
           <div className="d-grid grid-3 grid-lg-2 grid-md-1 gap-6">
@@ -187,7 +197,7 @@ export default function HomePage() {
           </Link>
         </div>
       </section>
-      <section className="section">
+      <section id="capital-raising" className="section">
         <div className="align-items-center container w-100 gap-4">
           <h2 className="txt-size-high-title section-title-text-color font-weight-bold">فراخوان‌های جذب سرمایه</h2>
           <div className="d-grid grid-3 grid-lg-2 grid-md-1 gap-6">

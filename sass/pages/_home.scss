@@ -1,0 +1,9 @@
+@use "sass:map";
+
+#informations .info {
+  transition: 300ms linear;
+
+  &:hover {
+    border-radius: 0.5rem;
+  }
+}

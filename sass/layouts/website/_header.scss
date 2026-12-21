@@ -30,4 +30,15 @@
     height: 22px;
   }
 
+  .sidebar {
+    transition: 300ms linear;
+
+    &.open {
+      transform: translateX(0%);
+    }
+
+    &.close {
+      transform: translateX(100%);
+    }
+  }
 }

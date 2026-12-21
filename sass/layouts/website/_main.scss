@@ -1,0 +1,16 @@
+@use "../../../miz/sass/global-functions/_break-point" as *;
+main:has(> section#hero) {
+  margin-top: 140px;
+  
+  @media screen and (max-width: get-break-point-value("lg")) {
+    margin-top: 113px;
+  }
+  
+  @media screen and (max-width: get-break-point-value("md")) {
+    margin-top: 85px;
+  }
+  
+  @media screen and (max-width: get-break-point-value("sm")) {
+    margin-top: 82px;
+  }
+}

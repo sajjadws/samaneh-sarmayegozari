@@ -12,7 +12,7 @@ export default function EmptyDataTable({ headerTitle, title, description, button
           <h3 className="primary-color txt-size-title font-weight-semi-bold">{title}</h3>
           <p className="secondary-text-color txt-size-normal">{description}</p>
           {buttonContent && (
-            <Link href={routes.panels.admin.projects}>
+            <Link href={routes.landing.investments.root}>
               <Button className="w-fit-content">{buttonContent}</Button>
             </Link>
           )}

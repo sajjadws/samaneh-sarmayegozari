@@ -33,12 +33,12 @@ export default function Footer() {
   ];
 
   return (
-    <footer className="footer bg-surface-color d-flex flex-column align-items-center w-100 gap-8 radius-ss-medium radius-se-medium shadow-1">
+    <footer className="footer bg-surface-color d-flex flex-column align-items-center radius-ss-medium radius-se-medium shadow-1 w-100 gap-8">
       <Link href={routes.landing.root}>
         <Image width={220} height={40} alt="logo" src={"/media/images/Logo.png"} />
       </Link>
-      <div className="d-flex flex-lg-column justify-content-space-between align-items-center bw-1 border-style-solid border-secondary-color radius-all-large gap-20 px-6 py-7">
-        <div className="d-flex d-lg-none gap-6 align-items-start mie-20 w-36">
+      <div className="d-flex flex-lg-column justify-content-space-between align-items-center bw-1 border-style-solid border-secondary-color radius-all-large gap-15 px-6 py-7">
+        <div className="d-flex w-lg-100 order-lg-3 align-items-start justify-content-lg-center w-30 gap-6">
           <Link href={routes.landing.root}>
             <Image width={90} height={100} alt="logo" src={"/media/images/samandehi-600x600 1.png"} />
           </Link>
@@ -46,17 +46,17 @@ export default function Footer() {
             <Image width={90} height={100} alt="logo" src={"/media/images/110 1.png"} />
           </Link>
         </div>
-        <div className="mie-20 mie-lg-0 w-55 w-lg-100 d-flex flex-column gap-3">
+        <div className="about-us order-lg-1 d-flex flex-column w-100 gap-3">
           <span className="title-text-color txt-size-mid-title font-weight-bold">درباره سامانه</span>
-          <p className="title-text-color txt-size-subtitle">
+          <p className="title-text-color txt-size-subtitle txt-align-justify">
             لورم ایپسوم متن ساختگی با تولید سادگی نامفهوم از صنعت چاپ، و با استفاده از طراحان گرافیک است، چاپگرها و متون
             بلکه روزنامه و مجله در ستون و سطرآنچنان که لازم است، و برای شرایط فعلی تکنولوژی مورد نیاز، و کاربردهای متنوع
             با هدف بهبود ابزارهای کاربردی می باشد
           </p>
         </div>
-        <div className="d-flex flex-column align-items-start w-14 w-lg-100 gap-4">
+        <div className="d-flex flex-column order-lg-2 align-items-start w-lg-100 w-45 gap-4">
           <span className="title-text-color txt-size-mid-title font-weight-bold">دسترسی سریع:</span>
-          <ul className="d-flex d-lg-grid grid-lg-2 grid-sm-1 w-lg-100 flex-column align-items-start gap-3">
+          <ul className="d-flex flex-column align-items-start w-100 gap-3">
             {items.map((item, index) => (
               <li className="text-color txt-size-normal" key={index}>
                 <Link href={item.link} key={index}>

@@ -11,7 +11,7 @@ export const Modal = ({
   empty = "هیچ موردی یافت نشد",
   showCloseButton = true,
   className,
-  classNameContent
+  classNameContent,
 }) => {
   const onChange = (open) => {
     if (!open) {
@@ -24,15 +24,15 @@ export const Modal = ({
       <DialogContent className={classNameContent} showCloseButton={showCloseButton}>
         {title || description ? (
           <DialogHeader>
-            {title && <DialogTitle className="text-base ltr:ml-4 rtl:mr-4 rtl:text-right">{title}</DialogTitle>}
+            {title && <DialogTitle className="title-text-color txt-size-title">{title}</DialogTitle>}
             {description && (
-              <DialogDescription className="ltr:ml-4 rtl:mr-4 rtl:text-right">{description}</DialogDescription>
+              <DialogDescription className="txt-size-normal secondary-text-color">{description}</DialogDescription>
             )}
           </DialogHeader>
         ) : (
           empty
         )}
-        <div className="w-full gap-3 ltr:flex-row-reverse rtl:ml-auto rtl:flex-row">{children}</div>
+        <div className="w-full gap-3 border-color bw-1 bt-style-solid pt-7">{children}</div>
       </DialogContent>
     </Dialog>
   );
