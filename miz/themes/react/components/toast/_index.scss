@@ -186,6 +186,9 @@
   opacity: 1;
   transition: opacity 200ms ease;
 
+  border-inline-start: 3px solid var(--success-regular);
+  border-radius: inherit;
+
   // Z Axis: Hide content behind the front toast
   // .toast[data-axis="z"] &[data-behind] {
   //   opacity: 0;

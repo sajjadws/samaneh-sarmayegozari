@@ -12,31 +12,53 @@ export default function Footer() {
     },
     {
       link: "/",
-      label: "فرصت های سرمایه گذاری",
+      label: "سرمایه گذاری",
+    },
+    {
+      link: "/",
+      label: "خانه",
+    },
+    {
+      link: "/",
+      label: "سرمایه گذاری",
+    },
+    {
+      link: "/",
+      label: "خانه",
+    },
+    {
+      link: "/",
+      label: "سرمایه گذاری",
     },
   ];
 
   return (
-    <footer className="footer-test bg-primary-color d-flex flex-column align-items-center w-100 gap-6 px-12 pt-17 pb-11">
-      <div className="d-flex justify-content-space-between align-items-center bw-1 border-style-solid border-secondary-color radius-all-large p-5">
-        <div className="d-flex align-items-start w-100">
+    <footer className="footer bg-surface-color d-flex flex-column align-items-center w-100 gap-8 radius-ss-medium radius-se-medium shadow-1">
+      <Link href={routes.landing.root}>
+        <Image width={220} height={40} alt="logo" src={"/media/images/Logo.png"} />
+      </Link>
+      <div className="d-flex flex-lg-column justify-content-space-between align-items-center bw-1 border-style-solid border-secondary-color radius-all-large gap-20 px-6 py-7">
+        <div className="d-flex d-lg-none gap-6 align-items-start mie-20 w-36">
           <Link href={routes.landing.root}>
-            <Image width={220} height={40} alt="logo" src={"/media/images/Logo-dark.png"} />
+            <Image width={90} height={100} alt="logo" src={"/media/images/samandehi-600x600 1.png"} />
+          </Link>
+          <Link href={routes.landing.root}>
+            <Image width={90} height={100} alt="logo" src={"/media/images/110 1.png"} />
           </Link>
         </div>
-        <div className="w-100">
-          <span className="on-primary-color txt-size-title font-weight-bold">درباره سامانه</span>
-          <p className="on-primary-color txt-size-subtitle">
+        <div className="mie-20 mie-lg-0 w-55 w-lg-100 d-flex flex-column gap-3">
+          <span className="title-text-color txt-size-mid-title font-weight-bold">درباره سامانه</span>
+          <p className="title-text-color txt-size-subtitle">
             لورم ایپسوم متن ساختگی با تولید سادگی نامفهوم از صنعت چاپ، و با استفاده از طراحان گرافیک است، چاپگرها و متون
             بلکه روزنامه و مجله در ستون و سطرآنچنان که لازم است، و برای شرایط فعلی تکنولوژی مورد نیاز، و کاربردهای متنوع
             با هدف بهبود ابزارهای کاربردی می باشد
           </p>
         </div>
-        <div className="d-flex flex-column align-items-end w-100 gap-4">
-          <span className="on-primary-color txt-size-title font-weight-bold">دسترسی سریع:</span>
-          <ul className="d-flex flex-column align-items-end w-100 gap-3">
+        <div className="d-flex flex-column align-items-start w-14 w-lg-100 gap-4">
+          <span className="title-text-color txt-size-mid-title font-weight-bold">دسترسی سریع:</span>
+          <ul className="d-flex d-lg-grid grid-lg-2 grid-sm-1 w-lg-100 flex-column align-items-start gap-3">
             {items.map((item, index) => (
-              <li className="secondary-color txt-size-normal" key={index}>
+              <li className="text-color txt-size-normal" key={index}>
                 <Link href={item.link} key={index}>
                   {item.label}
                 </Link>
@@ -45,7 +67,7 @@ export default function Footer() {
           </ul>
         </div>
       </div>
-      <span className="txt-size-subtitle on-primary-color">تمامی حقوق محفوظ است.</span>
+      <span className="txt-size-subtitle text-color">تمامی حقوق محفوظ است.</span>
     </footer>
   );
 }

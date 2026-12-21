@@ -8,25 +8,21 @@ export default function SectionCounts() {
         title={"تعداد طرح‌های سرمایه گذاری شده"}
         subtitle={`${0} طرح`}
         icon={<IconStack2 />}
-        iconBoxColor={"bg-danger-light-color danger-regular-color"}
       />
       <Count
         title={"مجموع مبلغ سرمایه گذاری شده"}
         subtitle={`${0} تومن`}
         icon={<IconChartHistogram />}
-        iconBoxColor={"bg-warning-light-color warning-regular-color"}
       />
       <Count
         title={"بازدهی / سودکلی"}
         subtitle={`${0} تومن`}
         icon={<IconCoins />}
-        iconBoxColor={"bg-success-light-color success-regular-color"}
       />
       <Count
         title={"موجودی کیف پول"}
         subtitle={`${0} تومن`}
         icon={<IconWallet />}
-        iconBoxColor={"bg-information-light-color information-regular-color"}
       />
     </div>
   );

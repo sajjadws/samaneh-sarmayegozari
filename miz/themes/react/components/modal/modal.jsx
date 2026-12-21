@@ -10,6 +10,8 @@ export const Modal = ({
   children,
   empty = "هیچ موردی یافت نشد",
   showCloseButton = true,
+  className,
+  classNameContent
 }) => {
   const onChange = (open) => {
     if (!open) {
@@ -18,8 +20,8 @@ export const Modal = ({
   };
 
   return (
-    <Dialog open={isOpen} onOpenChange={onChange}>
-      <DialogContent showCloseButton={showCloseButton}>
+    <Dialog className={className} open={isOpen} onOpenChange={onChange}>
+      <DialogContent className={classNameContent} showCloseButton={showCloseButton}>
         {title || description ? (
           <DialogHeader>
             {title && <DialogTitle className="text-base ltr:ml-4 rtl:mr-4 rtl:text-right">{title}</DialogTitle>}

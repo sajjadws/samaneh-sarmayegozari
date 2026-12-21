@@ -14,21 +14,28 @@ import {
 import { IconAlertCircle, IconCheck, IconCloudUpload, IconCopy, IconCreditCard } from "@tabler/icons-react";
 import Image from "next/image";
 import "@/sass/pages/_wallet-deposit.scss";
+import { useState } from "react";
 
 export default function UserWalletDeposit() {
   const userExampleCartNumber = "6037-****-****-4933";
+
+  const [isCopy, setIsCopy] = useState(false);
 
   function handelCopyCartNumber(newClip) {
     navigator.clipboard.writeText(newClip).then(
       () => {
         const showCopied = toast.add({
           title: "شماره کارت کپی شده.",
+          timeout: 3000,
         });
+        setIsCopy(true);
       },
       () => {
         const showFailedCopied = toast.add({
           title: "شماره کارت کپی شده.",
+          timeout: 3000,
         });
+        setIsCopy(false);
       },
     );
   }
@@ -51,15 +58,17 @@ export default function UserWalletDeposit() {
           <div className="d-flex flex-lg-column">
             <div className="d-flex flex-column w-lg-100 w-70 gap-2">
               <p className="secondary-text-color txt-size-subtitle">شماره کارت:</p>
-              <div className="d-flex gap-6">
+              <div className="d-flex align-items-center gap-6">
                 <span className="text-color txt-size-normal ltr font-weight-medium">{userExampleCartNumber}</span>
-                <div
+                <Button
+                  variant="outline"
+                  size="sm"
                   onClick={() => handelCopyCartNumber(userExampleCartNumber)}
                   className="bg-on-primary-color primary-color d-flex align-items-center txt-size-small radius-all-full bw-1 border-primary-color border-style-solid cursor-pointer gap-1 px-2 py-1"
                 >
-                  <IconCopy size={16} />
+                  {isCopy ? <IconCheck size={16} /> : <IconCopy size={16} />}
                   <span>کپی کردن</span>
-                </div>
+                </Button>
               </div>
             </div>
             <div className="d-flex flex-column w-lg-100 flex-lg-row w-lg-100 w-50 gap-2">

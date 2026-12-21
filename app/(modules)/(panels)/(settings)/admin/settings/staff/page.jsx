@@ -23,10 +23,6 @@ export default function StaffManagement() {
   return (
     <div className="d-flex flex-column gap-6">
       <PageHeader title="مدیریت کارکنان" description="مدیریت حساب‌ها و نقش‌های کاربران سامانه" />
-      <div className="d-flex justify-content-end">
-        <CraeteStaff />
-      </div>
-
       <Suspense>
         <DataTable
           className="bg-card-color radius-all-small shadow-light"
@@ -34,6 +30,9 @@ export default function StaffManagement() {
           columns={columns}
           showRowNumber={false}
           showPerPage={false}
+          modalContent={
+            <CraeteStaff />
+          }
         />
       </Suspense>
     </div>

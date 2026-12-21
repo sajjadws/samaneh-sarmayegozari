@@ -13,10 +13,9 @@ export default function CellActions({ cellData }) {
   const [isDeleteOpen, setIsDeleteOpen] = useState(false);
 
   return (
-    <div className="d-flex align-items-center w-fit-content gap-1">
-      {/* <Link href={`/admin/users/${userId}`}> */}
-      <Link href={routes.panels.admin.profile.detials(userId)}>
-        <Button size="sm" variant="default" className="txt-size-small radius-all-small px-2 py-2">
+    <div className="d-flex align-items-center w-fit-content align-items-stretch gap-1">
+      <Link href={routes.panels.user.profile.detials(userId)}>
+        <Button size="sm" variant="default" className="h-100">
           مشاهده جزئیات
         </Button>
       </Link>

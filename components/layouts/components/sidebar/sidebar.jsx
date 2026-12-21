@@ -116,7 +116,7 @@ export default function Sidebar({ role, ...props }) {
 
           return item.subMenu?.length > 0 ? (
             <Collapsible
-              key={item.id ?? item.href}
+              key={item.href}
               open={openItems.has(item.href) && isOpening}
               onOpenChange={(open) => handleOpenChange(item.href, open)}
               className="d-flex flex-column gap-2"

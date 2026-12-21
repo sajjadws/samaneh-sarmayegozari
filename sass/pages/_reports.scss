@@ -18,3 +18,25 @@
 .hover-button:hover .IconArrowLeft {
   color: var(--primary-light);
 }
+
+.report-box {
+  position: relative;
+  cursor: pointer;
+  overflow: hidden;
+
+  &::after {
+    content: "";
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    top: 0;
+    left: 0;
+    background-image: linear-gradient(to right, var(--primary-light), #e1f5ec4a);
+    opacity: 0;
+    transition: 300ms linear;
+  }
+
+  &:hover::after {
+    opacity: 1;
+  }
+}

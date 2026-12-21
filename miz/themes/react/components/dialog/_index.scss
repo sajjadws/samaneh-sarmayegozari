@@ -53,7 +53,7 @@ $dialog-sizes: (
   gap: 16px;
 
   width: 100%;
-  max-width: map.get($dialog-sizes, default);
+  // max-width: map.get($dialog-sizes, default);
   max-height: calc(100dvh - 32px);
 
   overflow-y: auto;

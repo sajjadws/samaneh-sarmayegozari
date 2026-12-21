@@ -95,7 +95,7 @@ export const DataTable = ({
       )}
       <div
         className={cn(
-          "d-flex align-items-start justify-content-space-between w-100 flex-row gap-3",
+          "d-flex justify-content-space-between w-100 flex-row gap-3",
           selectors.length < 1 && "flex-row flex-wrap",
         )}
       >

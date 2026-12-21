@@ -3,6 +3,21 @@
 }
 
 .header {
+  transition: 400ms linear 200ms;
+
+  .container {
+    transition: 400ms linear 200ms;
+  }
+  
+  &.sticking {
+    padding: 0;
+
+    & .container{
+      border-start-start-radius: 0;
+      border-start-end-radius: 0;
+    }
+  }
+
   .theme {
     width: 32px;
     height: 32px;
@@ -14,4 +29,5 @@
     width: 22px;
     height: 22px;
   }
+
 }

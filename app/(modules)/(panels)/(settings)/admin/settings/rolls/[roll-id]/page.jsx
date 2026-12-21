@@ -4,7 +4,6 @@ import { DataTable } from "@/miz/themes/react";
 import { PageHeader } from "@/miz/themes/react/page-header/page-header";
 import { Suspense } from "react";
 import { columns } from "./components/columns";
-import { useState } from "react";
 
 const testData = [
   {
@@ -52,7 +51,7 @@ const testData = [
 export default function RollsManagementPage() {
   return (
     <div className="d-flex flex-column gap-8">
-      <PageHeader title="مدیریت نقش‌ها و سطح دسترسی" description="تنظیم دسترسی‌های هر نقش به بخش‌های مختلف سامانه" />
+      <PageHeader title="مدیریت سطح دسترسی" description="تنظیم دسترسی‌های هر نقش به بخش‌های مختلف سامانه" />
       <Suspense>
         <DataTable
           className="bg-card-color radius-all-small shadow-light"

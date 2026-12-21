@@ -16,7 +16,7 @@
   gap: 0.75rem;
 
   width: 103px;
-  height: 32px;
+  height: 100%;
   padding-inline: #{calc(map.get($conf-paddings, "factor") * 2) + "#{map.get($conf-paddings, "unit")}"};
   padding-block: #{calc(map.get($conf-paddings, "factor") * 2) + "#{map.get($conf-paddings, "unit")}"};
 
