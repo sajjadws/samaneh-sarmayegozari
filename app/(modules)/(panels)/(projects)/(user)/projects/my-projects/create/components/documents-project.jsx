@@ -58,7 +58,7 @@ export default function DocumentsProjects({ setStep }) {
           <Separator />
         </div>
 
-        <section className="d-flex flex-column gap-4">
+        <div className="d-flex flex-column gap-4">
           <h3 className="txt-size-title font-weight-bold">۱. تصویر شاخص طرح</h3>
 
           <div className="cover-upload d-flex flex-column align-items-center justify-content-center gradient-light-primary gap-3 px-7 py-7">
@@ -95,9 +95,9 @@ export default function DocumentsProjects({ setStep }) {
               </>
             )}
           </div>
-        </section>
+        </div>
 
-        <section className="d-flex flex-column gap-4">
+        <div className="d-flex flex-column gap-4">
           <h3 className="txt-size-title font-weight-bold text-color">۲. تصاویر طرح</h3>
 
           <p className="txt-size-normal font-weight-medium secondary-text-color">
@@ -125,9 +125,9 @@ export default function DocumentsProjects({ setStep }) {
               <input type="file" accept="image/png,image/jpeg" multiple onChange={handleImages} hidden />
             </label>
           </div>
-        </section>
+        </div>
 
-        <section className="documents-section d-flex flex-column gap-4">
+        <div className="documents-section d-flex flex-column gap-4">
           <h3 className="txt-size-title font-weight-bold">۳. مدارک و فایل‌ها</h3>
 
           <div className="documents-upload d-flex flex-column gap-4 px-12 py-6">
@@ -167,7 +167,7 @@ export default function DocumentsProjects({ setStep }) {
               </label>
             </div>
           </div>
-        </section>
+        </div>
 
         <div className="documents-footer d-flex align-items-center justify-content-space-between gap-4">
           <Button type="submit" onClick={() => setStep(2)}>
