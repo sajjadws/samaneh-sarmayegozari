@@ -5,7 +5,7 @@ import { Badge } from "@/miz/themes/react";
 export default function SectionCounts() {
   return (
     <div className="d-flex flex-column bg-card-color radius-all-normal shadow-light gap-4 p-5">
-      <div className="d-flex align-items-center gap-5">
+      <div className="d-flex align-items-center flex-sm-column gap-5">
         <h2 className="title-text-color txt-size-mid-title font-weight-semi-bold">توسعه نیروگاه خورشیدی</h2>
         <Badge variant="success">تایید شده</Badge>
       </div>

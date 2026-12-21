@@ -25,16 +25,18 @@ export default function Documents() {
         <div className="d-flex flex-column gap-4">
           {documents.map((doc, index) => (
             <div
-              className="document-item d-flex align-items-center primary-border-right justify-content-space-between bg-card-color shadow-light radius-all-normal px-4 py-2"
+              className="document-item d-flex align-items-center primary-border-right justify-content-space-between bg-card-color shadow-light flex-sm-column radius-all-normal px-4 py-2"
               key={index}
             >
-              <div className="d-flex align-items-center gap-3">
+              <div className="d-flex align-items-center flex-sm-column justify-content-sm-center gap-3">
                 <div className="document-icon d-flex justify-content-center align-items-center text-color bg-primary-light-color radius-all-small">
                   <IconFileDescription size={28} stroke={1.2} />
                 </div>
                 <div className="document-details justify-content-start d-flex flex-column gap-2">
-                  <strong className="txt-size-normal font-weight-medium text-color">{doc.name}</strong>
-                  <span className="txt-size-subtitle secondary-text-color">2.4MB</span>
+                  <strong className="txt-size-normal font-weight-medium text-color txt-align-sm-center">
+                    {doc.name}
+                  </strong>
+                  <span className="txt-size-subtitle secondary-text-color txt-align-sm-center">2.4MB</span>
                 </div>
               </div>
               <button

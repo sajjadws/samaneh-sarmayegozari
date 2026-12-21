@@ -8,12 +8,12 @@ export default function Team() {
       </h3>
       <div className="d-flex flex-column gap-3">
         <div className="d-flex flex-column gap-2">
-          <div className="d-flex justify-content-space-between align-items-center">
-            <div className="d-flex flex-column gap-2 p-1">
+          <div className="d-flex justify-content-space-between align-items-center flex-sm-column">
+            <div className="d-flex flex-column flex-sm-row justify-content-sm-space-between w-sm-100 gap-2 p-1">
               <p className="txt-size-normal secondary-text-color">نام و نام خانوادگی :</p>
               <p className="text-color txt-size-subtitle">علی رضایی</p>
             </div>
-            <div className="d-flex flex-column gap-2 p-1">
+            <div className="d-flex flex-column flex-sm-row justify-content-sm-space-between w-sm-100 gap-2 p-1">
               <p className="txt-size-normal secondary-text-color">سمت/نقش:</p>
               <p className="text-color txt-size-subtitle">مدیر پروژه</p>
             </div>
@@ -21,12 +21,12 @@ export default function Team() {
           <Separator />
         </div>
         <div className="d-flex flex-column gap-2">
-          <div className="d-flex justify-content-space-between align-items-center">
-            <div className="d-flex flex-column gap-2 p-1">
+          <div className="d-flex justify-content-space-between align-items-center flex-sm-column">
+            <div className="d-flex flex-column flex-sm-row justify-content-sm-space-between w-sm-100 gap-2 p-1">
               <p className="txt-size-normal secondary-text-color">نام و نام خانوادگی :</p>
               <p className="text-color txt-size-subtitle">صبا برتر</p>
             </div>
-            <div className="d-flex flex-column gap-2 p-1">
+            <div className="d-flex flex-column flex-sm-row justify-content-sm-space-between w-sm-100 gap-2 p-1">
               <p className="txt-size-normal secondary-text-color">سمت/نقش:</p>
               <p className="text-color txt-size-subtitle">کارشناس فنی</p>
             </div>
