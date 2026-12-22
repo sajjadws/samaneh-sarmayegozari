@@ -5,9 +5,10 @@ import { Modal } from "@/miz/themes/react/modal/modal";
 
 export default function BankformationPage() {
   const [open, setOpen] = useState(false);
+
   return (
     <div className="d-flex flex-column h-100 w-100 gap-4">
-      <h2 className="primary-color font-weight-bold">اطلاعات بانکی</h2>
+      <h2 className="primary-color font-weight-bold py-2 px-5 gradient-light-primary radius-all border-success-regular-color bw-3 bis-style-solid radius-all-normal txt-size-title title-text-color">اطلاعات بانکی</h2>
       <div className="d-flex flex-column h-100 overflow-y-scroll">
         <div className="d-flex align-items-center text-color txt-size-normal justify-content-space-between bw-1 border-color bb-style-solid gap-2 pt-6">
           <span className="white-space-nowrap">نام بانک</span>

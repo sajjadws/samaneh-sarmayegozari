@@ -3,6 +3,8 @@
 @use "../../config" as *;
 @use "sass:map";
 
+$input-transition: get-transtion();
+
 $input-sizes: (
   default: (
     height: 38px,
@@ -41,9 +43,7 @@ $input-sizes: (
   line-height: 1.5;
 
   outline: none;
-  transition:
-    border-color 150ms ease,
-    background-color 150ms ease;
+  transition: $input-transition;
 
   &::placeholder {
     color: var(--secondary-text);

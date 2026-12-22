@@ -1,7 +1,9 @@
+@use "../_variables" as *;
 .explorer-banner {
-  background-image: url("/media/images/the-best-investment.png");
+  background-image: url("/media/images/images (2) 2.png");
   background-repeat: no-repeat;
   background-size: cover;
+  background-position: 0% 70%;
 }
 
 .explorer-filters {
@@ -12,20 +14,20 @@
   white-space: nowrap;
 }
 
-.explorer-page .input-group {
+main:has(.explorer-page) .input-group {
   height: 40px !important;
 }
 
-.explorer-page .combobox-input-wrapper {
+main:has(.explorer-page) .combobox-input-wrapper {
   background-color: var(--fields) !important;
 }
 
-.explorer-page .combobox-input-wrapper,
+main:has(.explorer-page) .combobox-input-wrapper,
 .range-input {
   box-shadow: 0px 1px 2px 0px color-mix(in srgb, var(--shadow) 30%, transparent);
 }
 
-.explorer-page .range-input {
+main:has(.explorer-page) .range-input {
   height: 40px !important;
 }
 
@@ -47,5 +49,5 @@
 
 .combobox-item {
   font-size: 16px;
-  transition: all 0.3s;
+  transition: $transition;
 }

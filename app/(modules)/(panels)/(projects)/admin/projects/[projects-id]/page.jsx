@@ -7,7 +7,7 @@ import FinancialInfo from "./components/financial-info/financial-info";
 import Team from "./components/team";
 import Investors from "./components/investors/investors";
 import Documents from "./components/documents";
-import "@/sass/pages/_projects.scss";
+
 import { useState } from "react";
 import { Button, Modal } from "@/miz/themes/react";
 import ProjectsRejected from "./components/projects-rejected";

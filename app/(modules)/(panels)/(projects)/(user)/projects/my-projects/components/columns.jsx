@@ -4,50 +4,68 @@ import { createColumnHelper } from "@tanstack/react-table";
 import CellActions from "./cellactions";
 import { Badge } from "@/miz/themes/react";
 
+function projectStatusBadge(status) {
+  switch (status) {
+    case "in_progress":
+      return <Badge variant="success">در حال اجرا</Badge>;
+
+    case "fundraising":
+      return <Badge variant="warning">در حال جذب سرمایه</Badge>;
+
+    case "completed":
+      return <Badge variant="danger">تمام شده</Badge>;
+  }
+}
+
+function profitPaymentStatusBadge(status) {
+  switch (status) {
+    case "in_progress":
+      return <Badge variant="success">در حال اجرا</Badge>;
+
+    case "fundraising":
+      return <Badge variant="warning">در حال جذب سرمایه</Badge>;
+
+    case "completed":
+      return <Badge variant="danger">تمام شده</Badge>;
+  }
+}
+
+function refundStatusBadge(status) {
+  switch (status) {
+    case "in_progress":
+      return <Badge variant="success">در حال اجرا</Badge>;
+
+    case "fundraising":
+      return <Badge variant="warning">در حال جذب سرمایه</Badge>;
+
+    case "completed":
+      return <Badge variant="danger">تمام شده</Badge>;
+  }
+}
+
 const columnHelper = createColumnHelper();
 
 export const columns = columnHelper.columns([
-  columnHelper.accessor("firstName", {
+  columnHelper.accessor("title", {
     header: "عنوان طرح",
   }),
-  columnHelper.accessor((row) => row.lastName, {
-    id: "lastName",
+  columnHelper.accessor("amountAttracted", {
     header: "مبلغ جذب شده",
   }),
-  columnHelper.accessor("statusProject", {
+  columnHelper.accessor("projectStatus", {
     header: "وضعیت طرح",
-    cell: () => {
-      return (
-        <Badge variant="warning" size="lg" className="on-primary-color radius-all-full">
-          درحال جذب سرمایه
-        </Badge>
-      );
-    },
+    cell: (info) => projectStatusBadge(info.getValue()),
   }),
-  columnHelper.accessor((row) => row.lastName, {
-    id: "finance",
+  columnHelper.accessor("profit", {
     header: "سود",
   }),
-
-  columnHelper.accessor("statusFiance", {
+  columnHelper.accessor("profitPaymentStatus", {
     header: "وضعیت پرداخت سود",
-    cell: () => {
-      return (
-        <Badge variant="success" size="lg" className="on-primary-color radius-all-full">
-          درحال بررسی
-        </Badge>
-      );
-    },
+    cell: (info) => profitPaymentStatusBadge(info.getValue()),
   }),
-  columnHelper.accessor("statusNext", {
+  columnHelper.accessor("refundStatus", {
     header: "وضعیت عودت",
-    cell: () => {
-      return (
-        <Badge variant="danger" size="lg" className="on-primary-color radius-all-full">
-          درحال بررسی
-        </Badge>
-      );
-    },
+    cell: (info) => refundStatusBadge(info.getValue()),
   }),
   columnHelper.accessor("progress", {
     header: "عملیات",

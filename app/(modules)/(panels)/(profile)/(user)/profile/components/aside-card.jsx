@@ -14,5 +14,5 @@ export default function AsideCard({ step }) {
     }
   }
 
-  return <div className="card-information bg-specific-color radius-all-normal w-100 px-10 py-14">{PageStep()}</div>;
+  return <div className="card-information order-xl-2 bg-specific-color radius-all-normal w-100 px-10 py-14">{PageStep()}</div>;
 }

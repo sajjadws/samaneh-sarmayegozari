@@ -1,38 +1,81 @@
 import { Button, DataTable, PageHeader } from "@/miz/themes/react";
 import { columns } from "./components/columns";
-import "./style.scss";
 import { IconPlus } from "@tabler/icons-react";
 import Link from "next/link";
 import { routes } from "@/lib/routes/routes";
+import { Suspense } from "react";
 
 const testData = [
   {
-    firstName: "TK-001",
-    lastName: "مشکل در ورود عملیات واریز وجه",
-    age: "علی رضایی",
-    status: "1405/01/01",
-    progress: 916,
+    id: 1,
+    title: "پروژه مسکن آریا",
+    amountAttracted: 2500000000,
+    projectStatus: "in_progress",
+    profit: 450000000,
+    profitPaymentStatus: "completed",
+    refundStatus: "in_progress",
+    progress: 75,
   },
   {
-    firstName: "TK-002",
-    lastName: "پیگیری وضعیت سرمایه گذاری",
-    age: "اسما مهدوی",
-    status: "1405/01/03",
-    progress: 988,
+    id: 2,
+    title: "توسعه بازار نوین",
+    amountAttracted: 1800000000,
+    projectStatus: "fundraising",
+    profit: 320000000,
+    profitPaymentStatus: "in_progress",
+    refundStatus: "fundraising",
+    progress: 40,
   },
   {
-    firstName: "Hugo",
-    lastName: "Rossi",
-    age: "101",
-    status: "active",
-    progress: 854,
+    id: 3,
+    title: "نیروگاه خورشیدی آفتاب",
+    amountAttracted: 5000000000,
+    projectStatus: "completed",
+    profit: 850000000,
+    profitPaymentStatus: "completed",
+    refundStatus: "completed",
+    progress: 100,
   },
   {
-    firstName: "Sofia",
-    lastName: "Rossi",
-    age: "10",
-    status: "pending",
-    progress: 222,
+    id: 4,
+    title: "مجتمع تجاری پارسیان",
+    amountAttracted: 3200000000,
+    projectStatus: "in_progress",
+    profit: 560000000,
+    profitPaymentStatus: "fundraising",
+    refundStatus: "in_progress",
+    progress: 60,
+  },
+  {
+    id: 5,
+    title: "پروژه فناوری هوشمند",
+    amountAttracted: 900000000,
+    projectStatus: "fundraising",
+    profit: 120000000,
+    profitPaymentStatus: "in_progress",
+    refundStatus: "fundraising",
+    progress: 25,
+  },
+];
+
+const selectors = [
+  {
+    title: "وضعیت طرح",
+    queryTitle: "projectStatus",
+    options: [
+      {
+        title: "در حال اجرا",
+        value: "in_progress",
+      },
+      {
+        title: "در حال جذب سرمایه",
+        value: "fundraising",
+      },
+      {
+        title: "تمام شده",
+        value: "completed",
+      },
+    ],
   },
 ];
 
@@ -43,16 +86,26 @@ export default function MyProjects() {
         title="طرح‌های ثبت شده من"
         description="مشاهده وضعیت بررسی و پیگیری طرح‌هایی که برای جذب سرمایه ثبت کرده‌اید"
       />
-      <div className="d-flex justify-content-end">
-        <Link href={routes.panels.user.projects.myProjects.create}>
-          <Button>
-            <IconPlus />
-            ایجاد طرح جدید
-          </Button>
-        </Link>
-      </div>
 
-      <DataTable data={testData} columns={columns} className="radius-all-small shadow-light" />
+      <Suspense>
+        <DataTable
+          data={testData}
+          columns={columns}
+          selectors={selectors}
+          className="radius-all-small shadow-light"
+          showPerPage={false}
+          modalContent={
+            <div className="d-flex justify-content-end">
+              <Link href={routes.panels.user.projects.myProjects.create}>
+                <Button>
+                  <IconPlus />
+                  ایجاد طرح جدید
+                </Button>
+              </Link>
+            </div>
+          }
+        />
+      </Suspense>
     </div>
   );
 }

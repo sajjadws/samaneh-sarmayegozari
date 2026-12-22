@@ -4,7 +4,7 @@
 @use "../../config" as *;
 @use "sass:map";
 
-$btn-transition: 150ms ease;
+$btn-transition: get-transition();
 $btn-icon-size: 16px;
 
 $btn-varient: (

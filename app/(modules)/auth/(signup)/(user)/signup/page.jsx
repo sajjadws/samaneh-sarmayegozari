@@ -4,7 +4,7 @@ import Image from "next/image";
 import SignUpCard from "./components/signup-card";
 import { useState } from "react";
 import { IconArrowLeft } from "@tabler/icons-react";
-import "@/sass/pages/_auth.scss";
+
 import { useRouter } from "next/navigation";
 import CompleteInformation from "./components/complete-information";
 import NumberVerification from "./components/number-verification";

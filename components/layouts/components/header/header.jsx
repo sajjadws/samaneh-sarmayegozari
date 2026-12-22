@@ -23,14 +23,13 @@ import {
   DropdownMenuSeparator,
 } from "@/miz/themes/react/dropdown-menu/dropdown-menu";
 
-import "./header.scss";
 import { cn } from "cn";
 import { Button } from "@/miz/themes/react";
 import Link from "next/link";
 import { routes } from "@/lib/routes/routes";
 import { usePathname } from "next/navigation";
 
-export default function Header({ role, theme, setTheme }) {
+export default function Header({ theme, setTheme }) {
   const isDark = theme === "dark";
   function handelThemeWebSite(event) {
     setTheme(event.target.checked ? "light" : "dark");

@@ -8,7 +8,6 @@ import PasswordRecovery from "./components/password-recovery";
 import NumberVerification from "./components/number-verification";
 import NewPassword from "./components/new-password";
 import SuccessChangePassword from "./components/success-change-pasword";
-import "@/sass/pages/_auth.scss";
 
 export default function UserForgotPassword() {
   const router = useRouter();

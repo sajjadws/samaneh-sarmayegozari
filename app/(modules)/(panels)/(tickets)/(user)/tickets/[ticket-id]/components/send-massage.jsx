@@ -1,5 +1,5 @@
 import { Message, MessageContent, MessageHeader, MessageFooter } from "@/miz/themes/react/message/message";
-import "@/sass/pages/_ticket-massage.scss";
+
 export default function SendMessage() {
   return (
     <Message className="send-massage radius-tl-large radius-tr-large radius-bl-large w-fit-content p-5">

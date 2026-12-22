@@ -2,6 +2,8 @@
 @use "../../../../sass/kernel" as *;
 @use "../../config" as *;
 
+$tabs-transition: get-transition();
+
 // Tabs
 .tabs {
   display: flex;
@@ -74,10 +76,7 @@
   cursor: pointer;
   user-select: none;
   outline: none;
-  transition:
-    color 160ms ease,
-    background-color 160ms ease,
-    box-shadow 160ms ease;
+  transition: $tabs-transition;
 
   &:hover:not([data-disabled]) {
     color: color-mix(in srgb, var(--text) 30%, white);
@@ -118,9 +117,7 @@
       content: "";
       opacity: 0;
       transform: scaleX(0.6);
-      transition:
-        opacity 160ms ease,
-        transform 160ms ease;
+      transition: $tabs-transition;
     }
 
     &[data-active] {

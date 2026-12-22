@@ -1,14 +1,15 @@
+@use "../_variables" as *;
 #rapid-management .wrapper-icon-manegement {
   width: 32px;
   height: 32px;
 }
 
 #rapid-management .hover-button span {
-  transition: all 300ms linear;
+  transition: $transition; // all 300ms linear;
 }
 
 #rapid-management .hover-button .IconArrowLeft {
-  transition: all 300ms linear;
+  transition: $transition; // all 300ms linear;
 }
 
 #rapid-management .hover-button:hover span {
@@ -20,12 +21,41 @@
 }
 
 .primary-border-right {
-  border-right: 4px solid var(--success-regular);
+  border-inline-start-style: solid;
+  border-inline-start-width: 4px;
+  border-inline-start-color: transparent;
+  transition: $transition; // 300ms linear;
+
+  &:hover {
+    border-inline-start-color: var(--success-regular);
+  }
 }
 
 #action-required .box-icon {
   width: 30px;
   height: 30px;
+}
+
+#action-required .case-action {
+  position: relative;
+  cursor: pointer;
+  overflow: hidden;
+
+  &::after {
+    content: "";
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    top: 0;
+    left: 0;
+    background-image: linear-gradient(45deg, #eaf6f0 0%, color-mix(in srgb, #eaf6f0 40%, transparent 100%) 100%);
+    opacity: 0;
+    transition: $transition; // 300ms linear;
+  }
+
+  &:hover::after {
+    opacity: 1;
+  }
 }
 
 #action-required .wrapper-count-action {
@@ -35,11 +65,41 @@
 
 #count-components .wrapper-count {
   height: 116px;
+  border-inline-start-style: solid;
+  border-width: 3px;
+  border-color: transparent;
+  transition: $transition; // 300ms linear;
+
+  &:hover {
+    border-color: var(--success-regular);
+  }
 }
 
 #count-components .wrapper-icon-count {
   width: 40px;
   height: 40px;
+}
+
+#rapid-management .box {
+  position: relative;
+  cursor: pointer;
+  overflow: hidden;
+
+  &::after {
+    content: "";
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    top: 0;
+    left: 0;
+    background-image: linear-gradient(45deg, #eaf6f0 0%, color-mix(in srgb, #eaf6f0 40%, transparent 100%) 100%);
+    opacity: 0;
+    transition: $transition; // 300ms linear;
+  }
+
+  &:hover::after {
+    opacity: 1;
+  }
 }
 
 #rapid-management .wrapper-icon-manegement {
@@ -48,11 +108,11 @@
 }
 
 #rapid-management .hover-button span {
-  transition: all 300ms linear;
+  transition: $transition; // all 300ms linear;
 }
 
 #rapid-management .hover-button .IconArrowLeft {
-  transition: all 300ms linear;
+  transition: $transition; // all 300ms linear;
 }
 
 #rapid-management .hover-button:hover span {

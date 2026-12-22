@@ -1,3 +1,11 @@
+@use "../../../../sass/config/_dims" as *;
+@use "../../../../sass/config/_typography" as *;
+@use "../../../../sass/kernel" as *;
+@use "../../config" as *;
+@use "sass:map";
+
+$calendar-transition: get-transition();
+
 .calendar {
   --calendar-primary: #123b36;
   --calendar-on-primary: #f7f9f9;
@@ -67,9 +75,7 @@
   font-size: 13px;
   font-weight: 500;
   cursor: pointer;
-  transition:
-    color 150ms ease,
-    background-color 150ms ease;
+  transition: $calendar-transition;
 }
 
 .calendar-switch-button:hover {
@@ -124,10 +130,7 @@
   border: 1px solid transparent;
   border-radius: 8px;
   cursor: pointer;
-  transition:
-    color 150ms ease,
-    background-color 150ms ease,
-    border-color 150ms ease;
+  transition: $calendar-transition;
 }
 
 .calendar-nav-button:hover:not(:disabled) {
@@ -338,10 +341,7 @@
   font-weight: 500;
   line-height: 1;
   cursor: pointer;
-  transition:
-    color 140ms ease,
-    background-color 140ms ease,
-    border-color 140ms ease;
+  transition: $calendar-transition;
 }
 
 .calendar-day-button:hover:not(:disabled) {

@@ -1,3 +1,4 @@
+@use "../../../../sass/_variables" as *;
 @use "../../../sass/global-functions/_font" as *;
 @use "../../../sass/global-functions/_colors" as *;
 @use "../../../sass/global-functions/_break-point" as *;
@@ -11,6 +12,7 @@ $avatar-sizes: (
   ),
   avatar: (
     "default": 32px,
+    "profile": 120,
     "lg": 40px,
     "sm": 24px,
   ),
@@ -25,3 +27,9 @@ $avatar-sizes: (
     "sm": 6px,
   ),
 );
+
+
+@function get-transition(){
+  $transition: $transition;
+  @return $transition;
+}

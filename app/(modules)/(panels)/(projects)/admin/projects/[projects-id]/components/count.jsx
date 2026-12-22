@@ -1,5 +1,4 @@
 import { cn } from "cn";
-import "@/sass/pages/_projects.scss";
 
 export default function Count({ title, subtitle, icon, iconBoxColor }) {
   return (

@@ -1,3 +1,4 @@
+@use "../_variables" as *;
 .scroll-form {
   height: 500px;
   overflow-y: scroll;
@@ -118,12 +119,12 @@
 }
 
 .delete-cancel-btn {
-  transition: all 0.2s ease;
+  transition: $transition;
   border: 1px solid var(--success-regular);
 }
 
 .delete-submit-btn {
-  transition: all 0.2s ease;
+  transition: $transition;
   border: 1px solid var(--danger-regular);
 }
 
@@ -182,7 +183,7 @@
 
   text-decoration: none;
   cursor: pointer;
-  transition: all 0.2s ease;
+  transition: $transition;
 }
 
 // ------------

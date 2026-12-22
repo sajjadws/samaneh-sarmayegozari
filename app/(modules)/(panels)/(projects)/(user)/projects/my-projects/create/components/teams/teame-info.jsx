@@ -5,7 +5,7 @@ import { IconArrowLeft, IconArrowRight, IconPlus } from "@tabler/icons-react";
 import { columns } from "./components/columns";
 import { Modal } from "@/miz/themes/react";
 import FormTeame from "./components/form-teame";
-import { useState } from "react";
+import { Suspense, useState } from "react";
 
 const testData = [
   {
@@ -45,14 +45,16 @@ export default function TeameInfo({ setStep }) {
             </Button>
           </div>
 
-          <DataTable
-            data={testData}
-            columns={columns}
-            showRowNumber={false}
-            showPerPage={false}
-            showSearchBox={false}
-            showPagination={false}
-          />
+          <Suspense>
+            <DataTable
+              data={testData}
+              columns={columns}
+              showRowNumber={false}
+              showPerPage={false}
+              showSearchBox={false}
+              showPagination={false}
+            />
+          </Suspense>
 
           <div className="d-flex justify-content-space-between">
             <Button type="button" variant="outline" onClick={() => setStep(1)}>

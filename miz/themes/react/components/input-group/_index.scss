@@ -7,6 +7,8 @@
 // Variables
 // --------------------------------------------------
 
+$input-group-transition: get-transition();
+
 $input-group-button-sizes: (
   xs: (
     height: 24px,
@@ -49,10 +51,7 @@ $input-group-button-sizes: (
   box-shadow: 0px 2px 2px 0px color-mix(in srgb, var(--shadow) 30%, transparent);
 
   outline: none;
-  transition:
-    border-color 150ms ease,
-    box-shadow 150ms ease,
-    background-color 150ms ease;
+  transition: $input-group-transition;
 
   &:focus-within {
     box-shadow:
@@ -98,7 +97,7 @@ $input-group-button-sizes: (
 .input-group-input {
   flex: 1;
   order: 0;
-  height: 40px;
+  height: 36px;
   width: 100%;
   min-width: 0;
   padding-inline: 0;

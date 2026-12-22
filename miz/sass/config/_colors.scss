@@ -82,10 +82,11 @@ $colors: (
   title-text,
   header-text,
   section-title-text,
-  icon-hover
+  icon-hover,
+  surface
 );
 
-$borders: (divider, border, primary, on-primary, secondary, "transparent");
+$borders: (divider, border, primary, on-primary, secondary, secondary-dark, success-regular, "transparent");
 
 $light-color-palette: (
   primary: white,

@@ -2,7 +2,6 @@
 
 import { IconCircleCheck } from "@tabler/icons-react";
 import Link from "next/link";
-// import "../style.scss";
 import { Button } from "@/miz/themes/react";
 import { routes } from "@/lib/routes/routes";
 
