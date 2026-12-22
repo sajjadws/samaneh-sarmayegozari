@@ -5,7 +5,7 @@ import "./globals.css";
 export default function HomeLayout({ children }) {
   return (
     <html lang="fa-IR" dir="rtl">
-      <body className="font-primary bg-color">{children}</body>
+      <body className="font-primary bg-color h-100vh">{children}</body>
     </html>
   );
 }

@@ -10,6 +10,8 @@
 
 .gradient-light-primary {
   background-image: linear-gradient(to right, var(--primary-light), #e1f5ec4a);
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
 }
 
 .primary-border-right {
@@ -21,6 +23,10 @@
   &:hover{
     border-inline-start-color: var(--success-regular);
   }
+}
+
+.primary-border-right-gray {
+  border-right: 4px solid var(--shadow);
 }
 
 .primary-border-left {

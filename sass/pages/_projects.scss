@@ -1,0 +1,19 @@
+.wrapper-count {
+  height: 116px;
+}
+
+.wrapper-icon-count {
+  width: 40px;
+  height: 40px;
+}
+
+@media (max-width: 460px) {
+  .wrapper-count {
+    height: 85px;
+  }
+
+  .wrapper-icon-count {
+    width: 33px;
+    height: 33px;
+  }
+}

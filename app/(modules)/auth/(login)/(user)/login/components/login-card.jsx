@@ -76,7 +76,11 @@ export default function LoginCard() {
                 />
                 <InputGroupAddon>
                   <InputGroupText>
-                    <IconLock size={35} className="text-color bl-style-solid border-color bw-1 pl-3" />
+                    <IconLock
+                      size={35}
+                      strokeWidth={1.4}
+                      className="text-color bl-style-solid border-color bw-1 pl-3"
+                    />
                   </InputGroupText>
                 </InputGroupAddon>
               </InputGroup>
@@ -97,7 +101,7 @@ export default function LoginCard() {
           </FieldLabel>
         </Field>
         <Link className="w-100" href={routes.panels.user.dashboard}>
-          <SubmitButton title="ورود" className="txt-size-normal py-5 w-100" />
+          <SubmitButton title="ورود" className="txt-size-normal w-100 py-5" />
         </Link>
         <div className="text-center">
           <Link href={routes.auth.user.forgotPassword} className="txt-size-subtitle secondary-color">
