@@ -20,8 +20,8 @@ export default function HomePage() {
   return (
     <>
       <section id="hero" className="section">
-        <div className="container radius-all-normal overflow-hidden align-items-center flex-row gap-3 flex-md-column">
-          <div className="flex-column block w-52 gap-6 p-5 order-md-2 w-md-100 align-items-md-center">
+        <div className="radius-all-normal align-items-center flex-md-column container flex-row gap-3 overflow-hidden">
+          <div className="flex-column order-md-2 w-md-100 align-items-md-center block w-52 gap-6 p-5">
             <div className="d-flex flex-column gap-4">
               <h1 className="txt-size-extra-title font-weight-bold title-text-color txt-align-md-center">
                 حمایت از ایده ها،
@@ -51,34 +51,42 @@ export default function HomePage() {
         </div>
       </section>
       <section id="informations" className="section">
-        <div className="container w-100 row justify-content-center g-6">
-          <div className="info align-items-center flex-column border-secondary-dark-color border-style-solid bw-1 radius-all-medium bg-card-color block gap-2 py-8 col-3 col-lg-4 col-md-6 col-sm-12">
-            <div className="p-2 radius-all-full bg-secondary-light-color d-flex">
+        <div className="row justify-content-center g-6 container w-100">
+          <div className="info align-items-center border-color border-style-solid bw-1 radius-all-medium bg-card-color col-lg-4 col-md-6 col-sm-12 col-3 block gap-6 px-4 py-2">
+            <div className="radius-all-full bg-secondary-light-color d-flex p-2">
               <IconUsersGroup className="secondary-color" size={24} stroke={2} />
             </div>
-            <span className="txt-size-mid-title font-weight-semi-bold title-text-color">+125</span>
-            <span className="txt-size-normal secondary-text-color font-weight-bold">طرح سرمایه گذاری</span>
+            <div className="d-flex flex-column gap-2">
+              <span className="txt-size-mid-title font-weight-semi-bold title-text-color">+125</span>
+              <span className="txt-size-normal secondary-text-color">ظرح سرمایه گذاری شده</span>
+            </div>
           </div>
-          <div className="info align-items-center flex-column border-secondary-dark-color border-style-solid bw-1 radius-all-medium bg-card-color block gap-2 py-8 col-3 col-lg-4 col-md-6 col-sm-12">
-            <div className="p-2 radius-all-full bg-secondary-light-color d-flex">
+          <div className="info align-items-center border-color border-style-solid bw-1 radius-all-medium bg-card-color col-lg-4 col-md-6 col-sm-12 col-3 block gap-6 px-4 py-2">
+            <div className="radius-all-full bg-secondary-light-color d-flex p-2">
               <IconUserCheck className="secondary-color" size={24} stroke={2} />
             </div>
-            <span className="txt-size-mid-title font-weight-semi-bold title-text-color">872 نفر</span>
-            <span className="txt-size-normal secondary-text-color font-weight-bold">سرمایه گذار فعال</span>
+            <div className="d-flex flex-column gap-2">
+              <span className="txt-size-mid-title font-weight-semi-bold title-text-color">540 نفر</span>
+              <span className="txt-size-normal secondary-text-color">سرمایه گذار فعال</span>
+            </div>
           </div>
-          <div className="info align-items-center flex-column border-secondary-dark-color border-style-solid bw-1 radius-all-medium bg-card-color block gap-2 py-8 col-3 col-lg-4 col-md-6 col-sm-12">
-            <div className="p-2 radius-all-full bg-secondary-light-color d-flex">
+          <div className="info align-items-center border-color border-style-solid bw-1 radius-all-medium bg-card-color col-lg-4 col-md-6 col-sm-12 col-3 block gap-6 px-4 py-2">
+            <div className="radius-all-full bg-secondary-light-color d-flex p-2">
               <IconCoin className="secondary-color" size={24} stroke={2} />
             </div>
-            <span className="txt-size-mid-title font-weight-semi-bold title-text-color">18 میلیارد</span>
-            <span className="txt-size-normal secondary-text-color font-weight-bold">سرمایه گذاری انجام شده</span>
+            <div className="d-flex flex-column gap-2">
+              <span className="txt-size-mid-title font-weight-semi-bold title-text-color">18 میلیارد تومان</span>
+              <span className="txt-size-normal secondary-text-color">سرمایه گذاری انجام شده</span>
+            </div>
           </div>
-          <div className="info align-items-center flex-column border-secondary-dark-color border-style-solid bw-1 radius-all-medium bg-card-color block gap-2 py-8 col-3 col-lg-4 col-md-6 col-sm-12">
-            <div className="p-2 radius-all-full bg-secondary-light-color d-flex">
+          <div className="info align-items-center border-color border-style-solid bw-1 radius-all-medium bg-card-color col-lg-4 col-md-6 col-sm-12 col-3 block gap-6 px-4 py-2">
+            <div className="radius-all-full bg-secondary-light-color d-flex p-2">
               <IconCoin className="secondary-color" size={24} stroke={2} />
             </div>
-            <span className="txt-size-mid-title font-weight-semi-bold title-text-color">18 میلیارد</span>
-            <span className="txt-size-normal secondary-text-color font-weight-bold">سرمایه گذاری انجام شده</span>
+            <div className="d-flex flex-column gap-2">
+              <span className="txt-size-mid-title font-weight-semi-bold title-text-color">90 طرح</span>
+              <span className="txt-size-normal secondary-text-color">طرح‌های موفق</span>
+            </div>
           </div>
         </div>
       </section>
@@ -86,7 +94,7 @@ export default function HomePage() {
         <div className="align-items-center container w-100 gap-4">
           <h2 className="txt-size-high-title section-title-text-color font-weight-bold">طرح های موفق</h2>
           <div className="d-grid grid-3 grid-lg-2 grid-md-1 gap-6">
-            <Card className="flex-column shadow-1 radius-all-normal gap-4 p-5 border-color border-style-solid bw-1">
+            <Card className="flex-column shadow-1 radius-all-normal border-color border-style-solid bw-1 gap-4 p-5">
               <CardHeader className="position-relative">
                 <Image
                   className="aspect-ratio-2x1 radius-all-normal w-100 object-cover"

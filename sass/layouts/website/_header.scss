@@ -41,4 +41,23 @@
       transform: translateX(100%);
     }
   }
+
+  .link-item {
+    transition: 300ms linear;
+
+    &:hover {
+      color: var(--secondary);
+    }
+  }
+
+  .sidebar-backdrop {
+    background-color: black;
+    pointer-events: none;
+    transition: 300ms linear;
+    
+    &.show {
+      opacity: 0.4;
+      pointer-events: all;
+    }
+  }
 }

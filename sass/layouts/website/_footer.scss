@@ -1,14 +1,23 @@
 @use "../../../miz/sass/global-functions/_break-point" as *;
+
 .footer {
   .about-us {
     margin-inline: 10.875rem;
-    
+
     @media screen and (max-width: get-break-point-value("xl")) {
       margin-inline: 3rem;
     }
-    
+
     @media screen and (max-width: get-break-point-value("lg")) {
       margin-inline: 0rem;
+    }
+  }
+
+  .link-item {
+    transition: 300ms linear;
+
+    &:hover {
+      color: var(--secondary);
     }
   }
 }

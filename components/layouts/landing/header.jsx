@@ -62,8 +62,15 @@ export default function Header({ theme, setTheme }) {
         <div className="d-flex align-items-center justify-content-lg-space-between w-lg-50 gap-11">
           <IconMenu2
             onClick={() => setIsOpenSidebar(!isOpenSidebar)}
-            className="d-none d-lg-inline-block cursor-pointer"
+            className="d-none d-lg-inline-block text-color cursor-pointer"
           />
+          <div
+            onClick={() => setIsOpenSidebar(false)}
+            className={cn(
+              "sidebar-backdrop position-absolute w-100vw h-100vh bg-primary-color top-0 left-0 opacity-0",
+              isOpenSidebar ? "show" : "hidden",
+            )}
+          ></div>
           <div
             className={cn(
               "sidebar d-flex flex-column h-100vh bg-surface-color position-absolute inset-start-0 top-0 w-70 gap-5 px-5 py-7",
@@ -72,7 +79,6 @@ export default function Header({ theme, setTheme }) {
           >
             <IconX onClick={() => setIsOpenSidebar(false)} className="text-color cursor-pointer" />
             <hr className="border-color bw-1 border-style-solid" />
-            <div className="backdrop position-absolute w-100vw h-100vh bg-primary-color top-0 left-0"></div>
             <div className="d-flex flex-column gap-4">
               <Link href={routes.landing.root}>
                 {isDark ? (
@@ -84,13 +90,27 @@ export default function Header({ theme, setTheme }) {
               <ul className="d-flex flex-column gap-4">
                 {items.map((item, index) => (
                   <li>
-                    <Link className="text-color txt-size-normal" href={item.link} key={index}>
+                    <Link className="link-item text-color txt-size-normal" href={item.link} key={index}>
                       {item.label}
                     </Link>
                   </li>
                 ))}
               </ul>
             </div>
+            <input
+              type="checkbox"
+              checked={theme == "light" ? true : false}
+              onChange={(event) => handelThemeWebSite(event)}
+              id="theme"
+              hidden
+            />
+            <label htmlFor="theme" className="position-absolute bottom-0 inset-start-0 m-5">
+              <div className="theme d-flex justify-content-center align-items-center radius-all-full">
+                <div className="theme-icon bg-secondary-color radius-all-full d-flex justify-content-center align-items-center cursor-pointer">
+                  {isDark ? <IconMoon color="white" size={20} /> : <IconSun size={20} color="white" />}
+                </div>
+              </div>
+            </label>
           </div>
           <Link className="d-flex" href={routes.landing.root}>
             {isDark ? (
@@ -131,7 +151,7 @@ export default function Header({ theme, setTheme }) {
           </Link>
           <nav className="d-flex d-lg-none align-items-center gap-7">
             {items.map((item, index) => (
-              <Link className="text-color txt-size-normal" href={item.link} key={index}>
+              <Link className="link-item text-color txt-size-normal" href={item.link} key={index}>
                 {item.label}
               </Link>
             ))}

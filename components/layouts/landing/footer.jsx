@@ -3,8 +3,11 @@
 import { routes } from "@/lib/routes/routes";
 import Image from "next/image";
 import Link from "next/link";
+import { useEffect, useState } from "react";
 
-export default function Footer() {
+export default function Footer({ theme, setTheme }) {
+  const isDark = theme == "dark" ? true : false;
+
   const items = [
     {
       link: "/",
@@ -34,8 +37,12 @@ export default function Footer() {
 
   return (
     <footer className="footer bg-surface-color d-flex flex-column align-items-center radius-ss-medium radius-se-medium shadow-1 w-100 gap-8">
-      <Link href={routes.landing.root}>
-        <Image width={220} height={40} alt="logo" src={"/media/images/Logo.png"} />
+      <Link className="d-flex" href={routes.landing.root}>
+        {isDark ? (
+          <Image width={220} height={40} alt="logo" src={"/media/images/Logo-dark.png"} />
+        ) : (
+          <Image width={220} height={40} alt="logo" src={"/media/images/Logo.png"} />
+        )}
       </Link>
       <div className="d-flex flex-lg-column justify-content-space-between align-items-center bw-1 border-style-solid border-secondary-color radius-all-large gap-15 px-6 py-7">
         <div className="d-flex w-lg-100 order-lg-3 align-items-start justify-content-lg-center w-30 gap-6">
@@ -58,7 +65,7 @@ export default function Footer() {
           <span className="title-text-color txt-size-mid-title font-weight-bold">دسترسی سریع:</span>
           <ul className="d-flex flex-column align-items-start w-100 gap-3">
             {items.map((item, index) => (
-              <li className="text-color txt-size-normal" key={index}>
+              <li className="link-item text-color txt-size-normal" key={index}>
                 <Link href={item.link} key={index}>
                   {item.label}
                 </Link>

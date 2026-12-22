@@ -28,7 +28,7 @@ function hasActiveDescendant(item, pathname) {
   );
 }
 
-export default function Sidebar({ role, ...props }) {
+export default function Sidebar({ className, ...props }) {
   const pathname = usePathname();
 
   const [isClosed, setIsClosed] = useState(false);
@@ -99,7 +99,7 @@ export default function Sidebar({ role, ...props }) {
     <aside
       className={cn(
         "sidebar d-flex z-index-1 flex-column bg-primary-color align-items-md-center h-100 w-15 gap-3 overflow-hidden p-3",
-        asideClassName,
+        className,
         isClosed && "close",
         isOpening && "opening",
       )}

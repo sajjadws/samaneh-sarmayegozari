@@ -31,7 +31,7 @@ import Link from "next/link";
 import { routes } from "@/lib/routes/routes";
 import { usePathname } from "next/navigation";
 
-export default function Header({ role, theme, setTheme }) {
+export default function Header({ theme, setTheme }) {
   const [isDark, setIsDark] = useState(false);
 
   function handelThemeWebSite(event) {
