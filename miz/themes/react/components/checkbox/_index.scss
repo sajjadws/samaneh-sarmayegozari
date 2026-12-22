@@ -4,6 +4,8 @@
 @use "../../config" as *;
 @use "sass:map";
 
+$check-box-transition: get-transition();
+
 .checkbox {
   display: inline-flex;
   align-items: center;
@@ -23,10 +25,7 @@
   cursor: pointer;
   outline: none;
 
-  transition:
-    background-color 0.2s ease,
-    border-color 0.2s ease,
-    box-shadow 0.2s ease;
+  transition: $check-box-transition;
 
   &:hover:not([data-disabled]) {
     border-color: var(--primary);

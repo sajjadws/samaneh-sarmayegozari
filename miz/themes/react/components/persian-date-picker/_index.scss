@@ -17,8 +17,8 @@ $dp-padding-mobile: 8px;
 $dp-radius: 9px;
 $dp-popup-radius: 6px;
 
-$dp-transition: 0.2s ease;
-$dp-day-transition: 0.15s ease;
+$dp-transition: get-transition();
+$dp-day-transition: get-transition();
 
 $dp-month-gap: 3px;
 
@@ -127,7 +127,7 @@ $dp-shadow:
     font-weight: 600;
 
     span {
-      transition: color $dp-transition;
+      transition: $dp-transition;
 
       &:hover {
         color: var(--text-hover);
@@ -142,7 +142,7 @@ $dp-shadow:
 
     border-radius: 8px;
 
-    transition: background $dp-transition;
+    transition: $dp-transition;
 
     &:hover {
       background-color: var(--secondary-light);

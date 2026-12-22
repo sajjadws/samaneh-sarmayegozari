@@ -15,8 +15,6 @@ function publicationStatusBadge(status){
   }
 }
 
-console.log(publicationStatusBadge("approved"));
-
 const columnHelper = createColumnHelper();
 export const columns = columnHelper.columns([
   columnHelper.accessor("title", {

@@ -1,34 +1,28 @@
+@use "../_variables" as *;
 @use "../../miz/sass/kernel/responsive/layouts/_flex" as *;
-.profile-card .avatar {
-  width: 100% !important;
-  height: 100% !important;
-  max-width: 130px;
-}
-
-.profile-wrapper {
-  grid-template-columns: 2fr 0.9fr;
-}
 
 .white-space-nowrap {
   white-space: nowrap;
 }
 
 .profile-card .log-out {
-  background-color: var(--transparent) !important;
-  color: var(--danger-regular) !important;
-  border-color: var(--danger-regular) !important;
+  background-color: var(--transparent);
+  color: var(--danger-regular);
+  border-color: var(--danger-regular);
+
+  &:hover {
+    background-color: var(--danger-regular);
+    color: var(--white);
+    border-color: var(--danger-regular);
+  }
 }
 
 .profile-card .step {
-  background-color: var(--transparent) !important;
-  border-color: var(--transparent) !important;
-  color: var(--primary);
-  padding-bottom: 1.25rem !important;
-  padding-top: 1.25rem !important;
-}
+  transition: $transition; // 300ms linear;
 
-.profile-card .step:hover {
-  background-color: var(--primary-light) !important;
+  &:hover {
+    background-color: var(--primary-light);
+  }
 }
 
 .personal-information .box {

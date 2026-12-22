@@ -1,3 +1,43 @@
+@use "../miz/sass/global-functions/_break-point" as *;
+@use "_variables" as *;
+
+$logo-size: 40px;
+$logo-typo-width-size: 220px;
+$logo-typo-height-size: 40px;
+$logo-typo-sidebar-width-size: 110px;
+$logo-typo-sidebar-height-size: 30px;
+
+.logo {
+  width: $logo-size;
+  height: $logo-size;
+  transform: translateX(-50%);
+
+  @media screen and (max-width: get-break-point-value("md")) {
+    width: $logo-size - 10px;
+    height: $logo-size - 10px;
+  }
+}
+
+.logo-typography {
+  width: $logo-typo-width-size;
+  height: $logo-typo-height-size;
+
+  // @media screen and (max-width: get-break-point-value("md")) {
+  //   width: $logo-typo-width-size - 10px;
+  //   width: $logo-typo-height-size - 10px;
+  // }
+}
+
+.logo-typography-sidebar {
+  width: $logo-typo-sidebar-width-size;
+  height: $logo-typo-sidebar-height-size;
+
+  // @media screen and (max-width: get-break-point-value("md")) {
+  //   width: $logo-typo-sidebar-width-size - 10px;
+  //   width: $logo-typo-sidebar-height-size - 10px;
+  // }
+}
+
 .shadow-light {
   box-shadow: 0px 2px 2px 0px color-mix(in srgb, var(--shadow) 30%, transparent);
 }
@@ -10,10 +50,23 @@
 
 .gradient-light-primary {
   background-image: linear-gradient(to right, var(--primary-light), #e1f5ec4a);
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
 }
 
 .primary-border-right {
-  border-right: 4px solid var(--success-regular);
+  border-inline-start-style: solid;
+  border-inline-start-width: 4px;
+  border-inline-start-color: transparent;
+  transition: $transition; // 300ms linear;
+
+  &:hover {
+    border-inline-start-color: var(--success-regular);
+  }
+}
+
+.primary-border-right-gray {
+  border-right: 4px solid var(--shadow);
 }
 
 .primary-border-left {
@@ -21,5 +74,12 @@
 }
 
 .secondary-border-right {
-  border-right: 4px solid var(--warning-regular);
+  border-inline-start-style: solid;
+  border-inline-start-width: 4px;
+  border-inline-start-color: transparent;
+  transition: $transition; // 300ms linear;
+
+  &:hover {
+    border-inline-start-color: var(--warning-regular);
+  }
 }

@@ -4,7 +4,7 @@ import Image from "next/image";
 import LoginCard from "./components/login-card";
 import { useState } from "react";
 import { IconArrowLeft } from "@tabler/icons-react";
-import "@/sass/pages/_auth.scss";
+
 import { useRouter } from "next/navigation";
 
 export default function UserLogin() {

@@ -29,12 +29,12 @@ function DialogContent({ className, children, showCloseButton = true, ...props }
       <DialogOverlay />
 
       <DialogPrimitive.Viewport className="dialog-viewport">
-        <DialogPrimitive.Popup data-slot="dialog-content" className={cn("dialog-content", className)} {...props}>
+        <DialogPrimitive.Popup data-slot="dialog-content" className={cn("dialog-content", (String(className).includes("max-w-")) ? "" : "max-w-40 max-w-md-90 max-w-sm-98", className)} {...props}>
           {children}
 
           {showCloseButton && (
             <DialogPrimitive.Close data-slot="dialog-close" aria-label="Close dialog" className="dialog-close">
-              <IconCircleX size={35} />
+              <IconCircleX size={30} />
             </DialogPrimitive.Close>
           )}
         </DialogPrimitive.Popup>

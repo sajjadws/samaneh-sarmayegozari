@@ -13,7 +13,6 @@ import { Field, FieldError, FieldGroup, FieldLabel } from "@/miz/themes/react/fi
 import { Button } from "@/miz/themes/react";
 import { Textarea } from "@/miz/themes/react/textarea/textarea";
 import { CreateTicketSchema } from "./validation/create-ticket-schema";
-import "./style.scss";
 import { IconSend } from "@tabler/icons-react";
 
 export default function CreateTickets() {

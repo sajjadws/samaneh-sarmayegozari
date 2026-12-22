@@ -3,6 +3,7 @@ import { IconArrowLeft } from "@tabler/icons-react";
 import { columns } from "./components/columns";
 import Link from "next/link";
 import { routes } from "@/lib/routes/routes";
+import { Suspense } from "react";
 
 const testData = [
   {
@@ -46,15 +47,17 @@ export default function LastProjectsTable({ headerTitle }) {
         </Link>
       </div>
 
-      <DataTable
-        className="w-100"
-        showPagination={false}
-        showSearchBox={false}
-        showPerPage={false}
-        data={testData}
-        columns={columns}
-        showRowNumber={false}
-      />
+      <Suspense>
+        <DataTable
+          className="w-100"
+          showPagination={false}
+          showSearchBox={false}
+          showPerPage={false}
+          data={testData}
+          columns={columns}
+          showRowNumber={false}
+        />
+      </Suspense>
     </div>
   );
 }

@@ -1,7 +1,5 @@
 "use client";
 
-import "@/sass/pages/_create.scss";
-
 export default function DocumentsSteps({ currentStep = 0 }) {
   const steps = ["اطلاعات اصلی طرح", "اطلاعات فنی", "تیم مجری", "اسناد و تصاویر"];
 

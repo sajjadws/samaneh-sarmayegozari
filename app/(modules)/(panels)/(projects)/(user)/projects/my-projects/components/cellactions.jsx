@@ -4,7 +4,7 @@ import Link from "next/link";
 export default function CellActions() {
   return (
     <Link href={""}>
-      <Button size="sm" variant="default" className="txt-size-small radius-all-small px-2 py-2">
+      <Button size="sm" variant="default">
         مشاهده جزئیات
       </Button>
     </Link>

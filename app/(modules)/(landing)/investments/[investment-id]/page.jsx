@@ -1,7 +1,7 @@
 "use client";
 
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/miz/themes/react/tabs/tabs";
-import "@/sass/pages/_investment-datails.scss";
+
 import TechnicalInfo from "./components/technical-Info";
 import ExecutiveTeam from "./components/executive-team";
 import ProgressReports from "./components/progress-reports";

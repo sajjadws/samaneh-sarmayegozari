@@ -2,7 +2,6 @@
 import { PageHeader } from "@/miz/themes/react";
 import { IconChevronLeft, IconShieldCheck, IconUsers } from "@tabler/icons-react";
 import Link from "next/link";
-import { Suspense } from "react";
 
 export default function AdminUserManagementPage({ searchParams }) {
   return (

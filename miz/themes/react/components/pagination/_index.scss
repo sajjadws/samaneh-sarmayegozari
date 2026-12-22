@@ -3,6 +3,8 @@
 @use "../../config" as *;
 @use "sass:map";
 
+$pagination-transition: get-transition();
+
 // Pagination
 .pagination {
   display: flex;
@@ -73,10 +75,7 @@ $pagination-sizes: (
   cursor: pointer;
   user-select: none;
 
-  transition:
-    color 150ms ease,
-    background-color 150ms ease,
-    border-color 150ms ease;
+  transition: $pagination-transition;
 
   &:hover:not([data-active="true"]):not([aria-disabled="true"]) {
     background-color: var(--primary-light);

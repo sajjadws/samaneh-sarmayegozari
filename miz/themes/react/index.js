@@ -1,3 +1,4 @@
+export * from "./components/accordion/accordion";
 export * from "./components/avatar/avatar";
 export * from "./components/badge/badge";
 export * from "./components/bubble/bubble";

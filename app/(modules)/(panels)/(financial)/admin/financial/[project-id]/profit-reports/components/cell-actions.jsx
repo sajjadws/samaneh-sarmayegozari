@@ -7,7 +7,7 @@ export default function CellActions({ cellData }) {
   return (
     <div className="d-flex align-items-center gap-2">
       <Link href={`/admin/financial/${projectId}/profit-reports`}>
-        <Button size="sm" variant="default" className="txt-size-small radius-all-small px-2 py-2">
+        <Button size="sm" variant="default" >
           مشاهده جزئیات
         </Button>
       </Link>

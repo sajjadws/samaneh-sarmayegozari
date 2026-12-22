@@ -95,21 +95,21 @@ export const DataTable = ({
       )}
       <div
         className={cn(
-          "d-flex align-items-start justify-content-space-between w-100 flex-row gap-3",
+          "d-flex justify-content-space-between w-100 flex-md-wrap justify-content-md-center flex-row gap-3 gap-md-7",
           selectors.length < 1 && "flex-row flex-wrap",
         )}
       >
         {selectors.length <= 4 && showSearchBox !== false && (
           <SearchTable className="h-100 min-w-44" query={queryParam} queryTitle="search" />
         )}
+
         <div
           className={cn(
             showSearchBox === false &&
-              "d-flex justify-content-end align-items-center flex-row-md-reverse flex-md-wrap max-w-lg-fit-content justify-content-lg-end grow-1 flex-row gap-2",
+              "d-flex justify-content-end align-items-center flex-row-md-reverse max-w-lg-fit-content justify-content-lg-end grow-1 flex-row gap-2",
             selectors.length <= 4 &&
               showSearchBox !== false &&
-              "d-flex justify-content-end align-items-center flex-row-md-reverse flex-md-wrap max-w-lg-fit-content justify-content-lg-end max-w-42 grow-1 flex-row gap-2",
-            selectors.length > 4 && "d-grid grid-1 grid-md-3 grid-xl-5 gap-2",
+              "d-flex justify-content-end align-items-center max-w-lg-fit-content h-fit-content justify-content-sm-center w-100 flex-wrap max-w-42 grow-1 gap-2",
           )}
         >
           {modalContent && modalContent}

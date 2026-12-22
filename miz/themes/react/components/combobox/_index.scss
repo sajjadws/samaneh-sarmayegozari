@@ -3,7 +3,7 @@
 @use "../../config" as *;
 @use "sass:map";
 
-$combobox-transition: 150ms ease;
+$combobox-transition: get-transition();
 $combobox-icon-size: 16px;
 
 .combobox {
@@ -108,7 +108,7 @@ $combobox-icon-size: 16px;
   }
 
   & > svg {
-    transition: transform $combobox-transition;
+    transition: $combobox-transition;
   }
 }
 

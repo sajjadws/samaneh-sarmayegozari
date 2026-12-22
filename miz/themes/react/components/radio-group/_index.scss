@@ -3,6 +3,8 @@
 @use "../../config" as *;
 @use "sass:map";
 
+$radio-transition: get-transition();
+
 // Sizes
 $radio-sizes: (
   sm: (
@@ -93,10 +95,7 @@ $radio-sizes: (
   cursor: pointer;
   outline: none;
 
-  transition:
-    border-color 150ms ease,
-    background-color 150ms ease,
-    box-shadow 150ms ease;
+  transition: $radio-transition;
 
   &:hover:not([data-disabled]):not([data-checked]) {
     border-color: var(--primary);
@@ -191,9 +190,7 @@ $radio-sizes: (
 
   background-color: var(--background);
 
-  transition:
-    border-color 150ms ease,
-    background-color 150ms ease;
+  transition: $radio-transition;
 
   &:has(.radio-group-control[data-checked]) {
     border-color: var(--primary);

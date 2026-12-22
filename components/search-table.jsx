@@ -46,7 +46,7 @@ export default function SearchTable({ query, queryTitle }) {
   }
 
   return (
-    <form id="form-rhf-input" onChange={() => handelOnChange}>
+    <form id="form-rhf-input" className="w-md-90 w-sm-100" onChange={() => handelOnChange}>
       <FieldGroup>
         <Controller
           name="search"

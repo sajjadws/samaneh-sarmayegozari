@@ -38,7 +38,7 @@ export default function FilterTable({ item, queryTitle, options }) {
       value={isValue ? searchParams.get(queryTitle) : ""}
       onValueChange={(filterQuery) => pushQuery(filterQuery)}
     >
-      <SelectTrigger className="w-100 max-w-48">
+      <SelectTrigger className="w-100 max-w-30">
         <SelectValue placeholder={item?.title} />
       </SelectTrigger>
       <SelectContent>
