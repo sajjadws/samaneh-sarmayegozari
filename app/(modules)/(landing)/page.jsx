@@ -96,10 +96,10 @@ export default function HomePage() {
       </section>
       <section id="step" className="section">
         <div className="align-items-center container w-100 gap-10">
-          <h2 className="section-title txt-size-high-title section-title-text-color font-weight-bold">
+          <h2 className="section-title txt-size-mid-title section-title-text-color font-weight-bold">
             شروع سرمایه گذاری، در سه قدم ساده
           </h2>
-          <div className="d-flex align-items-center gap-7">
+          <div className="d-flex align-items-center gap-7 flex-lg-column">
             <div className="d-flex flex-column align-items-center gap-2">
               <div className="d-flex flex-column align-items-center justify-content-center shadow-1 gradient-light-primary aspect-ratio-1x1 radius-all-full p-4">
                 <Image width={70} height={70} alt="icon" src="/media/images/user-plus-2 1.svg" />
@@ -107,7 +107,8 @@ export default function HomePage() {
               <span className="txt-size-title title-text-color">ثبت نام</span>
               <span className="txt-size-normal secondary-text-color">ایجاد حساب کاربری در سامانه</span>
             </div>
-            <Image width={214} height={15} alt="arrow" src="/media/images/Vector 1.svg" />
+            <Image className="d-lg-none" width={214} height={15} alt="arrow" src="/media/images/Vector 1.svg" />
+            <Image className="d-lg-inline-block" width={32} height={160} alt="arrow" src="/media/images/Vector 1 horizontal.svg" />
             <div className="d-flex flex-column align-items-center gap-2">
               <div className="d-flex flex-column align-items-center justify-content-center shadow-1 gradient-light-primary aspect-ratio-1x1 radius-all-full p-4">
                 <Image width={70} height={70} alt="icon" src="/media/images/file-search-2 1.svg" />
@@ -115,7 +116,8 @@ export default function HomePage() {
               <span className="txt-size-title title-text-color">انتخاب طرح</span>
               <span className="txt-size-normal secondary-text-color">بررسی فرصت ها و انتخاب طرح مناسب</span>
             </div>
-            <Image width={214} height={15} alt="arrow" src="/media/images/Vector 1.svg" />
+            <Image className="d-lg-none" width={214} height={15} alt="arrow" src="/media/images/Vector 1.svg" />
+            <Image className="d-lg-inline-block" width={32} height={160} alt="arrow" src="/media/images/Vector 1 horizontal.svg" />
             <div className="d-flex flex-column align-items-center gap-2">
               <div className="d-flex flex-column align-items-center justify-content-center shadow-1 gradient-light-primary aspect-ratio-1x1 radius-all-full p-4">
                 <Image width={70} height={70} alt="icon" src="/media/images/chart-line (1) 1.svg" />
@@ -128,7 +130,7 @@ export default function HomePage() {
       </section>
       <section id="capital-raising" className="section">
         <div className="align-items-center container w-100 gap-4">
-          <h2 className="section-title txt-size-high-title section-title-text-color font-weight-bold">
+          <h2 className="section-title txt-size-mid-title section-title-text-color font-weight-bold">
             فراخوان‌های جذب سرمایه
           </h2>
           <div className="d-grid grid-3 grid-lg-2 grid-md-1 gap-6">
@@ -329,7 +331,7 @@ export default function HomePage() {
       </section>
       <section id="successful-projects" className="section">
         <div className="align-items-center container w-100 gap-4">
-          <h2 className="section-title txt-size-high-title section-title-text-color font-weight-bold">طرح های موفق</h2>
+          <h2 className="section-title txt-size-mid-title section-title-text-color font-weight-bold">طرح های موفق</h2>
           <div className="d-grid grid-3 grid-lg-2 grid-md-1 gap-6">
             <Card className="flex-column shadow-1 radius-all-normal border-color border-style-solid bw-1 gap-4 p-5">
               <CardHeader className="position-relative">
@@ -443,10 +445,10 @@ export default function HomePage() {
         </div>
       </section>
       <section id="about-us" className="section bg-surface-color">
-        <div className="align-items-center container w-100 flex-row">
-          <div className="d-flex align-items-center">
+        <div className="align-items-center container w-100 flex-row flex-lg-column gap-6">
+          <div className="d-flex align-items-center order-lg-2">
             {/* <div className="flex-column block w-67 gap-6"> */}
-            <div className="flex-column txt-align-justify block w-85 gap-6">
+            <div className="flex-column txt-align-justify align-items-lg-center block w-85 w-lg-100 gap-6">
               <h2 className="section-title-secondary txt-size-high-title section-title-text-color font-weight-bold">
                 درباره ما
               </h2>
@@ -465,7 +467,7 @@ export default function HomePage() {
             </div>
           </div>
           <Image
-            className="radius-all-medium object-cover"
+            className="w-md-100 w-64 object-cover radius-all-medium object-cover order-lg-1"
             width={520}
             height={431}
             alt="about-us"
@@ -476,7 +478,7 @@ export default function HomePage() {
       <section id="faq" className="section">
         <div className="container w-100 gap-6">
           <div className="align-items-center flex-column block w-100 gap-3">
-            <h2 className="section-title txt-size-high-title section-title-text-color font-weight-bold">
+            <h2 className="section-title txt-size-mid-title section-title-text-color font-weight-bold">
               سوالات متداول
             </h2>
             <p className="text-color txt-size-title font-weight-semi-bold">

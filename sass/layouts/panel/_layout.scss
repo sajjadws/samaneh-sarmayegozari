@@ -1,4 +1,5 @@
-@use "../_variables" as *;
+@use "../../_variables" as *;
+
 body:has(.panel-page) {
   display: grid;
   grid-template-columns: auto minmax(0, 1fr);
@@ -24,13 +25,13 @@ body:has(.panel-page) .main {
   overflow-y: auto;
 }
 
-body:has(.panel-page) .sidebar {
+body:has(.panel-page) aside.sidebar {
   grid-area: sidebar;
   min-height: 0;
   z-index: 10001;
 }
 
-.sidebar.close .wrapper-sidebar-avatar svg {
+aside.sidebar.close .wrapper-sidebar-avatar svg {
   display: none;
 }
 
@@ -47,23 +48,23 @@ body:has(.panel-page) .sidebar {
     transition: $transition; // grid-template-columns 300ms ease;
   }
 
-  body:has(.panel-page).open .sidebar {
+  body:has(.panel-page).open aside.sidebar {
     width: 230px;
   }
 
-  .sidebar.close .link-item svg {
+  aside.sidebar.close .link-item svg {
     display: none;
   }
 
-  .sidebar.close .wrapper-sidebar-avatar {
+  aside.sidebar.close .wrapper-sidebar-avatar {
     display: none;
   }
 
-  .sidebar.close .wrapper-logo {
+  aside.sidebar.close .wrapper-logo {
     display: none;
   }
 
-  .sidebar.close .wrapper-items {
+  aside.sidebar.close .wrapper-items {
     display: none;
   }
 
@@ -72,7 +73,7 @@ body:has(.panel-page) .sidebar {
     top: 1%;
   }
 
-  .sidebar.close {
+  aside.sidebar.close {
     width: 0px;
     padding: 0.5rem;
   }
@@ -100,7 +101,7 @@ body:has(.panel-page) .sidebar {
       "sidebar main";
   }
 
-  body:has(.panel-page) .sidebar {
+  body:has(.panel-page) aside.sidebar {
     position: relative !important;
     grid-area: sidebar;
 
@@ -113,7 +114,7 @@ body:has(.panel-page) .sidebar {
     transition: $transition; // transform 300ms ease;
   }
 
-  body:has(.panel-page) .sidebar.close {
+  body:has(.panel-page) aside.sidebar.close {
     width: 0 !important;
     min-width: 0;
     padding: 0.5rem;
@@ -132,7 +133,7 @@ body:has(.panel-page) .sidebar {
     min-height: 0;
   }
 
-  .sidebar.opening {
+  aside.sidebar.opening {
     position: relative !important;
     z-index: 10000;
     padding: 0.5rem;
@@ -144,10 +145,10 @@ body:has(.panel-page) .sidebar {
     z-index: 10001;
   }
 
-  .sidebar.close .link-item svg,
-  .sidebar.close .wrapper-sidebar-avatar,
-  .sidebar.close .wrapper-logo,
-  .sidebar.close .wrapper-items {
+  aside.sidebar.close .link-item svg,
+  aside.sidebar.close .wrapper-sidebar-avatar,
+  aside.sidebar.close .wrapper-logo,
+  aside.sidebar.close .wrapper-items {
     display: none;
   }
 }

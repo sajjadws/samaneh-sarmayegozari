@@ -1,3 +1,4 @@
+@use "../../miz/sass/global-functions/_break-point" as *;
 @use "../_variables" as *;
 @use "sass:map";
 
@@ -16,11 +17,20 @@ section.section .section-title {
   justify-content: center;
   width: 100%;
 
-  &::before, &::after {
+  @media screen and (max-width: get-break-point-value("lg")) {
+    text-align: center;
+  }
+
+  &::before,
+  &::after {
     content: "";
     width: 10%;
     height: 2px;
     display: inline-block;
+
+    @media screen and (max-width: get-break-point-value("lg")) {
+      width: 20%;
+    }
   }
 
   &::before {
@@ -28,15 +38,21 @@ section.section .section-title {
     margin-inline-end: 1.5rem;
     border-start-start-radius: 90% 50%;
     border-end-start-radius: 90% 50%;
-    margin-inline-end: 1.5rem;
+
+    @media screen and (max-width: get-break-point-value("lg")) {
+      margin-inline-end: .5rem;
+    }
   }
 
   &::after {
     background-image: linear-gradient(45deg, transparent, var(--secondary));
-    margin-inline-end: 1.5rem;
+    margin-inline-start: 1.5rem;
     border-start-end-radius: 90% 50%;
     border-end-end-radius: 90% 50%;
-    margin-inline-start: 1.5rem;
+
+    @media screen and (max-width: get-break-point-value("lg")) {
+      margin-inline-start: .5rem;
+    }
   }
 }
 
@@ -57,5 +73,43 @@ section.section .section-title-secondary {
     border-start-end-radius: 90% 50%;
     border-end-end-radius: 90% 50%;
     margin-inline-start: 1.5rem;
+  }
+
+  @media screen and (max-width: get-break-point-value("lg")) {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    text-align: center;
+
+    &::before,
+    &::after {
+      content: "";
+      width: 20%;
+      height: 2px;
+      display: inline-block;
+    }
+
+    &::before {
+      background-image: linear-gradient(45deg, var(--secondary), transparent);
+      margin-inline-end: 1.5rem;
+      border-start-start-radius: 90% 50%;
+      border-end-start-radius: 90% 50%;
+
+      @media screen and (max-width: get-break-point-value("lg")) {
+        margin-inline-end: .5rem;
+      }
+    }
+
+    &::after {
+      background-image: linear-gradient(45deg, transparent, var(--secondary));
+      margin-inline-start: 1.5rem;
+      border-start-end-radius: 90% 50%;
+      border-end-end-radius: 90% 50%;
+
+      @media screen and (max-width: get-break-point-value("lg")) {
+        margin-inline-start: .5rem;
+      }
+    }
   }
 }
