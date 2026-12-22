@@ -44,6 +44,6 @@ next-env.d.ts
 !/prisma/seed.js
 
 # miz
-/public/css
-/public/css/miz.min.css
-/public/css/style.min.css
+# /public/css
+# /public/css/miz.min.css
+# /public/css/style.min.css
