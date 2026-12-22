@@ -257,7 +257,7 @@ export default function HomePage() {
                     <span className="txt-size-subtitle text-color">سرمایه گذار</span>
                   </div>
                 </div>
-                <Progress className="d-flex gap-2 px-1" value={65}>
+                <Progress className="d-flex gap-2 px-1" value={65} max={100}>
                   <ProgressTrack>
                     <ProgressIndicator />
                   </ProgressTrack>

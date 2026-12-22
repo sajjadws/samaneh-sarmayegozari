@@ -3,6 +3,7 @@ import { columns } from "./components/columns";
 import { IconPlus } from "@tabler/icons-react";
 import Link from "next/link";
 import { routes } from "@/lib/routes/routes";
+import { Suspense } from "react";
 
 const testData = [
   {
@@ -86,23 +87,25 @@ export default function MyProjects() {
         description="مشاهده وضعیت بررسی و پیگیری طرح‌هایی که برای جذب سرمایه ثبت کرده‌اید"
       />
 
-      <DataTable
-        data={testData}
-        columns={columns}
-        selectors={selectors}
-        className="radius-all-small shadow-light"
-        showPerPage={false}
-        modalContent={
-          <div className="d-flex justify-content-end">
-            <Link href={routes.panels.user.projects.myProjects.create}>
-              <Button>
-                <IconPlus />
-                ایجاد طرح جدید
-              </Button>
-            </Link>
-          </div>
-        }
-      />
+      <Suspense>
+        <DataTable
+          data={testData}
+          columns={columns}
+          selectors={selectors}
+          className="radius-all-small shadow-light"
+          showPerPage={false}
+          modalContent={
+            <div className="d-flex justify-content-end">
+              <Link href={routes.panels.user.projects.myProjects.create}>
+                <Button>
+                  <IconPlus />
+                  ایجاد طرح جدید
+                </Button>
+              </Link>
+            </div>
+          }
+        />
+      </Suspense>
     </div>
   );
 }

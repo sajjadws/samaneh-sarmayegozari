@@ -1,4 +1,5 @@
 @use "../../../miz/sass/global-functions/_break-point" as *;
+
 main:has(> section#hero) {
   margin-top: 140px;
   
