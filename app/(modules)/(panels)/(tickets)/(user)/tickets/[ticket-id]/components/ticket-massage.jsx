@@ -2,7 +2,6 @@ import { Separator } from "@/miz/themes/react/separator/separator";
 import SendMessage from "./send-massage";
 import ReceiveMessage from "./receive-massage";
 import TicketReplay from "./ticket-replay";
-import "./ticket-massage.scss";
 
 export default function TicketMessage() {
   return (

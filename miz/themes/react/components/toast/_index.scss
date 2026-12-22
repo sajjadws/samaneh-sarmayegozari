@@ -2,6 +2,8 @@
 @use "../../../../sass/kernel" as *;
 @use "../../config" as *;
 
+$toast-transition: get-transition();
+
 // Viewport
 .toast-viewport {
   position: fixed;
@@ -66,10 +68,7 @@
   -webkit-user-select: none;
   touch-action: pan-y;
 
-  transition:
-    transform 220ms ease,
-    opacity 180ms ease,
-    border-color 180ms ease;
+  transition: $toast-transition;
 
   // Y Axis
   &[data-axis="y"] {
@@ -96,23 +95,17 @@
 
     height: var(--toast-frontmost-height, var(--toast-height));
 
-    transform: scale(calc(max(0, 1 - (var(--toast-index) * 0.06))))
-      translate3d(
-        var(--toast-swipe-movement-x, 0px),
+    transform: scale(calc(max(0, 1 - (var(--toast-index) * 0.06)))) translate3d(var(--toast-swipe-movement-x, 0px),
         calc(var(--toast-swipe-movement-y, 0px) - (var(--toast-index) * 14px)),
-        0
-      );
+        0);
 
     transform-origin: bottom center;
 
     // Keep the stack collapsed on hover and focus
     &[data-expanded] {
-      transform: scale(calc(max(0, 1 - (var(--toast-index) * 0.06))))
-        translate3d(
-          var(--toast-swipe-movement-x, 0px),
+      transform: scale(calc(max(0, 1 - (var(--toast-index) * 0.06)))) translate3d(var(--toast-swipe-movement-x, 0px),
           calc(var(--toast-swipe-movement-y, 0px) - (var(--toast-index) * 14px)),
-          0
-        );
+          0);
     }
 
     &[data-starting-style] {
@@ -184,7 +177,7 @@
   padding: 1rem;
 
   opacity: 1;
-  transition: opacity 200ms ease;
+  transition: $toast-transition; // opacity 200ms ease;
 
   border-inline-start: 3px solid var(--success-regular);
   border-radius: inherit;
@@ -308,9 +301,7 @@
 
   cursor: pointer;
 
-  transition:
-    background-color 160ms ease,
-    border-color 160ms ease;
+  transition: $toast-transition;
 
   &:hover {
     background-color: var(--secondary);
@@ -341,9 +332,7 @@
 
   cursor: pointer;
 
-  transition:
-    background-color 160ms ease,
-    color 160ms ease;
+  transition: $toast-transition;
 
   svg {
     width: 1rem;
@@ -376,6 +365,7 @@
 
 // Reduced Motion
 @media (prefers-reduced-motion: reduce) {
+
   .toast,
   .toast-content,
   .toast-action,

@@ -3,18 +3,18 @@
 import { Button } from "@/miz/themes/react";
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
-import { IconMenu, IconMenu2, IconMoon, IconSun, IconX } from "@tabler/icons-react";
+import { IconMenu2, IconMoon, IconSun, IconX } from "@tabler/icons-react";
 import { routes } from "@/lib/routes/routes";
 import Link from "next/link";
 import { cn } from "cn";
 
 const items = [
   {
-    link: "/",
+    link: routes.landing.root,
     label: "خانه",
   },
   {
-    link: "/",
+    link: routes.landing.investments.root,
     label: "فرصت های سرمایه گذاری",
   },
 ];
@@ -88,9 +88,9 @@ export default function Header({ theme, setTheme }) {
                 )}
               </Link>
               <ul className="d-flex flex-column gap-4">
-                {items.map((item, index) => (
-                  <li>
-                    <Link className="link-item text-color txt-size-normal" href={item.link} key={index}>
+                {items.map((item) => (
+                  <li key={item.link}>
+                    <Link className="link-item text-color txt-size-normal" href={item.link} key={item.link}>
                       {item.label}
                     </Link>
                   </li>
@@ -150,8 +150,8 @@ export default function Header({ theme, setTheme }) {
             )}
           </Link>
           <nav className="d-flex d-lg-none align-items-center gap-7">
-            {items.map((item, index) => (
-              <Link className="link-item text-color txt-size-normal" href={item.link} key={index}>
+            {items.map((item) => (
+              <Link className="link-item text-color txt-size-normal" href={item.link} key={item.link}>
                 {item.label}
               </Link>
             ))}

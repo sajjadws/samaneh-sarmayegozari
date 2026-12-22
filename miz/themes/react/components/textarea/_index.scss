@@ -3,6 +3,8 @@
 @use "../../config" as *;
 @use "sass:map";
 
+$textarea-transition: get-transition();
+
 .textarea {
   display: flex;
   width: 100%;
@@ -21,9 +23,7 @@
   resize: none;
   // resize: vertical;
 
-  transition:
-    border-color 160ms ease,
-    background-color 160ms ease;
+  transition: $textarea-transition;
 
   &::placeholder {
     color: var(--text-secondary);

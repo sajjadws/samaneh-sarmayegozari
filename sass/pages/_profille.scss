@@ -1,3 +1,4 @@
+@use "../_variables" as *;
 @use "../../miz/sass/kernel/responsive/layouts/_flex" as *;
 
 .white-space-nowrap {
@@ -8,7 +9,7 @@
   background-color: var(--transparent);
   color: var(--danger-regular);
   border-color: var(--danger-regular);
-  
+
   &:hover {
     background-color: var(--danger-regular);
     color: var(--white);
@@ -17,7 +18,7 @@
 }
 
 .profile-card .step {
-  transition: 300ms linear;
+  transition: $transition; // 300ms linear;
 
   &:hover {
     background-color: var(--primary-light);

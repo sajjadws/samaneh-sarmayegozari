@@ -3,37 +3,20 @@
 import { routes } from "@/lib/routes/routes";
 import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useState } from "react";
+
+const items = [
+  {
+    link: routes.landing.root,
+    label: "خانه",
+  },
+  {
+    link: routes.landing.investments.root,
+    label: "فرصت های سرمایه گذاری",
+  },
+];
 
 export default function Footer({ theme, setTheme }) {
   const isDark = theme == "dark" ? true : false;
-
-  const items = [
-    {
-      link: "/",
-      label: "خانه",
-    },
-    {
-      link: "/",
-      label: "سرمایه گذاری",
-    },
-    {
-      link: "/",
-      label: "خانه",
-    },
-    {
-      link: "/",
-      label: "سرمایه گذاری",
-    },
-    {
-      link: "/",
-      label: "خانه",
-    },
-    {
-      link: "/",
-      label: "سرمایه گذاری",
-    },
-  ];
 
   return (
     <footer className="footer bg-surface-color d-flex flex-column align-items-center radius-ss-medium radius-se-medium shadow-1 w-100 gap-8">
@@ -64,9 +47,9 @@ export default function Footer({ theme, setTheme }) {
         <div className="d-flex flex-column order-lg-2 align-items-start w-lg-100 w-45 gap-4">
           <span className="title-text-color txt-size-mid-title font-weight-bold">دسترسی سریع:</span>
           <ul className="d-flex flex-column align-items-start w-100 gap-3">
-            {items.map((item, index) => (
-              <li className="link-item text-color txt-size-normal" key={index}>
-                <Link href={item.link} key={index}>
+            {items.map((item) => (
+              <li className="link-item text-color txt-size-normal" key={item.link}>
+                <Link href={item.link} key={item.link}>
                   {item.label}
                 </Link>
               </li>

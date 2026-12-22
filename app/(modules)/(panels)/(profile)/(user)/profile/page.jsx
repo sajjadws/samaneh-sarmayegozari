@@ -2,7 +2,6 @@
 
 import { PageHeader } from "@/miz/themes/react/page-header/page-header";
 import { useState } from "react";
-import "@/sass/pages/_profille.scss";
 
 import AsideCard from "./components/aside-card";
 import InsideCard from "./components/inside-card";

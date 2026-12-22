@@ -1,3 +1,4 @@
+@use "../_variables" as *;
 body:has(.panel-page) {
   display: grid;
   grid-template-columns: auto minmax(0, 1fr);
@@ -43,7 +44,7 @@ body:has(.panel-page) .sidebar {
       "sidebar header"
       "sidebar main";
 
-    transition: grid-template-columns 300ms ease;
+    transition: $transition; // grid-template-columns 300ms ease;
   }
 
   body:has(.panel-page).open .sidebar {
@@ -57,6 +58,7 @@ body:has(.panel-page) .sidebar {
   .sidebar.close .wrapper-sidebar-avatar {
     display: none;
   }
+
   .sidebar.close .wrapper-logo {
     display: none;
   }
@@ -64,10 +66,12 @@ body:has(.panel-page) .sidebar {
   .sidebar.close .wrapper-items {
     display: none;
   }
+
   .wrapper-iconlayoutsideber {
     transform: translateX(-80%);
     top: 1%;
   }
+
   .sidebar.close {
     width: 0px;
     padding: 0.5rem;
@@ -106,7 +110,7 @@ body:has(.panel-page) .sidebar {
     height: 100%;
 
     z-index: 10000;
-    transition: transform 300ms ease;
+    transition: $transition; // transform 300ms ease;
   }
 
   body:has(.panel-page) .sidebar.close {
@@ -132,7 +136,7 @@ body:has(.panel-page) .sidebar {
     position: relative !important;
     z-index: 10000;
     padding: 0.5rem;
-    transition: transform 300ms ease;
+    transition: $transition; // transform 300ms ease;
   }
 
   .wrapper-iconlayoutsideber {

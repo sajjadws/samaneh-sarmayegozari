@@ -1,5 +1,4 @@
 import { cn } from "cn";
-import "./count-components.scss";
 
 export default function Count({ title, subtitle, icon }) {
   return (

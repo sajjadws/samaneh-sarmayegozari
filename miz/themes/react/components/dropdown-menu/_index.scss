@@ -3,6 +3,8 @@
 @use "../../config" as *;
 @use "sass:map";
 
+$dropdown-transition: get-transition();
+
 $dropdown-menu-sizes: (
   default: (
     min-width: 180px,
@@ -46,9 +48,7 @@ $dropdown-menu-sizes: (
   outline: none;
 
   transform-origin: var(--transform-origin);
-  transition:
-    opacity 140ms ease,
-    transform 140ms ease;
+  transition: $dropdown-transition;
 
   &[data-starting-style],
   &[data-ending-style] {
@@ -97,9 +97,7 @@ $dropdown-menu-sizes: (
   cursor: default;
   user-select: none;
 
-  transition:
-    background-color 120ms ease,
-    color 120ms ease;
+  transition: $dropdown-transition;
 
   // &[data-highlighted],
   // &[data-popup-open] {

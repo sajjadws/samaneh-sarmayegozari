@@ -1,5 +1,9 @@
 import { routes } from "@/lib/routes/routes";
 import {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
   Badge,
   Button,
   Card,
@@ -90,9 +94,242 @@ export default function HomePage() {
           </div>
         </div>
       </section>
+      <section id="step" className="section">
+        <div className="align-items-center container w-100 gap-10">
+          <h2 className="section-title txt-size-high-title section-title-text-color font-weight-bold">
+            شروع سرمایه گذاری، در سه قدم ساده
+          </h2>
+          <div className="d-flex align-items-center gap-7">
+            <div className="d-flex flex-column align-items-center gap-2">
+              <div className="d-flex flex-column align-items-center justify-content-center shadow-1 gradient-light-primary aspect-ratio-1x1 radius-all-full p-4">
+                <Image width={70} height={70} alt="icon" src="/media/images/user-plus-2 1.svg" />
+              </div>
+              <span className="txt-size-title title-text-color">ثبت نام</span>
+              <span className="txt-size-normal secondary-text-color">ایجاد حساب کاربری در سامانه</span>
+            </div>
+            <Image width={214} height={15} alt="arrow" src="/media/images/Vector 1.svg" />
+            <div className="d-flex flex-column align-items-center gap-2">
+              <div className="d-flex flex-column align-items-center justify-content-center shadow-1 gradient-light-primary aspect-ratio-1x1 radius-all-full p-4">
+                <Image width={70} height={70} alt="icon" src="/media/images/file-search-2 1.svg" />
+              </div>
+              <span className="txt-size-title title-text-color">انتخاب طرح</span>
+              <span className="txt-size-normal secondary-text-color">بررسی فرصت ها و انتخاب طرح مناسب</span>
+            </div>
+            <Image width={214} height={15} alt="arrow" src="/media/images/Vector 1.svg" />
+            <div className="d-flex flex-column align-items-center gap-2">
+              <div className="d-flex flex-column align-items-center justify-content-center shadow-1 gradient-light-primary aspect-ratio-1x1 radius-all-full p-4">
+                <Image width={70} height={70} alt="icon" src="/media/images/chart-line (1) 1.svg" />
+              </div>
+              <span className="txt-size-title title-text-color">سرمایه گذاری</span>
+              <span className="txt-size-normal secondary-text-color">تعیین تعداد سهم و مبلغ و شروع سرمایه گذاری</span>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section id="capital-raising" className="section">
+        <div className="align-items-center container w-100 gap-4">
+          <h2 className="section-title txt-size-high-title section-title-text-color font-weight-bold">
+            فراخوان‌های جذب سرمایه
+          </h2>
+          <div className="d-grid grid-3 grid-lg-2 grid-md-1 gap-6">
+            <Card className="flex-column radius-all-large shadow-1 gap-4 p-5">
+              <CardHeader className="position-relative">
+                <Image
+                  className="aspect-ratio-2x1 radius-all-normal w-100 object-cover"
+                  alt="card image"
+                  src="/media/images/images (1) 2.png"
+                  width={371}
+                  height={188}
+                />
+                <Badge className="position-absolute inset-start-0 top-0 mx-5 my-3 opacity-8" variant="disabled">
+                  <IconTarget size={16} />
+                  <span>وضعیت طرح</span>
+                </Badge>
+              </CardHeader>
+              <CardContent className="d-flex flex-column gap-4">
+                <div className="d-flex flex-column gap-2">
+                  <CardTitle className="txt-size-high-title title-text-color">عنوان طرح</CardTitle>
+                  <CardDescription className="txt-size-normal secondary-text-color font-weight-medium">
+                    لورم ایپسوم متن ساختگی با تولید سادگی نامفهوم از صنعت چاپ .لورم ایپسوم متن ساختگی با تولید سادگی
+                    نامفهوم از صنعت چاپ
+                  </CardDescription>
+                </div>
+                <div className="d-flex align-items-center justify-content-space-between bg-primary-light-color radius-all-large w-100 p-4">
+                  <div className="d-flex flex-column">
+                    <span className="txt-size-subtitle text-color">مبلغ هدف:</span>
+                    <span className="txt-size-subtitle text-color">50/000/000/000 تومان</span>
+                  </div>
+                  <div className="divider bw-1 border-color border-style-solid h-100"></div>
+                  <div className="d-flex flex-column">
+                    <span className="txt-size-subtitle text-color">مبلغ هدف:</span>
+                    <span className="txt-size-subtitle text-color">50/000/000/000 تومان</span>
+                  </div>
+                </div>
+                <div className="d-flex align-items-center justify-content-space-between radius-all-large w-100 p-4">
+                  <div className="p-1">
+                    <span className="txt-size-subtitle text-color">
+                      حداقل / حداکثر سرمایه گذاری:
+                      <br /> 10/000/000 - 50/000/000 تومان
+                    </span>
+                  </div>
+                  <div className="d-flex flex-column">
+                    <div className="d-flex align-items-center gap-2">
+                      <span className="txt-size-normal text-color">124</span>
+                      <IconUsersGroup size={20} />
+                    </div>
+                    <span className="txt-size-subtitle text-color">سرمایه گذار</span>
+                  </div>
+                </div>
+                <Progress className="d-flex gap-2 px-1" value={65} max={100}>
+                  <ProgressTrack>
+                    <ProgressIndicator />
+                  </ProgressTrack>
+                  <ProgressValue className="text-color txt-size-normal font-weight-medium" />
+                </Progress>
+                <Link href={routes.landing.investments.details("test")} className="w-100">
+                  <Button className="w-100">
+                    <span>مشاهده جزئیات</span>
+                    <IconArrowLeft />
+                  </Button>
+                </Link>
+              </CardContent>
+            </Card>
+            <Card className="flex-column radius-all-large shadow-1 gap-4 p-5">
+              <CardHeader className="position-relative">
+                <Image
+                  className="aspect-ratio-2x1 radius-all-normal w-100 object-cover"
+                  alt="card image"
+                  src="/media/images/images (1) 2.png"
+                  width={371}
+                  height={188}
+                />
+                <Badge className="position-absolute inset-start-0 top-0 mx-5 my-3 opacity-8" variant="disabled">
+                  <IconTarget size={16} />
+                  <span>وضعیت طرح</span>
+                </Badge>
+              </CardHeader>
+              <CardContent className="d-flex flex-column gap-4">
+                <div className="d-flex flex-column gap-2">
+                  <CardTitle className="txt-size-high-title title-text-color">عنوان طرح</CardTitle>
+                  <CardDescription className="txt-size-normal secondary-text-color font-weight-medium">
+                    لورم ایپسوم متن ساختگی با تولید سادگی نامفهوم از صنعت چاپ .لورم ایپسوم متن ساختگی با تولید سادگی
+                    نامفهوم از صنعت چاپ
+                  </CardDescription>
+                </div>
+                <div className="d-flex align-items-center justify-content-space-between bg-primary-light-color radius-all-large w-100 p-4">
+                  <div className="d-flex flex-column">
+                    <span className="txt-size-subtitle text-color">مبلغ هدف:</span>
+                    <span className="txt-size-subtitle text-color">50/000/000/000 تومان</span>
+                  </div>
+                  <div className="divider bw-1 border-color border-style-solid h-100"></div>
+                  <div className="d-flex flex-column">
+                    <span className="txt-size-subtitle text-color">مبلغ هدف:</span>
+                    <span className="txt-size-subtitle text-color">50/000/000/000 تومان</span>
+                  </div>
+                </div>
+                <div className="d-flex align-items-center justify-content-space-between radius-all-large w-100 p-4">
+                  <div className="p-1">
+                    <span className="txt-size-subtitle text-color">
+                      حداقل / حداکثر سرمایه گذاری:
+                      <br /> 10/000/000 - 50/000/000 تومان
+                    </span>
+                  </div>
+                  <div className="d-flex flex-column">
+                    <div className="d-flex align-items-center gap-2">
+                      <span className="txt-size-normal text-color">124</span>
+                      <IconUsersGroup size={20} />
+                    </div>
+                    <span className="txt-size-subtitle text-color">سرمایه گذار</span>
+                  </div>
+                </div>
+                <Progress className="d-flex gap-2 px-1" value={65} max={100}>
+                  <ProgressTrack>
+                    <ProgressIndicator />
+                  </ProgressTrack>
+                  <ProgressValue className="text-color txt-size-normal font-weight-medium" />
+                </Progress>
+                <Link href={routes.landing.investments.details("test")} className="w-100">
+                  <Button className="w-100">
+                    <span>مشاهده جزئیات</span>
+                    <IconArrowLeft />
+                  </Button>
+                </Link>
+              </CardContent>
+            </Card>
+            <Card className="flex-column radius-all-large shadow-1 gap-4 p-5">
+              <CardHeader className="position-relative">
+                <Image
+                  className="aspect-ratio-2x1 radius-all-normal w-100 object-cover"
+                  alt="card image"
+                  src="/media/images/images (1) 2.png"
+                  width={371}
+                  height={188}
+                />
+                <Badge className="position-absolute inset-start-0 top-0 mx-5 my-3 opacity-8" variant="disabled">
+                  <IconTarget size={16} />
+                  <span>وضعیت طرح</span>
+                </Badge>
+              </CardHeader>
+              <CardContent className="d-flex flex-column gap-4">
+                <div className="d-flex flex-column gap-2">
+                  <CardTitle className="txt-size-high-title title-text-color">عنوان طرح</CardTitle>
+                  <CardDescription className="txt-size-normal secondary-text-color font-weight-medium">
+                    لورم ایپسوم متن ساختگی با تولید سادگی نامفهوم از صنعت چاپ .لورم ایپسوم متن ساختگی با تولید سادگی
+                    نامفهوم از صنعت چاپ
+                  </CardDescription>
+                </div>
+                <div className="d-flex align-items-center justify-content-space-between bg-primary-light-color radius-all-large w-100 p-4">
+                  <div className="d-flex flex-column">
+                    <span className="txt-size-subtitle text-color">مبلغ هدف:</span>
+                    <span className="txt-size-subtitle text-color">50/000/000/000 تومان</span>
+                  </div>
+                  <div className="divider bw-1 border-color border-style-solid h-100"></div>
+                  <div className="d-flex flex-column">
+                    <span className="txt-size-subtitle text-color">مبلغ هدف:</span>
+                    <span className="txt-size-subtitle text-color">50/000/000/000 تومان</span>
+                  </div>
+                </div>
+                <div className="d-flex align-items-center justify-content-space-between radius-all-large w-100 p-4">
+                  <div className="p-1">
+                    <span className="txt-size-subtitle text-color">
+                      حداقل / حداکثر سرمایه گذاری:
+                      <br /> 10/000/000 - 50/000/000 تومان
+                    </span>
+                  </div>
+                  <div className="d-flex flex-column">
+                    <div className="d-flex align-items-center gap-2">
+                      <span className="txt-size-normal text-color">124</span>
+                      <IconUsersGroup size={20} />
+                    </div>
+                    <span className="txt-size-subtitle text-color">سرمایه گذار</span>
+                  </div>
+                </div>
+                <Progress className="d-flex gap-2 px-1" value={65} max={100}>
+                  <ProgressTrack>
+                    <ProgressIndicator />
+                  </ProgressTrack>
+                  <ProgressValue className="text-color txt-size-normal font-weight-medium" />
+                </Progress>
+                <Link href={routes.landing.investments.details("test")} className="w-100">
+                  <Button className="w-100">
+                    <span>مشاهده جزئیات</span>
+                    <IconArrowLeft />
+                  </Button>
+                </Link>
+              </CardContent>
+            </Card>
+          </div>
+          <Link href={routes.landing.investments.root}>
+            <Button variant="ghost">
+              <span>مشاهده همه</span>
+              <IconArrowLeft />
+            </Button>
+          </Link>
+        </div>
+      </section>
       <section id="successful-projects" className="section">
         <div className="align-items-center container w-100 gap-4">
-          <h2 className="txt-size-high-title section-title-text-color font-weight-bold">طرح های موفق</h2>
+          <h2 className="section-title txt-size-high-title section-title-text-color font-weight-bold">طرح های موفق</h2>
           <div className="d-grid grid-3 grid-lg-2 grid-md-1 gap-6">
             <Card className="flex-column shadow-1 radius-all-normal border-color border-style-solid bw-1 gap-4 p-5">
               <CardHeader className="position-relative">
@@ -205,79 +442,81 @@ export default function HomePage() {
           </Link>
         </div>
       </section>
-      <section id="capital-raising" className="section">
-        <div className="align-items-center container w-100 gap-4">
-          <h2 className="txt-size-high-title section-title-text-color font-weight-bold">فراخوان‌های جذب سرمایه</h2>
-          <div className="d-grid grid-3 grid-lg-2 grid-md-1 gap-6">
-            <Card className="flex-column radius-all-large shadow-1 gap-4 p-5">
-              <CardHeader className="position-relative">
-                <Image
-                  className="aspect-ratio-2x1 radius-all-normal w-100 object-cover"
-                  alt="card image"
-                  src="/media/images/images (1) 2.png"
-                  width={371}
-                  height={188}
-                />
-                <Badge className="position-absolute inset-start-0 top-0 mx-5 my-3 opacity-8" variant="disabled">
-                  <IconTarget size={16} />
-                  <span>وضعیت طرح</span>
-                </Badge>
-              </CardHeader>
-              <CardContent className="d-flex flex-column gap-4">
-                <div className="d-flex flex-column gap-2">
-                  <CardTitle className="txt-size-high-title title-text-color">عنوان طرح</CardTitle>
-                  <CardDescription className="txt-size-normal secondary-text-color font-weight-medium">
-                    لورم ایپسوم متن ساختگی با تولید سادگی نامفهوم از صنعت چاپ .لورم ایپسوم متن ساختگی با تولید سادگی
-                    نامفهوم از صنعت چاپ
-                  </CardDescription>
-                </div>
-                <div className="d-flex align-items-center justify-content-space-between bg-primary-light-color radius-all-large w-100 p-4">
-                  <div className="d-flex flex-column">
-                    <span className="txt-size-subtitle text-color">مبلغ هدف:</span>
-                    <span className="txt-size-subtitle text-color">50/000/000/000 تومان</span>
-                  </div>
-                  <div className="divider bw-1 border-color border-style-solid h-100"></div>
-                  <div className="d-flex flex-column">
-                    <span className="txt-size-subtitle text-color">مبلغ هدف:</span>
-                    <span className="txt-size-subtitle text-color">50/000/000/000 تومان</span>
-                  </div>
-                </div>
-                <div className="d-flex align-items-center justify-content-space-between radius-all-large w-100 p-4">
-                  <div className="p-1">
-                    <span className="txt-size-subtitle text-color">
-                      حداقل / حداکثر سرمایه گذاری:
-                      <br /> 10/000/000 - 50/000/000 تومان
-                    </span>
-                  </div>
-                  <div className="d-flex flex-column">
-                    <div className="d-flex align-items-center gap-2">
-                      <span className="txt-size-normal text-color">124</span>
-                      <IconUsersGroup size={20} />
-                    </div>
-                    <span className="txt-size-subtitle text-color">سرمایه گذار</span>
-                  </div>
-                </div>
-                <Progress className="d-flex gap-2 px-1" value={65} max={100}>
-                  <ProgressTrack>
-                    <ProgressIndicator />
-                  </ProgressTrack>
-                  <ProgressValue className="text-color txt-size-normal font-weight-medium" />
-                </Progress>
-                <Link href={routes.landing.investments.details("test")} className="w-100">
-                  <Button className="w-100">
-                    <span>مشاهده جزئیات</span>
-                    <IconArrowLeft />
-                  </Button>
-                </Link>
-              </CardContent>
-            </Card>
+      <section id="about-us" className="section bg-surface-color">
+        <div className="align-items-center container w-100 flex-row">
+          <div className="d-flex align-items-center">
+            {/* <div className="flex-column block w-67 gap-6"> */}
+            <div className="flex-column txt-align-justify block w-85 gap-6">
+              <h2 className="section-title-secondary txt-size-high-title section-title-text-color font-weight-bold">
+                درباره ما
+              </h2>
+              <p className="text-color txt-size-title">
+                لورم ایپسوم متن ساختگی با تولید سادگی نامفهوم از صنعت چاپ، و با استفاده از طراحان گرافیک است، چاپگرها و
+                متون بلکه روزنامه و مجله در ستون و سطرآنچنان که لازم است، و برای شرایط فعلی تکنولوژی مورد نیاز، و
+                کاربردهای متنوع با هدف بهبود ابزارهای کاربردی می باشد، کتابهای زیادی در شصت و سه درصد گذشته حال و آینده،
+                شناخت فراوان جامعه و متخصصان را می طلبد.
+              </p>
+              <Link href={routes.landing.root}>
+                <Button className="radius-all-full w-100">
+                  <span>بیشتر بدانید</span>
+                  <IconArrowLeft />
+                </Button>
+              </Link>
+            </div>
           </div>
-          <Link href={routes.landing.investments.root}>
-            <Button variant="ghost">
-              <span>مشاهده همه</span>
-              <IconArrowLeft />
-            </Button>
-          </Link>
+          <Image
+            className="radius-all-medium object-cover"
+            width={520}
+            height={431}
+            alt="about-us"
+            src="/media/images/images (2) 2.png"
+          />
+        </div>
+      </section>
+      <section id="faq" className="section">
+        <div className="container w-100 gap-6">
+          <div className="align-items-center flex-column block w-100 gap-3">
+            <h2 className="section-title txt-size-high-title section-title-text-color font-weight-bold">
+              سوالات متداول
+            </h2>
+            <p className="text-color txt-size-title font-weight-semi-bold">
+              پاسخ پرسش‌های رایج شما درباره سرمایه‌گذاری و نحوه مشارکت در طرح‌ها
+            </p>
+          </div>
+          <Accordion>
+            <AccordionItem value="item-1">
+              <AccordionTrigger>لورم ایپسوم متن ساختگی با تولید سادگی نامفهوم از صنعت چاپ است؟</AccordionTrigger>
+
+              <AccordionContent>
+                لورم ایپسوم متن ساختگی با تولید سادگی نامفهوم از صنعت چاپ، و با استفاده از طراحان گرافیک است، چاپگرها و
+                متون بلکه روزنامه و مجله در ستون و سطرآنچنان که لازم است
+              </AccordionContent>
+            </AccordionItem>
+            <AccordionItem value="item-2">
+              <AccordionTrigger>لورم ایپسوم متن ساختگی با تولید سادگی نامفهوم از صنعت چاپ است؟</AccordionTrigger>
+
+              <AccordionContent>
+                لورم ایپسوم متن ساختگی با تولید سادگی نامفهوم از صنعت چاپ، و با استفاده از طراحان گرافیک است، چاپگرها و
+                متون بلکه روزنامه و مجله در ستون و سطرآنچنان که لازم است
+              </AccordionContent>
+            </AccordionItem>
+            <AccordionItem value="item-3">
+              <AccordionTrigger>لورم ایپسوم متن ساختگی با تولید سادگی نامفهوم از صنعت چاپ است؟</AccordionTrigger>
+
+              <AccordionContent>
+                لورم ایپسوم متن ساختگی با تولید سادگی نامفهوم از صنعت چاپ، و با استفاده از طراحان گرافیک است، چاپگرها و
+                متون بلکه روزنامه و مجله در ستون و سطرآنچنان که لازم است
+              </AccordionContent>
+            </AccordionItem>
+            <AccordionItem value="item-4">
+              <AccordionTrigger>لورم ایپسوم متن ساختگی با تولید سادگی نامفهوم از صنعت چاپ است؟</AccordionTrigger>
+
+              <AccordionContent>
+                لورم ایپسوم متن ساختگی با تولید سادگی نامفهوم از صنعت چاپ، و با استفاده از طراحان گرافیک است، چاپگرها و
+                متون بلکه روزنامه و مجله در ستون و سطرآنچنان که لازم است
+              </AccordionContent>
+            </AccordionItem>
+          </Accordion>
         </div>
       </section>
     </>

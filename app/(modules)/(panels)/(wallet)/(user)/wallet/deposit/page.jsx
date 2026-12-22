@@ -13,7 +13,7 @@ import {
 } from "@/miz/themes/react";
 import { IconAlertCircle, IconCheck, IconCloudUpload, IconCopy, IconCreditCard } from "@tabler/icons-react";
 import Image from "next/image";
-import "@/sass/pages/_wallet-deposit.scss";
+
 import { useState } from "react";
 
 export default function UserWalletDeposit() {

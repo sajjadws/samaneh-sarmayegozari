@@ -5,7 +5,7 @@
 @use "sass:list";
 @use "sass:map";
 
-$badge-transition: 150ms ease;
+$badge-transition: get-transition();
 $badge-icon-size: 12px;
 
 $badge-varient: (

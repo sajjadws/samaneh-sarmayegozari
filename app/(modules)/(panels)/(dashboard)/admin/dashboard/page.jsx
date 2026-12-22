@@ -5,7 +5,6 @@ import LastProjectsTable from "./components/last-project-data-table/last-project
 import LastTicketTable from "./components/last-ticket-data-table/last-ticket-table";
 import { ChartPieDonutText } from "@/miz/themes/react/pie-chart/pie-chart";
 import { Suspense } from "react";
-import "@/sass/pages/_dashboard.scss";
 
 export default function AdminDashboardPage() {
   return (

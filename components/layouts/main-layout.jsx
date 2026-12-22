@@ -2,7 +2,6 @@
 import { Suspense, useState } from "react";
 import Sidebar from "./components/sidebar/sidebar";
 import Header from "./components/header/header";
-import "@/sass/layouts/_layout.scss";
 
 export default function MainLayout({ children }) {
   const [theme, setTheme] = useState("light");

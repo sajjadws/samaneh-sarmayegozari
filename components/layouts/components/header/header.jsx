@@ -23,7 +23,6 @@ import {
   DropdownMenuSeparator,
 } from "@/miz/themes/react/dropdown-menu/dropdown-menu";
 
-import "./header.scss";
 import { cn } from "cn";
 import { Button } from "@/miz/themes/react";
 import Link from "next/link";

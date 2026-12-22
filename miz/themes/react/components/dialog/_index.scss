@@ -3,7 +3,7 @@
 @use "../../config" as *;
 @use "sass:map";
 
-$dialog-transition: 200ms ease;
+$dialog-transition: get-transition();
 
 $dialog-sizes: (
   sm: 400px,

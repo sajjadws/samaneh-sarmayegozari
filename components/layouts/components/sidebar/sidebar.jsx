@@ -21,8 +21,6 @@ import {
   IconShieldCheck,
   IconLogout,
 } from "@tabler/icons-react";
-// import "@/sass/layouts/_sidebar.scss";
-// import "@/sass/_globals.scss";
 import {
   DropdownMenu,
   DropdownMenuTrigger,

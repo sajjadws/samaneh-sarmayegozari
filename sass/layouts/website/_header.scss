@@ -1,18 +1,19 @@
+@use "../../_variables" as *;
 .header .container {
   box-shadow: 0px 4px 16px 0px color-mix(in srgb, var(--shadow) 10%, transparent 100%);
 }
 
 .header {
-  transition: 400ms linear 200ms;
+  transition: $transition; // 400ms linear 200ms;
 
   .container {
-    transition: 400ms linear 200ms;
+    transition: $transition; // 400ms linear 200ms;
   }
-  
+
   &.sticking {
     padding: 0;
 
-    & .container{
+    & .container {
       border-start-start-radius: 0;
       border-start-end-radius: 0;
     }
@@ -31,7 +32,7 @@
   }
 
   .sidebar {
-    transition: 300ms linear;
+    transition: $transition; // 300ms linear;
 
     &.open {
       transform: translateX(0%);
@@ -43,7 +44,7 @@
   }
 
   .link-item {
-    transition: 300ms linear;
+    transition: $transition; // 300ms linear;
 
     &:hover {
       color: var(--secondary);
@@ -53,8 +54,8 @@
   .sidebar-backdrop {
     background-color: black;
     pointer-events: none;
-    transition: 300ms linear;
-    
+    transition: $transition; // 300ms linear;
+
     &.show {
       opacity: 0.4;
       pointer-events: all;
