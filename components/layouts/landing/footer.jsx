@@ -22,9 +22,9 @@ export default function Footer({ theme, setTheme }) {
     <footer className="footer bg-surface-color d-flex flex-column align-items-center radius-ss-medium radius-se-medium shadow-1 w-100 gap-8">
       <Link className="d-flex" href={routes.landing.root}>
         {isDark ? (
-          <Image width={220} height={40} alt="logo" src={"/media/images/Logo-dark.png"} />
+          <Image className="logo-typography object-contain" width={220} height={40} alt="logo" src={"/media/images/Logo-dark.png"} />
         ) : (
-          <Image width={220} height={40} alt="logo" src={"/media/images/Logo.png"} />
+          <Image className="logo-typography object-contain" width={220} height={40} alt="logo" src={"/media/images/Logo.png"} />
         )}
       </Link>
       <div className="d-flex flex-lg-column justify-content-space-between align-items-center bw-1 border-style-solid border-secondary-color radius-all-large gap-15 px-6 py-7">

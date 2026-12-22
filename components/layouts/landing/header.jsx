@@ -73,7 +73,7 @@ export default function Header({ theme, setTheme }) {
           ></div>
           <div
             className={cn(
-              "sidebar d-flex flex-column h-100vh bg-surface-color position-absolute inset-start-0 top-0 w-70 gap-5 px-5 py-7",
+              "sidebar z-index-1 d-flex flex-column h-100vh bg-surface-color position-absolute inset-start-0 top-0 w-70 gap-5 px-5 py-7",
               isOpenSidebar ? "open" : "close",
             )}
           >
@@ -82,9 +82,9 @@ export default function Header({ theme, setTheme }) {
             <div className="d-flex flex-column gap-4">
               <Link href={routes.landing.root}>
                 {isDark ? (
-                  <Image width={97} height={17} alt="logo" src={"/media/images/Logo-dark.png"} />
+                  <Image className="logo-typography-sidebar object-contain" width={97} height={17} alt="logo" src={"/media/images/Logo-dark.png"} />
                 ) : (
-                  <Image width={97} height={17} alt="logo" src={"/media/images/Logo.png"} />
+                  <Image className="logo-typography-sidebar object-contain" width={97} height={17} alt="logo" src={"/media/images/Logo.png"} />
                 )}
               </Link>
               <ul className="d-flex flex-column gap-4">
@@ -116,35 +116,35 @@ export default function Header({ theme, setTheme }) {
             {isDark ? (
               <>
                 <Image
-                  className="d-inline-block d-lg-none"
+                  className="logo-typography object-contain d-inline-block d-lg-none"
                   width={220}
                   height={40}
                   alt="logo"
                   src={"/media/images/Logo-dark.png"}
                 />
                 <Image
-                  className="d-none d-lg-inline-block"
+                  className="logo d-none d-lg-inline-block object-contain"
                   width={24}
                   height={21}
                   alt="logo"
-                  src={"/media/images/logomark-dark.png"}
+                  src={"/media/images/logo-half-dark.png"}
                 />
               </>
             ) : (
               <>
                 <Image
-                  className="d-inline-block d-lg-none"
+                  className="logo-typography object-contain d-inline-block d-lg-none"
                   width={220}
                   height={40}
                   alt="logo"
                   src={"/media/images/Logo.png"}
                 />
                 <Image
-                  className="d-none d-lg-inline-block"
+                  className="logo d-none d-lg-inline-block object-contain"
                   width={24}
                   height={21}
                   alt="logo"
-                  src={"/media/images/logomark.png"}
+                  src={"/media/images/logo-half-light.png"}
                 />
               </>
             )}

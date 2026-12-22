@@ -124,10 +124,14 @@ export default function Sidebar({ theme, setTheme, ...props }) {
   }, [theme]);
 
   const logoSrc = {
+    // "true-true": "/media/images/Logo-dark.png",
+    // "true-false": "/media/images/Logo.png",
+    // "false-true": "/media/images/Logo-half-light.png",
+    // "false-false": "/media/images/Logo-half-dark.png",
     "true-true": "/media/images/Logo-dark.png",
     "true-false": "/media/images/Logo.png",
-    "false-true": "/media/images/Logo-half-light.png",
-    "false-false": "/media/images/Logo-half-dark.png",
+    "false-true": "/media/images/Logo-half-dark.png",
+    "false-false": "/media/images/Logo-half-light.png",
   }[`${isOpening}-${isDark}`];
 
   return (
@@ -141,7 +145,7 @@ export default function Sidebar({ theme, setTheme, ...props }) {
     >
       <div className="scrollbar-width-none z-index-1 overflow-scroll">
         <div className="wrapper-logo d-flex cursor-pointer px-7 pt-5 pb-3">
-          <Image src={logoSrc} alt="Logo" width={180} height={33} />
+          <Image className="object-contain" src={logoSrc} alt="Logo" width={190} height={40} />
         </div>
         <div
           onClick={handleCloseSideBar}
