@@ -108,7 +108,7 @@ export default function HomePage() {
               <span className="txt-size-normal secondary-text-color">ایجاد حساب کاربری در سامانه</span>
             </div>
             <Image className="d-lg-none" width={214} height={15} alt="arrow" src="/media/images/Vector 1.svg" />
-            <Image className="d-lg-inline-block" width={32} height={160} alt="arrow" src="/media/images/Vector 1 horizontal.svg" />
+            <Image className="d-none d-lg-inline-block" width={32} height={160} alt="arrow" src="/media/images/Vector 1 horizontal.svg" />
             <div className="d-flex flex-column align-items-center gap-2">
               <div className="d-flex flex-column align-items-center justify-content-center shadow-1 gradient-light-primary aspect-ratio-1x1 radius-all-full p-4">
                 <Image width={70} height={70} alt="icon" src="/media/images/file-search-2 1.svg" />
@@ -117,7 +117,7 @@ export default function HomePage() {
               <span className="txt-size-normal secondary-text-color">بررسی فرصت ها و انتخاب طرح مناسب</span>
             </div>
             <Image className="d-lg-none" width={214} height={15} alt="arrow" src="/media/images/Vector 1.svg" />
-            <Image className="d-lg-inline-block" width={32} height={160} alt="arrow" src="/media/images/Vector 1 horizontal.svg" />
+            <Image className="d-none d-lg-inline-block" width={32} height={160} alt="arrow" src="/media/images/Vector 1 horizontal.svg" />
             <div className="d-flex flex-column align-items-center gap-2">
               <div className="d-flex flex-column align-items-center justify-content-center shadow-1 gradient-light-primary aspect-ratio-1x1 radius-all-full p-4">
                 <Image width={70} height={70} alt="icon" src="/media/images/chart-line (1) 1.svg" />
