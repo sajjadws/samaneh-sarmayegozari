@@ -164,7 +164,7 @@ export default function Sidebar({ role, theme, setTheme, ...props }) {
             />
           )}
         </div>
-        <div className="d-flex flex-column mt-12">
+        <div className="d-flex flex-column wrapper-items mt-12">
           {items.map((item) => {
             const ItemIcon = item.icon;
 
@@ -252,7 +252,7 @@ export default function Sidebar({ role, theme, setTheme, ...props }) {
       </div>
 
       {role === "admin" ? (
-        <div className="d-flex align-items-center primary-border-right gradient-light-primary radius-all-normal my-10 w-100 gap-3 p-2">
+        <div className="wrapper-sidebar-avatar d-flex align-items-center primary-border-right gradient-light-primary radius-all-normal my-10 w-100 gap-3 p-2">
           <Avatar className="profile-card-avatar">
             <AvatarImage src="/media/images/profile.jpg" alt="علی شفیعی" className="radius-all-full h-100 w-100" />
           </Avatar>
@@ -266,7 +266,7 @@ export default function Sidebar({ role, theme, setTheme, ...props }) {
           </div>
         </div>
       ) : (
-        <div className="primary-border-right gradient-light-primary radius-all-normal d-flex align-items-center justify-content-space-between my-10 w-100 p-2">
+        <div className="wrapper-sidebar-avatar primary-border-right gradient-light-primary radius-all-normal d-flex align-items-center justify-content-space-between my-10 w-100 p-2">
           <div className="d-flex align-items-center w-100 gap-3">
             <Avatar className="profile-card-avatar">
               <AvatarImage src="/media/images/profile.jpg" alt="علی رضایی" className="radius-all-full h-100 w-100" />
