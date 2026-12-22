@@ -1,15 +1,37 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-
+import Image from "next/image";
+import { Avatar, AvatarImage } from "@/miz/themes/react/avatar/avatar";
+import { routes } from "@/lib/routes/routes";
 import { userNavItems } from "@/lib/nav-items/user";
 import { adminNavItems } from "@/lib/nav-items/admin";
 
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/miz/themes/react/collapsible/collapsible";
 import { cn } from "cn";
-import { IconMenu2, IconChevronLeft } from "@tabler/icons-react";
+import {
+  IconMenu2,
+  IconChevronLeft,
+  IconLayoutSidebarLeftCollapse,
+  IconLayoutSidebarRightCollapse,
+  IconDotsVertical,
+  IconUser,
+  IconShieldCheck,
+  IconLogout,
+} from "@tabler/icons-react";
+import "@/sass/layouts/_sidebar.scss";
+import "@/sass/_globals.scss";
+import {
+  DropdownMenu,
+  DropdownMenuTrigger,
+  DropdownMenuContent,
+  DropdownMenuGroup,
+  DropdownMenuLabel,
+  DropdownMenuSeparator,
+  DropdownMenuItem,
+} from "@/miz/themes/react/dropdown-menu/dropdown-menu";
 
 function isPathActive(pathname, href) {
   if (!pathname || !href) return false;
@@ -28,7 +50,7 @@ function hasActiveDescendant(item, pathname) {
   );
 }
 
-export default function Sidebar({ role, ...props }) {
+export default function Sidebar({ role, theme, setTheme, ...props }) {
   const pathname = usePathname();
 
   const [isClosed, setIsClosed] = useState(false);
@@ -39,7 +61,7 @@ export default function Sidebar({ role, ...props }) {
 
   const { asideClassName, titleClassName, linkClassName } = props;
 
-  const items = (pathname.split("/")[1] == "admin") ? adminNavItems : userNavItems;
+  const items = pathname.split("/")[1] == "user" ? adminNavItems : userNavItems;
 
   function isActive(href) {
     return isPathActive(pathname, href);
@@ -51,9 +73,9 @@ export default function Sidebar({ role, ...props }) {
       : isActive(href);
 
     return cn(
-      "link-item d-flex align-items-center radius-all-normal gap-2 overflow-hidden p-2 w-92",
+      "link-item d-flex align-items-center radius-all-normal gap-2 overflow-hidden px-2 w-100 py-3 text-color",
       linkClassName,
-      active ? "border-on-primary-color bw-1 border-style-solid on-primary-color" : "on-primary-color",
+      active ? "primary-border-right gradient-light-primary" : "",
     );
   }
 
@@ -95,104 +117,226 @@ export default function Sidebar({ role, ...props }) {
     }
   }
 
+  const isDark = theme === "dark";
+  function handelThemeWebSite(event) {
+    setTheme(event.target.checked ? "light" : "dark");
+  }
+
+  useEffect(() => {
+    document.documentElement.classList.toggle("dark", theme === "dark");
+  }, [theme]);
+
+  const logoSrc = {
+    "true-true": "/media/images/Logo-dark.png",
+    "true-false": "/media/images/Logo.png",
+    "false-true": "/media/images/Logo-half-light.png",
+    "false-false": "/media/images/Logo-half-dark.png",
+  }[`${isOpening}-${isDark}`];
+
   return (
     <aside
       className={cn(
-        "sidebar d-flex z-index-1 flex-column bg-primary-color align-items-md-center h-100 w-15 gap-3 overflow-hidden p-3",
+        "sidebar position-relative z-index-1 position-sticky flex-column align-items-md-center bg-menu-color bw-1 border-color bl-style-solid gap-3 p-4",
         asideClassName,
         isClosed && "close",
         isOpening && "opening",
       )}
     >
       <div className="scrollbar-width-none z-index-1 overflow-scroll">
-        <div className="d-flex flex-column align-items-center wrapper-iconmenu2">
-          <IconMenu2 onClick={handleCloseSideBar} color="white" size={24} stroke={1.8} className="cursor-pointer" />
+        <div className="wrapper-logo d-flex cursor-pointer px-7 pt-5 pb-3">
+          <Image src={logoSrc} alt="Logo" width={180} height={33} />
         </div>
+        <div
+          onClick={handleCloseSideBar}
+          className="d-flex align-items-center wrapper-iconlayoutsideber justify-content-center radius-all-full primary-color w-fit-content bg-menu-color position-absolute z-index-2 left-0 p-2"
+        >
+          {isOpening ? (
+            <IconLayoutSidebarRightCollapse
+              size={20}
+              className={cn("cursor-pointer", isDark ? "on-primary-color" : "primary-color")}
+              stroke={1.8}
+            />
+          ) : (
+            <IconLayoutSidebarLeftCollapse
+              size={20}
+              stroke={1.8}
+              className={cn("cursor-pointer", isDark ? "on-primary-color" : "primary-color")}
+            />
+          )}
+        </div>
+        <div className="d-flex flex-column mt-12">
+          {items.map((item) => {
+            const ItemIcon = item.icon;
 
-        {items.map((item) => {
-          const ItemIcon = item.icon;
+            const parentIsActive = isActive(item.href) || hasActiveDescendant(item, pathname);
 
-          const parentIsActive = isActive(item.href) || hasActiveDescendant(item, pathname);
+            return item.subMenu?.length > 0 ? (
+              <Collapsible
+                key={item.href ?? item.title}
+                open={openItems.has(item.href) && isOpening}
+                onOpenChange={(open) => handleOpenChange(item.href, open)}
 
-          return item.subMenu?.length > 0 ? (
-            <Collapsible
-              key={item.id ?? item.href}
-              open={openItems.has(item.href) && isOpening}
-              onOpenChange={(open) => handleOpenChange(item.href, open)}
-              className="d-flex flex-column gap-2"
-            >
-              <CollapsibleTrigger              
-                nativeButton={false}
-                render={
-                  <div
-                    className={cn(
-                      "link-item d-flex align-items-center radius-all-normal gap-2 overflow-hidden p-2",
-                      linkClassName,
-                      parentIsActive ? "bg-on-primary-color primary-color" : "on-primary-color",
-                    )}
-                  >
-                    {ItemIcon()}
-                    <span
+                className="d-flex flex-column gap-2"
+              >
+                <CollapsibleTrigger
+                  nativeButton={false}
+                  render={
+                    <div
                       className={cn(
-                        "title txt-size-normal",
-                        titleClassName,
-                        hiddenTitles.has(item.href) ? "d-none" : "d-inline",
+                        "link-item d-flex align-items-center radius-all-normal txt-size-small w-100 gap-2 overflow-hidden p-3",
+                        linkClassName,
+                        parentIsActive ? "gradient-light-primary primary-border-right text-color" : "text-color",
                       )}
-                      onAnimationEnd={(event) => handleTitleAnimationEnd(event, item.href)}
                     >
-                      {item.title}
-                    </span>
-                    {isOpening && <IconChevronLeft
-                      size={18}
-                      stroke={1.8}
-                      className={cn("ms-auto")}
-                    />}
-                  </div>
-                }
-              />
-
-              <CollapsibleContent className="d-flex flex-column gap-2 align-items-end">
-                {item.subMenu.map((subItem) => {
-                  const SubItemIcon = subItem.icon;
-                  return (
-                    <Link
-                      key={subItem.id ?? subItem.href}
-                      href={subItem.href}
-                      className={getItemClassName(subItem.href)}
-                    >
-                      {SubItemIcon()}
+                      {ItemIcon()}
                       <span
                         className={cn(
-                          "title txt-size-subtitle",
+                          "title text-color",
                           titleClassName,
-                          hiddenTitles.has(subItem.href) ? "d-none" : "d-inline",
+                          hiddenTitles.has(item.href) ? "d-none" : "d-inline txt-size-subtitle",
                         )}
-                        onAnimationEnd={(event) => handleTitleAnimationEnd(event, subItem.href)}
+                        onAnimationEnd={(event) => handleTitleAnimationEnd(event, item.href)}
                       >
-                        {subItem.title}
+                        {item.title}
                       </span>
-                    </Link>
-                  );
-                })}
-              </CollapsibleContent>
-            </Collapsible>
-          ) : (
-            <Link key={item.id ?? item.href} href={item.href} className={getItemClassName(item.href)}>
-              {ItemIcon()}
-              <span
-                className={cn(
-                  "title txt-size-normal",
-                  titleClassName,
-                  hiddenTitles.has(item.href) ? "d-none" : "d-inline",
-                )}
-                onAnimationEnd={(event) => handleTitleAnimationEnd(event, item.href)}
-              >
-                {item.title}
-              </span>
-            </Link>
-          );
-        })}
+                      {isOpening && <IconChevronLeft size={20} />}
+                    </div>
+                  }
+                />
+
+                <CollapsibleContent className="d-flex flex-column align-items-endgap-2 mis-4">
+                  {item.subMenu.map((subItem) => {
+                    const SubItemIcon = subItem.icon;
+
+                    return (
+                      <Link
+                        key={subItem.href ?? subItem.title}
+                        href={subItem.href}
+                        className={getItemClassName(subItem.href)}
+                      >
+                        {SubItemIcon()}
+                        <span
+                          className={cn(
+                            "title txt-size-subtitle",
+                            titleClassName,
+                            hiddenTitles.has(subItem.href) ? "d-none" : "d-inline",
+                          )}
+                          onAnimationEnd={(event) => handleTitleAnimationEnd(event, subItem.href)}
+                        >
+                          {subItem.title}
+                        </span>
+                      </Link>
+                    );
+                  })}
+                </CollapsibleContent>
+              </Collapsible>
+            ) : (
+              <Link key={item.href ?? item.title} href={item.href} className={getItemClassName(item.href)}>
+                {ItemIcon()}
+                <span
+                  className={cn(
+                    "title txt-size-normal text-color",
+                    titleClassName,
+                    hiddenTitles.has(item.href) ? "d-none" : "d-inline",
+                  )}
+                  size={70}
+
+                  onAnimationEnd={(event) => handleTitleAnimationEnd(event, item.href)}
+                >
+                  {item.title}
+                </span>
+              </Link>
+            );
+          })}
+        </div>
       </div>
+
+      {role === "admin" ? (
+        <div className="d-flex align-items-center primary-border-right gradient-light-primary radius-all-normal my-10 w-100 gap-3 p-2">
+          <Avatar className="profile-card-avatar">
+            <AvatarImage src="/media/images/profile.jpg" alt="علی شفیعی" className="radius-all-full h-100 w-100" />
+          </Avatar>
+
+          <div className="profile-card-info d-flex flex-column gap-5">
+            <p className="profile-card-name text-color txt-size-normal lh-0">علی شفیعی</p>
+            <div className="profile-card-details d-flex align-items-center txt-size-subtitle secondary-text-color lh-1 gap-1">
+              <span className="bw-1 bl-style-solid border-color pl-1">مالک</span>
+              <span>دسترسی کامل</span>
+            </div>
+          </div>
+        </div>
+      ) : (
+        <div className="primary-border-right gradient-light-primary radius-all-normal d-flex align-items-center justify-content-space-between my-10 w-100 p-2">
+          <div className="d-flex align-items-center w-100 gap-3">
+            <Avatar className="profile-card-avatar">
+              <AvatarImage src="/media/images/profile.jpg" alt="علی رضایی" className="radius-all-full h-100 w-100" />
+            </Avatar>
+
+            <div className="profile-card-info d-flex flex-column gap-5">
+              <p className="profile-card-name text-color txt-size-normal lh-0">علی رضایی</p>
+              <div className="profile-card-details d-flex align-items-center txt-size-subtitle secondary-text-color lh-1 gap-1">
+                <span>Alirezaei@gmail.com</span>
+              </div>
+            </div>
+          </div>
+
+          <DropdownMenu>
+            <DropdownMenuTrigger
+              render={
+                <button
+                  type="button"
+                  className="bg-transparent-color cursor-pointer border-0 p-0"
+                  aria-label="تنظیمات پروفایل"
+                >
+                  <IconDotsVertical className="secondary-text-color" size={20} />
+                </button>
+              }
+            />
+
+            <DropdownMenuContent
+              className="shadow-light bg-specific-color dropdown-content radius-all-normal w-100 p-3"
+              align="start"
+            >
+              <DropdownMenuGroup>
+                <DropdownMenuLabel className="d-flex justify-content-start">
+                  <div className="d-flex align-items-center cursor-pointer gap-2">
+                    <Avatar className="cursor-pointer">
+                      <AvatarImage
+                        src="/media/images/profile.jpg"
+                        alt="علی رضایی"
+                        className="radius-all-full h-100 w-100"
+                      />
+                    </Avatar>
+                    <div className="d-flex flex-column align-items-start">
+                      <span className="text-color txt-size-normal">علی رضایی</span>
+                      <span className="secondary-text-color txt-size-subtitle">Alirezaei@gmail.com</span>
+                    </div>
+                  </div>
+                </DropdownMenuLabel>
+              </DropdownMenuGroup>
+
+              <DropdownMenuGroup className="d-flex flex-column">
+                <DropdownMenuSeparator className="divider-color" />
+
+                <DropdownMenuItem className="txt-size-small text-color gap-1">
+                  <IconUser size={17} stroke={1.2} />
+                  مشخصات پروفایل
+                </DropdownMenuItem>
+
+                <DropdownMenuItem className="txt-size-small text-color gap-1">
+                  <IconShieldCheck size={17} stroke={1.2} />
+                  احراز هویت
+                </DropdownMenuItem>
+
+                <DropdownMenuItem className="txt-size-small d-flex align-items-center danger-regular-color gap-1">
+                  <IconLogout size={17} stroke={1.2} />
+                  خروج از حساب
+                </DropdownMenuItem>
+              </DropdownMenuGroup>
+            </DropdownMenuContent>
+          </DropdownMenu>
+        </div>
+      )}
     </aside>
   );
 }
