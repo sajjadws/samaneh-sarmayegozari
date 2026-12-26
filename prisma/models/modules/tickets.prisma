@@ -1,0 +1,48 @@
+// model Ticket {
+//   id            String          @id @default(cuid())
+//   subject       String          @unique
+//   status        TicketStatus    @default(new)
+//   userId        String          @unique
+//   user          User            @relation(fields: [userId], references: [id])
+//   createdAt     DateTime        @default(now())
+//   updatedAt     DateTime        @updatedAt
+//   ticketMessages TicketMessage[]
+// }
+
+// model TicketMessage {
+//   id        String   @id @default(cuid())
+//   content   String
+//   userId    String   @unique
+//   user      User     @relation(fields: [userId], references: [id])
+//   ticketId  String   @unique
+//   ticket    Ticket   @relation(fields: [ticketId], references: [id])
+//   createdAt DateTime @default(now())
+//   updatedAt DateTime @updatedAt
+// }
+
+model Ticket {
+  id             String          @id @default(cuid())
+  title          String          @unique
+  status         TicketStatus    @default(new)
+  createdAt      DateTime        @default(now())
+  updatedAt      DateTime        @updatedAt
+  ticketMessages TicketMessage[]
+}
+
+model TicketMessage {
+  id        String   @id @default(cuid())
+  content   String
+  userId    String
+  user      User     @relation(fields: [userId], references: [id])
+  ticketId  String
+  ticket    Ticket   @relation(fields: [ticketId], references: [id])
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+enum TicketStatus {
+  new
+  closed
+  under_review
+  answered
+}
