@@ -31,7 +31,7 @@ export default function ExplorerPage() {
         </Suspense>
       </section>
       <section>
-        <div className="explorer-projects d-grid grid-3 grid-xl-2 grid-md-12 gap-6 px-14 py-20">
+        <div className="explorer-projects d-grid grid-3 grid-xl-2 grid-md-1 gap-6 px-14 py-20">
           <Card className="flex-column radius-all-large shadow-1 gap-4 p-5">
             <CardHeader className="position-relative">
               <Image
