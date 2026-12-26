@@ -61,7 +61,7 @@ export default function Sidebar({ theme, setTheme, ...props }) {
 
   const { asideClassName, titleClassName, linkClassName } = props;
 
-  const items = pathname.split("/")[1] == "user" ? adminNavItems : userNavItems;
+  const items = pathname.split("/")[1] == "admin" ? adminNavItems : userNavItems;
 
   function isActive(href) {
     return isPathActive(pathname, href);
