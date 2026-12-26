@@ -9,6 +9,8 @@ import {
 } from "@/miz/themes/react/progress/progress";
 import { Button } from "@/miz/themes/react/button/button";
 import Image from "next/image";
+import Link from "next/link";
+import { routes } from "@/lib/routes/routes";
 
 export default function ProjectSection() {
   return (
@@ -68,7 +70,7 @@ export default function ProjectSection() {
                 <span className="txt-size-title text-color">24 ماه</span>
               </div>
             </div>
-            <Progress className="d-flex px-1" value={65}>
+            <Progress className="d-flex px-1" value={65} max={100}>
               <ProgressLabel className="txt-wrap-nowrap mie-10 secondary-text-color">
                 درصد پیشرفت سرمایه :
               </ProgressLabel>
@@ -79,10 +81,9 @@ export default function ProjectSection() {
             </Progress>
           </CardContent>
         </div>
-        <Button>
-          <span>مشاهده جزئیات</span>
-          <IconArrowLeft />
-        </Button>
+        <Link href={routes.landing.investments.new("test")} className="w-100">
+          <Button className="w-100">مشارکت در سرمایه گذاری</Button>
+        </Link>
       </Card>
     </section>
   );

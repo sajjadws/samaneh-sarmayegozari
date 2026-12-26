@@ -1,6 +1,5 @@
 import { createColumnHelper } from "@tanstack/react-table";
-import CellActions from "./cellactions";
-import { Badge } from "@/miz/themes/react";
+import CellActions from "./cell-actions";
 
 const columnHelper = createColumnHelper();
 

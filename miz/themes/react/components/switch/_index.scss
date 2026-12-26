@@ -3,6 +3,8 @@
 @use "../../config" as *;
 @use "sass:map";
 
+$switch-transition: get-transition();
+
 // ----------------------------------------
 // Switch
 // ----------------------------------------
@@ -36,9 +38,7 @@ $switch-sizes: (
   cursor: pointer;
   outline: none;
 
-  transition:
-    background-color 180ms ease,
-    box-shadow 180ms ease;
+  transition: $switch-transition;
 
   &[data-checked] {
     background-color: var(--primary);
@@ -104,10 +104,7 @@ $switch-sizes: (
 
   transform: translateY(-50%);
 
-  transition:
-    inset-inline-start 180ms cubic-bezier(0.2, 0.8, 0.2, 1),
-    box-shadow 180ms ease,
-    transform 180ms ease;
+  transition: $switch-transition;
 
   .switch:hover:not([data-disabled]) & {
     box-shadow:

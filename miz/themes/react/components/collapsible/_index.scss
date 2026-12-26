@@ -2,8 +2,7 @@
 @use "../../../../sass/kernel" as *;
 @use "../../config" as *;
 
-$collapsible-transition: 200ms ease;
-$collapsible-icon-size: 16px;
+$collapsible-transition: get-transition();
 
 .collapsible {
   width: 100%;
@@ -12,14 +11,8 @@ $collapsible-icon-size: 16px;
 .collapsible-trigger {
   display: flex;
   align-items: center;
-  justify-content: space-between;
 
-  gap: 8px;
   width: 100%;
-  padding: 12px 0;
-
-  background-color: transparent;
-  border: 0;
 
   cursor: pointer;
   text-align: start;
@@ -30,9 +23,9 @@ $collapsible-icon-size: 16px;
     color $collapsible-transition,
     background-color $collapsible-transition;
 
-  &:hover:not(:disabled) {
-    color: var(--primary);
-  }
+  // &:hover:not(:disabled) {
+  //   color: var(--primary);
+  // }
 
   &:focus-visible {
     outline: none;
@@ -48,16 +41,15 @@ $collapsible-icon-size: 16px;
 
   &[data-panel-open] {
     color: var(--primary);
+    background-color: var(--on-primary);
   }
 
   > svg,
   > i {
     flex-shrink: 0;
-    width: $collapsible-icon-size;
-    height: $collapsible-icon-size;
     pointer-events: none;
 
-    transition: transform $collapsible-transition;
+    transition: $collapsible-transition;
   }
 
   &[data-panel-open] > .collapsible-icon {

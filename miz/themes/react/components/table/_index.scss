@@ -4,6 +4,8 @@
 @use "../../config" as *;
 @use "sass:map";
 
+$table-transition: get-transition();
+
 // ----------------------------------------
 // Table Container
 // ----------------------------------------
@@ -94,7 +96,7 @@
 }
 
 .table-row {
-  transition: background-color 150ms ease;
+  transition: $table-transition; // background-color 150ms ease;
 
   &:hover {
     background-color: color-mix(in srgb, var(--background) 100%, transparent);
@@ -156,6 +158,7 @@
 
 @media (max-width: 640px) {
   .table {
+
     th,
     td {
       padding: 0.75rem;

@@ -4,7 +4,7 @@ import { useState } from "react";
 import DocumentsSteps from "./components/documents-step";
 import MainInfoProject from "./components/main-info-project";
 import PhaseInfo from "./components/phase/phase-info";
-import "@/sass/pages/_create.scss";
+
 import TeameInfo from "./components/teams/teame-info";
 import DocumentsProjects from "./components/documents-project";
 import SuccessProject from "./components/success-project";
@@ -37,7 +37,7 @@ export default function CreateProject() {
 
       {step === 3 && <DocumentsProjects formData={formData} updateField={updateField} setStep={setStep} />}
 
-      {/* {step === 4 && <SuccessProject formData={formData} updateField={updateField} setStep={setStep} />} */}
+      {step === 4 && <SuccessProject formData={formData} updateField={updateField} setStep={setStep} />}
     </div>
   );
 }

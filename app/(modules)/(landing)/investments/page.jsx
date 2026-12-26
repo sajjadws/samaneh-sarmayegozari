@@ -1,11 +1,8 @@
 "use client";
 
-import { useState } from "react";
-import "@/sass/pages/_investments.scss";
-import "@/public/css/miz.min.css";
 import ProjectsFilters from "./components/fillters";
 import { Suspense } from "react";
-import "@/sass/pages/_profille.scss";
+
 import {
   Badge,
   Button,
@@ -21,10 +18,12 @@ import {
 } from "@/miz/themes/react";
 import Image from "next/image";
 import { IconArrowLeft, IconTarget, IconUsersGroup } from "@tabler/icons-react";
+import Link from "next/link";
+import { routes } from "@/lib/routes/routes";
 
 export default function ExplorerPage() {
   return (
-    <main className="explorer-page d-flex flex-column">
+    <>
       <section className="explorer-banner h-50vh position-relative align-items-center d-flex flex-column justify-content-end w-100 px-0">
         <h1 className="on-primary-color font-weight-bold txt-size-extra-title">فرصت هایی بینظیر برای سرمایه گذاری</h1>
         <Suspense>
@@ -32,7 +31,7 @@ export default function ExplorerPage() {
         </Suspense>
       </section>
       <section>
-        <div className="explorer-projects d-grid grid-3 grid-xl-2 grid-md-12 gap-6 px-14 py-20">
+        <div className="explorer-projects d-grid grid-3 grid-xl-2 grid-md-1 gap-6 px-14 py-20">
           <Card className="flex-column radius-all-large shadow-1 gap-4 p-5">
             <CardHeader className="position-relative">
               <Image
@@ -49,7 +48,9 @@ export default function ExplorerPage() {
             </CardHeader>
             <CardContent className="d-flex flex-column gap-4">
               <div className="d-flex flex-column gap-2">
-                <CardTitle className="txt-size-high-title title-text-color">عنوان طرح</CardTitle>
+                <Link href={routes.landing.investments.details("test")}>
+                  <CardTitle className="txt-size-high-title title-text-color">عنوان طرح</CardTitle>
+                </Link>
                 <CardDescription className="txt-size-normal secondary-text-color font-weight-medium">
                   لورم ایپسوم متن ساختگی با تولید سادگی نامفهوم از صنعت چاپ .لورم ایپسوم متن ساختگی با تولید سادگی
                   نامفهوم از صنعت چاپ
@@ -81,16 +82,18 @@ export default function ExplorerPage() {
                   <span className="txt-size-subtitle text-color">سرمایه گذار</span>
                 </div>
               </div>
-              <Progress className="d-flex gap-2 px-1" value={65}>
+              <Progress className="d-flex gap-2 px-1" value={65} max={100}>
                 <ProgressTrack>
                   <ProgressIndicator />
                 </ProgressTrack>
                 <ProgressValue className="text-color txt-size-normal font-weight-medium" />
               </Progress>
-              <Button>
-                <span>مشاهده جزئیات</span>
-                <IconArrowLeft />
-              </Button>
+              <Link href={routes.landing.investments.details("test")} className="w-100">
+                <Button className="w-100">
+                  <span>مشاهده جزئیات</span>
+                  <IconArrowLeft />
+                </Button>
+              </Link>
             </CardContent>
           </Card>
           <Card className="flex-column radius-all-large shadow-1 gap-4 p-5">
@@ -109,7 +112,9 @@ export default function ExplorerPage() {
             </CardHeader>
             <CardContent className="d-flex flex-column gap-4">
               <div className="d-flex flex-column gap-2">
-                <CardTitle className="txt-size-high-title title-text-color">عنوان طرح</CardTitle>
+                <Link href={routes.landing.investments.details("test")}>
+                  <CardTitle className="txt-size-high-title title-text-color">عنوان طرح</CardTitle>
+                </Link>
                 <CardDescription className="txt-size-normal secondary-text-color font-weight-medium">
                   لورم ایپسوم متن ساختگی با تولید سادگی نامفهوم از صنعت چاپ .لورم ایپسوم متن ساختگی با تولید سادگی
                   نامفهوم از صنعت چاپ
@@ -141,16 +146,18 @@ export default function ExplorerPage() {
                   <span className="txt-size-subtitle text-color">سرمایه گذار</span>
                 </div>
               </div>
-              <Progress className="d-flex gap-2 px-1" value={65}>
+              <Progress className="d-flex gap-2 px-1" value={65} max={100}>
                 <ProgressTrack>
                   <ProgressIndicator />
                 </ProgressTrack>
                 <ProgressValue className="text-color txt-size-normal font-weight-medium" />
               </Progress>
-              <Button>
-                <span>مشاهده جزئیات</span>
-                <IconArrowLeft />
-              </Button>
+              <Link href={routes.landing.investments.details("test")} className="w-100">
+                <Button className="w-100">
+                  <span>مشاهده جزئیات</span>
+                  <IconArrowLeft />
+                </Button>
+              </Link>
             </CardContent>
           </Card>
           <Card className="flex-column radius-all-large shadow-1 gap-4 p-5">
@@ -169,7 +176,9 @@ export default function ExplorerPage() {
             </CardHeader>
             <CardContent className="d-flex flex-column gap-4">
               <div className="d-flex flex-column gap-2">
-                <CardTitle className="txt-size-high-title title-text-color">عنوان طرح</CardTitle>
+                <Link href={routes.landing.investments.details("test")}>
+                  <CardTitle className="txt-size-high-title title-text-color">عنوان طرح</CardTitle>
+                </Link>
                 <CardDescription className="txt-size-normal secondary-text-color font-weight-medium">
                   لورم ایپسوم متن ساختگی با تولید سادگی نامفهوم از صنعت چاپ .لورم ایپسوم متن ساختگی با تولید سادگی
                   نامفهوم از صنعت چاپ
@@ -201,16 +210,18 @@ export default function ExplorerPage() {
                   <span className="txt-size-subtitle text-color">سرمایه گذار</span>
                 </div>
               </div>
-              <Progress className="d-flex gap-2 px-1" value={65}>
+              <Progress className="d-flex gap-2 px-1" value={65} max={100}>
                 <ProgressTrack>
                   <ProgressIndicator />
                 </ProgressTrack>
                 <ProgressValue className="text-color txt-size-normal font-weight-medium" />
               </Progress>
-              <Button>
-                <span>مشاهده جزئیات</span>
-                <IconArrowLeft />
-              </Button>
+              <Link href={routes.landing.investments.details("test")} className="w-100">
+                <Button className="w-100">
+                  <span>مشاهده جزئیات</span>
+                  <IconArrowLeft />
+                </Button>
+              </Link>
             </CardContent>
           </Card>
           <Card className="flex-column radius-all-large shadow-1 gap-4 p-5">
@@ -229,7 +240,9 @@ export default function ExplorerPage() {
             </CardHeader>
             <CardContent className="d-flex flex-column gap-4">
               <div className="d-flex flex-column gap-2">
-                <CardTitle className="txt-size-high-title title-text-color">عنوان طرح</CardTitle>
+                <Link href={routes.landing.investments.details("test")}>
+                  <CardTitle className="txt-size-high-title title-text-color">عنوان طرح</CardTitle>
+                </Link>
                 <CardDescription className="txt-size-normal secondary-text-color font-weight-medium">
                   لورم ایپسوم متن ساختگی با تولید سادگی نامفهوم از صنعت چاپ .لورم ایپسوم متن ساختگی با تولید سادگی
                   نامفهوم از صنعت چاپ
@@ -261,20 +274,22 @@ export default function ExplorerPage() {
                   <span className="txt-size-subtitle text-color">سرمایه گذار</span>
                 </div>
               </div>
-              <Progress className="d-flex gap-2 px-1" value={65}>
+              <Progress className="d-flex gap-2 px-1" value={65} max={100}>
                 <ProgressTrack>
                   <ProgressIndicator />
                 </ProgressTrack>
                 <ProgressValue className="text-color txt-size-normal font-weight-medium" />
               </Progress>
-              <Button>
-                <span>مشاهده جزئیات</span>
-                <IconArrowLeft />
-              </Button>
+              <Link href={routes.landing.investments.details("test")} className="w-100">
+                <Button className="w-100">
+                  <span>مشاهده جزئیات</span>
+                  <IconArrowLeft />
+                </Button>
+              </Link>
             </CardContent>
           </Card>
         </div>
       </section>
-    </main>
+    </>
   );
 }

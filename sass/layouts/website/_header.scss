@@ -1,0 +1,64 @@
+@use "../../_variables" as *;
+.header .container {
+  box-shadow: 0px 4px 16px 0px color-mix(in srgb, var(--shadow) 10%, transparent 100%);
+}
+
+.header {
+  transition: $transition; // 400ms linear 200ms;
+
+  .container {
+    transition: $transition; // 400ms linear 200ms;
+  }
+
+  &.sticking {
+    padding: 0;
+
+    & .container {
+      border-start-start-radius: 0;
+      border-start-end-radius: 0;
+    }
+  }
+
+  .theme {
+    width: 32px;
+    height: 32px;
+    border: 1px solid var(--secondary);
+    background-color: #ffffff;
+  }
+
+  .theme-icon {
+    width: 22px;
+    height: 22px;
+  }
+
+  .sidebar {
+    transition: $transition; // 300ms linear;
+
+    &.open {
+      transform: translateX(0%);
+    }
+
+    &.close {
+      transform: translateX(100%);
+    }
+  }
+
+  .link-item {
+    transition: $transition; // 300ms linear;
+
+    &:hover {
+      color: var(--secondary);
+    }
+  }
+
+  .sidebar-backdrop {
+    background-color: black;
+    pointer-events: none;
+    transition: $transition; // 300ms linear;
+
+    &.show {
+      opacity: 0.4;
+      pointer-events: all;
+    }
+  }
+}

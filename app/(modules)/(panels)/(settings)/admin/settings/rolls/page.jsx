@@ -26,17 +26,25 @@ const testData = [
 export default function RollsManagementPage() {
   return (
     <>
-      <PageHeader className="mb-8" title="مدیریت نقش‌ها و سطح دسترسی" description="تنظیم دسترسی‌های هر نقش به بخش‌های مختلف سامانه" />
-      <Suspense>
-        <DataTable
-          className="bg-card-color radius-all-small shadow-light"
-          data={testData}
-          columns={columns}
-          showRowNumber={false}
-          showPerPage={false}
-          showSearchBox={false}
-        />
-      </Suspense>
+      <PageHeader
+        className="mb-8"
+        title="مدیریت نقش‌ها و سطح دسترسی"
+        description="تنظیم دسترسی‌های هر نقش به بخش‌های مختلف سامانه"
+      />
+      <div className="bg-card-color radius-all-small shadow-light p-5">
+        <p className="txt-size-mid-title font-weight-semi-bold">نقش‌های سامانه</p>
+        <Suspense>
+          <DataTable
+            className="p-0"
+            data={testData}
+            columns={columns}
+            showRowNumber={false}
+            showPerPage={false}
+            showSearchBox={false}
+            showPagination={false}
+          />
+        </Suspense>
+      </div>
     </>
   );
 }

@@ -22,36 +22,28 @@ import {
   DropdownMenuContent,
   DropdownMenuSeparator,
 } from "@/miz/themes/react/dropdown-menu/dropdown-menu";
-import Image from "next/image";
 
-import "./header.scss";
 import { cn } from "cn";
 import { Button } from "@/miz/themes/react";
 import Link from "next/link";
+import { routes } from "@/lib/routes/routes";
+import { usePathname } from "next/navigation";
 
-export default function Header({ role, theme, setTheme }) {
-  const [isDark, setIsDark] = useState(false);
-
+export default function Header({ theme, setTheme }) {
+  const isDark = theme === "dark";
   function handelThemeWebSite(event) {
     setTheme(event.target.checked ? "light" : "dark");
-    setIsDark((prev) => !prev);
   }
 
   useEffect(() => {
     document.documentElement.classList.toggle("dark", theme === "dark");
   }, [theme]);
 
+  const pathname = usePathname();
+
   return (
-    <header className="header bg-menu-color d-flex justify-content-space-between align-items-center w-100 px-8">
-      <div className="d-flex cursor-pointer gap-11">
-        <Image
-          src={isDark ? "/media/images/Logo-dark.png" : "/media/images/Logo.png"}
-          alt="Logo"
-          width={155}
-          height={27}
-        />
-      </div>
-      <div className="d-flex align-items-center gap-6">
+    <header className="header z-index-10 bg-menu-color justify-content-end align-items-center position-sticky bw-1 border-color bb-style-solid w-100 px-8 py-4">
+      <div className="d-flex align-items-center justify-content-end gap-6">
         <input
           type="checkbox"
           checked={theme == "light" ? true : false}
@@ -59,19 +51,19 @@ export default function Header({ role, theme, setTheme }) {
           id="theme"
           hidden
         />
-        <label htmlFor="theme">
-          <div className="theme d-flex justify-content-center align-items-center radius-all-full">
-            <div className="theme-icon bg-secondary-color radius-all-full d-flex justify-content-center align-items-center cursor-pointer">
-              {isDark ? <IconMoon color="white" size={20} /> : <IconSun size={20} color="white" />}
+        <label htmlFor="theme" className="bw-1 border-style-solid border-secondary-color radius-all-full">
+          <div className="theme d-flex justify-content-center align-items-center radius-all-full bw-1 border-style-solid border-transparent-color radius-all-full p-1">
+            <div className="theme-icon bg-secondary-color radius-all-full d-flex justify-content-center align-items-center bw-1 border-style-solid border-secondary-color cursor-pointer">
+              {isDark ? <IconMoon color="white" size={15} /> : <IconSun size={15} color="white" />}
             </div>
           </div>
         </label>
-        <div className="position-relative d-flex align-items-center cursor-pointer">
+        <div className="position-relative d-flex align-items-center cursor-pointer p-2">
           {/* {isDark ? <IconBell color="white" size={30} stroke={1.2} /> : <IconBell size={30} stroke={1.2} />} */}
           <DropdownMenu key="notifications">
             <DropdownMenuTrigger
               nativeButton={false}
-              render={isDark ? <IconBell color="white" size={30} stroke={1.2} /> : <IconBell size={30} stroke={1.2} />}
+              render={isDark ? <IconBell color="white" size={20} stroke={1.2} /> : <IconBell size={20} stroke={1.2} />}
             />
             <DropdownMenuContent
               className="d-flex flex-column bg-color dropdown-content-notification radius-all-normal w-100 gap-2 px-5 py-3"
@@ -127,7 +119,13 @@ export default function Header({ role, theme, setTheme }) {
               </DropdownMenuGroup>
               <DropdownMenuGroup>
                 <DropdownMenuItem className="flex-column px-0">
-                  <Link href="admin/notifications">
+                  <Link
+                    href={
+                      pathname.split("/")[1] == "admin"
+                        ? routes.panels.admin.notifications
+                        : routes.panels.user.notifications
+                    }
+                  >
                     <Button className="w-100" variant="outline">
                       <span>مشاهده همه اعلان ها</span>
                       <IconArrowLeft />
@@ -137,18 +135,14 @@ export default function Header({ role, theme, setTheme }) {
               </DropdownMenuGroup>
             </DropdownMenuContent>
           </DropdownMenu>
-          <span className="badge bg-danger-regular-color on-primary-color aspect-ratio-1x1 radius-all-full d-flex justify-content-center align-items-center txt-size-small white-color position-absolute inset-start-0 top-0 h-50">
+          <span className="badge bg-danger-regular-color on-primary-color aspect-ratio-1x1 radius-all-full d-flex justify-content-center align-items-center txt-size-small white-color position-absolute inset-start-0 top-0 h-46">
             3
           </span>
         </div>
         <DropdownMenu>
           <DropdownMenuTrigger
             render={
-              <button className="d-flex align-items-center bg-menu-color cursor-pointer gap-2">
-                <div className="d-flex flex-column align-items-end">
-                  <span className="text-color txt-size-normal">مدیر سیستم</span>
-                  <span className="secondary-text-color txt-size-subtitle">مدیر کل</span>
-                </div>
+              <button className="d-flex align-items-center bg-transparent-color cursor-pointer gap-2">
                 <div className="d-flex align-items-center avatar flex-wrap gap-6">
                   <Avatar>
                     <AvatarImage

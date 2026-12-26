@@ -1,0 +1,156 @@
+@use "../../../../sass/config/_typography" as *;
+@use "../../../../sass/kernel" as *;
+@use "../../config" as *;
+
+// Accordion
+
+.accordion {
+  display: flex;
+  flex-direction: column;
+
+  width: 100%;
+}
+
+// Accordion Item
+
+.accordion-item {
+  width: 100%;
+  overflow: hidden;
+
+  border: 1px solid var(--border);
+  border-radius: 10px;
+
+  background-color: var(--card);
+
+  &:not(:last-child) {
+    margin-bottom: 8px;
+  }
+
+  &[data-open] {
+    box-shadow:
+      0px 1px 2px 0px color-mix(in srgb, var(--shadow) 30%, transparent),
+      0px 1px 3px 1px color-mix(in srgb, var(--shadow) 15%, transparent);
+  }
+}
+
+// Accordion Header
+
+.accordion-header {
+  display: flex;
+  width: 100%;
+  margin: 0;
+}
+
+// Accordion Trigger
+
+.accordion-trigger {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+
+  width: 100%;
+  min-height: 52px;
+  padding: 14px 16px;
+
+  border: 0;
+  outline: none;
+
+  color: var(--title-text);
+  background-color: transparent;
+
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.6;
+
+  text-align: start;
+  cursor: pointer;
+
+  transition:
+    background-color 180ms ease,
+    color 180ms ease;
+
+  &:hover {
+    color: var(--text-hover);
+    background-color: var(--hover);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: -3px;
+  }
+
+  &:disabled {
+    color: var(--disabled-regular);
+    cursor: not-allowed;
+  }
+
+  &[data-panel-open] {
+    color: var(--primary);
+  }
+}
+
+// Accordion Icon
+
+.accordion-icon {
+  flex-shrink: 0;
+
+  color: var(--icon);
+
+  transition: transform 200ms ease;
+
+  [data-panel-open] & {
+    transform: rotate(180deg);
+  }
+}
+
+// Accordion Content
+
+.accordion-content {
+  height: var(--accordion-panel-height);
+  overflow: hidden;
+
+  color: var(--text);
+  font-size: 13px;
+  line-height: 1.9;
+
+  &[data-starting-style],
+  &[data-ending-style] {
+    height: 0;
+  }
+
+  transition: height 250ms ease;
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+  }
+}
+
+// Accordion Content Inner
+
+.accordion-content-inner {
+  padding: 0 16px 16px;
+
+  color: var(--secondary-text);
+}
+
+// Disabled
+
+.accordion-item:has(.accordion-trigger:disabled) {
+  opacity: 0.65;
+}
+
+// Responsive
+
+@media (max-width: get-break-point-value("md")) {
+  .accordion-trigger {
+    min-height: 48px;
+    padding: 12px;
+    font-size: 13px;
+  }
+
+  .accordion-content-inner {
+    padding: 0 12px 12px;
+  }
+}

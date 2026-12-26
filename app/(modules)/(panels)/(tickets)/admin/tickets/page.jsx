@@ -80,27 +80,6 @@ const testData = [
 
 const selectors = [
   {
-    title: "زمان درخواست",
-    queryTitle: "request-time",
-    options: [
-      {
-        title: "امروز",
-        value: "today",
-      },
-      {
-        title: "3 روز اخیر",
-        value: "3daya-ago",
-      },
-      {
-        title: "7 روز اخیر",
-        value: "7day-ago",
-      },
-    ],
-  },
-];
-
-const selectors = [
-  {
     title: "وضعیت",
     queryTitle: " status",
     options: [
@@ -135,7 +114,6 @@ export default function TicketsManagementPage() {
           columns={columns}
           selectors={selectors}
           showRowNumber={false}
-          selectors={selectors}
         />
       </Suspense>
     </>

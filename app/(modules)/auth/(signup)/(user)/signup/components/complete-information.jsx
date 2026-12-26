@@ -13,6 +13,8 @@ import {
 } from "@/miz/themes/react/input-group/input-group";
 import { IconUser, IconUserCircle, IconListCheck, IconDeviceMobile, IconLock } from "@tabler/icons-react";
 import SubmitButton from "@/miz/themes/react/submit-button/submit-button.jsx";
+import { routes } from "@/lib/routes/routes.js";
+import Link from "next/link.js";
 
 export default function CompleteInformation() {
   const form = useForm({
@@ -45,7 +47,7 @@ export default function CompleteInformation() {
     >
       <div className="d-flex flex-column align-items-center justify-content-center gap-2">
         <h1 className="txt-size-big-title primary-color font-weight-bold txt-wrap-nowrap">تکمیل اطلاعات حساب</h1>
-        <p className="txt-size-normal text-color font-weight-medium secondary-text-color">
+        <p className="txt-size-normal secondary-text-color font-weight-medium">
           اطلاعات خود را برای ساخت حساب کاربری وارد کنید.
         </p>
       </div>
@@ -160,7 +162,9 @@ export default function CompleteInformation() {
             </Field>
           )}
         />
-        <SubmitButton title="ایجاد حساب" className="txt-size-normal py-5" />
+        <Link href={routes.auth.user.login}>
+          <SubmitButton title="ایجاد حساب" className="txt-size-normal py-5" />
+        </Link>
       </FieldGroup>
     </form>
   );

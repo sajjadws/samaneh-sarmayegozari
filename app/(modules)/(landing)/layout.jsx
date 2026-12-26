@@ -10,8 +10,8 @@ export default function HomeLayout({ children }) {
   return (
     <>
       <Header theme={theme} setTheme={setTheme} />
-        <main className="d-block">{children}</main>
-      <Footer />
+      <main className="d-block">{children}</main>
+      <Footer theme={theme} setTheme={setTheme} />
     </>
   );
 }

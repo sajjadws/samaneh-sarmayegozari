@@ -1,11 +1,13 @@
 "use client";
 
+import { routes } from "@/lib/routes/routes";
 import { Button, Field, FieldError, FieldLabel, Input } from "@/miz/themes/react";
 import { IconWallet } from "@tabler/icons-react";
 import Image from "next/image";
+import Link from "next/link";
 import { Controller, useForm } from "react-hook-form";
 
-export default function Participation() {
+export default function Participation({ handelChangeStep }) {
   const form = useForm({
     defaultValues: {
       phoneNumber: "",
@@ -51,7 +53,9 @@ export default function Participation() {
                 <p className="text-color txt-size-mid-title font-weight-bold">30/000/000 تومان</p>
               </div>
             </div>
-            <Button>افزایش موجودی</Button>
+            <Link href={routes.panels.user.wallet.root}>
+              <Button>افزایش موجودی</Button>
+            </Link>
           </div>
           <form className="d-flex flex-column w-100 gap-8">
             <ul className="d-flex flex-column w-100 gap-6">
@@ -108,7 +112,7 @@ export default function Participation() {
                 </div>
               </li>
             </ul>
-            <Button className="w-100">ادامه</Button>
+            <Button onClick={() => handelChangeStep(2)} className="w-100">ادامه</Button>
           </form>
         </div>
       </section>

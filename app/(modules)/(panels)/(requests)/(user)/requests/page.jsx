@@ -6,6 +6,7 @@ import { Suspense } from "react";
 import { columns } from "./components/columns";
 import { IconBrowserShare, IconWallet } from "@tabler/icons-react";
 import WalletActionCard from "./components/wallet-action-card";
+import { routes } from "@/lib/routes/routes";
 
 const testData = [
   {
@@ -31,19 +32,16 @@ const testData = [
 export default function UserRequestsPage() {
   return (
     <>
-      <PageHeader
-        title="درخواست‌های من"
-        description="مدیریت و پیگیری درخواست‌های مالی خود"
-        className="mb-8"
-      />
-      <div className="d-flex flex-md-column align-items-strech gap-4 mb-8">
+      <PageHeader title="درخواست‌های من" description="مدیریت و پیگیری درخواست‌های مالی خود" className="mb-8" />
+      <div className="d-flex flex-md-column align-items-strech mb-8 gap-4">
         <WalletActionCard
-          title="افزودن کیف پول"
-          description="کیف پول جدید اضافه کنید"
+          title="افزایش موجودی"
+          description="افزایش موجودی کیف پول از طریق کارت به کارت"
           icon={IconWallet}
           iconClassName="radius-all-normal bg-success-light-color success-regular-color p-2"
           arrowClassName=""
-          href="/wallet/deposit"
+          className="primary-border-right shadow-1 bg-specific-color d-flex align-items-center justify-content-space-between radius-all-small primary-border-right w-100 px-6"
+          href={routes.panels.user.wallet.deposit}
         />
         <WalletActionCard
           title="برداشت موجودی"
@@ -51,7 +49,8 @@ export default function UserRequestsPage() {
           icon={IconBrowserShare}
           iconClassName="radius-all-normal bg-warning-light-color warning-regular-color p-2"
           arrowClassName=""
-          href="/wallet/withdraw"
+          className="secondary-border-right shadow-1 bg-specific-color d-flex align-items-center justify-content-space-between radius-all-small w-100 px-6"
+          href={routes.panels.user.wallet.withdraw}
         />
       </div>
       <Suspense>

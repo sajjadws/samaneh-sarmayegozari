@@ -108,7 +108,7 @@ export default function FormCreateStaff() {
               <FieldLabel>انتخاب نقش</FieldLabel>
 
               <Select name={field.name} value={field.value} onValueChange={field.onChange}>
-                <SelectTrigger id="form-rhf-select-role" className="select w-100">
+                <SelectTrigger id="form-rhf-select-role" className="select h-100 w-100">
                   <SelectValue placeholder="انتخاب نقش" />
                 </SelectTrigger>
 

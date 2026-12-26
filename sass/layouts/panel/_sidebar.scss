@@ -1,0 +1,175 @@
+@use "../../_variables" as *;
+@use "../../../miz/sass/global-functions/_break-point" as *;
+
+main:has(aside.sidebar) {
+  min-height: calc(100vh - 80px);
+}
+
+.main-background {
+  background-image: radial-gradient(ellipse at top right, var(--primary-light) 30%, transparent 50%);
+  width: 100%;
+  height: 100%;
+  position: fixed;
+  z-index: -1;
+}
+
+aside.sidebar {
+  width: min-content;
+  transition: $transition; // width 300ms linear;
+  flex-shrink: 0;
+
+  @media screen and (max-width: get-break-point-value("md")) {
+    &.opening {
+      // width: 50%;
+      position: absolute;
+      z-index: 10;
+      padding: 0.75rem 2rem;
+      transition: $transition; // all 300ms linear;
+    }
+
+    transition: $transition; // all 300ms linear;
+  }
+
+  @media screen and (max-width: get-break-point-value("sm")) {
+    &.opening {
+      // width: 70%;
+      position: absolute;
+      z-index: 10;
+      padding: 0.75rem 2rem;
+    }
+  }
+}
+
+.wrapper-iconlayoutsideber {
+  box-shadow:
+    0px 1px 3px 0px #c9c8c8,
+    3px 0px 0px 0px var(--success-regular);
+  transform: translateX(-50%);
+  top: 80px;
+}
+
+aside.sidebar>[class*="icon-menu"] {
+  width: fit-content;
+  transition: $transition; // all 300ms linear;
+}
+
+aside.sidebar.close {
+  width: 80px;
+  transform: all 700ms linear forwards;
+}
+
+aside.sidebar.close .wrapper-logo {
+  padding: 1.25rem 0.25rem 0.75rem 0.25rem;
+}
+
+aside.sidebar.close .link-item {
+  justify-content: center;
+}
+
+aside.sidebar.close:not(.align-items-lg-center)>[class*="icon-menu"] {
+  transform: translateX(-40%);
+}
+
+aside.sidebar .title {
+  opacity: 1;
+  white-space: nowrap;
+  animation: FadeOut 300ms linear forwards;
+  // overflow: hidden;
+  // text-overflow: ellipsis;
+}
+
+aside.sidebar.close .title {
+  animation: FadeOut 10ms linear forwards;
+}
+
+aside.sidebar.opening .title {
+  animation: FadeIn 300ms linear forwards;
+}
+
+aside.sidebar .link-item {
+  transition: $transition; // 300ms linear all;
+}
+
+aside.sidebar .link-item i[class*="arrow"] {
+  transition: $transition; // 300ms linear all;
+}
+
+aside.sidebar .link-item[data-panel-open] svg[class*="left"],
+aside.sidebar .link-item[data-panel-open] i[class*="left"] {
+  transform: rotateZ(-90deg);
+}
+
+aside.sidebar .avatar {
+  width: 40px;
+  height: 40px;
+}
+
+.scrollbar-width-none {
+  scrollbar-width: none;
+}
+
+.section-layout {
+  flex-grow: 1;
+  flex: 1;
+}
+
+// .profile-card-info.closed .profile-card-details {
+//   animation: FadeOut 10ms linear forwards;
+// }
+
+aside.sidebar.close .profile-card-info {
+  opacity: 0;
+  visibility: hidden;
+}
+
+aside.sidebar.close .profile-card-info {
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 100ms ease-in,
+    visibility 100ms ease-in;
+  animation: FadeOut 10ms linear forwards;
+}
+
+aside.sidebar.opening .profile-card-info {
+  opacity: 1;
+  visibility: visible;
+  transition:
+    opacity 250ms ease-out 100ms,
+    visibility 0s linear 100ms;
+  animation: FadeIn 300ms linear forwards;
+}
+
+aside.sidebar.close .avatar {
+  width: 30px;
+  height: 30px;
+}
+
+aside.sidebar .dropdown-menu-item {
+  gap: 1px !important;
+  min-height: 20px !important;
+}
+
+aside.sidebar .dropdown-menu-content {
+  background-color: var(--card) !important;
+}
+
+@keyframes FadeIn {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes FadeOut {
+  from {
+    opacity: 1;
+  }
+
+  to {
+    opacity: 0;
+  }
+}

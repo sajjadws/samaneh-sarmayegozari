@@ -4,7 +4,7 @@
 @use "../../config" as *;
 @use "sass:map";
 
-$btn-transition: 150ms ease;
+$btn-transition: get-transition();
 $btn-icon-size: 16px;
 
 $btn-varient: (
@@ -16,7 +16,7 @@ $btn-varient: (
     border-color-hover: var(--primary),
   ),
   outline: (
-    background: var(--button-text),
+    background: var(--primary-light),
     color: var(--button),
     border-color: var(--button),
     background-hover: var(--button),
@@ -201,5 +201,13 @@ $btn-sizes: (
     @each $property, $value in $properties {
       #{$property}: #{$value};
     }
+  }
+}
+
+@media (max-width: 460px) {
+  .btn {
+    font-size: 10px;
+    padding-block: 0.5rem;
+    padding-inline: 0.65rem;
   }
 }

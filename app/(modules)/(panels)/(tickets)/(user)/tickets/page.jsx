@@ -7,9 +7,11 @@ import { columns } from "./components/columns";
 import Link from "next/link";
 import { Button } from "@/miz/themes/react";
 import { IconPlus } from "@tabler/icons-react";
+import { routes } from "@/lib/routes/routes";
 
 const testData = [
   {
+    id: "TK-004",
     firstName: "TK-001",
     lastName: "مشکل در ورود عملیات واریز وجه",
     age: "علی رضایی",
@@ -17,6 +19,7 @@ const testData = [
     progress: 916,
   },
   {
+    id: "TK-005",
     firstName: "TK-002",
     lastName: "پیگیری وضعیت سرمایه گذاری",
     age: "اسما مهدوی",
@@ -24,6 +27,7 @@ const testData = [
     progress: 988,
   },
   {
+    id: "TK-006",
     firstName: "Hugo",
     lastName: "Rossi",
     age: "101",
@@ -31,6 +35,7 @@ const testData = [
     progress: 854,
   },
   {
+    id: "TK-034",
     firstName: "Sofia",
     lastName: "Rossi",
     age: "10",
@@ -50,7 +55,7 @@ export default function Tickets() {
       <div className="bg-card-color radius-all-small shadow-light d-flex flex-column">
         <div className="d-flex justify-content-space-between align-items-center px-5 pt-5">
           <h2 className="txt-size-mid-title title-text-color font-weight-bold">تیکت‌های شما</h2>
-          <Link href="/tickets/create">
+          <Link href={routes.panels.user.tickets.create}>
             <Button>
               <IconPlus />
               تیکت جدید

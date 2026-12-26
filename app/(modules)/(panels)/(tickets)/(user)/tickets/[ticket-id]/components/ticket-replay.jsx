@@ -45,7 +45,7 @@ export default function TicketReplay() {
           )}
         />
 
-        <Button type="submit" className="radius-all-normal bg-success-light-color" size="icon-xs" variant="sendMassage">
+        <Button type="submit" size="icon-xs" variant="success">
           <IconSend size={18} />
         </Button>
       </form>
