@@ -13,7 +13,7 @@ import {
 } from "@/miz/themes/react/input-group/input-group";
 import { IconLock, IconUser } from "@tabler/icons-react";
 import SubmitButton from "@/miz/themes/react/submit-button/submit-button";
-import { signUp } from "@/lib/auth/client-session";
+import { signIn } from "@/lib/auth/client-session";
 
 export default function LoginCard() {
   const form = useForm({
@@ -32,21 +32,29 @@ export default function LoginCard() {
   } = form;
 
   async function onSubmit(values) {
-    const res = await signUp.email({
-      name: "ادمین سایت",
-      email: "ma@gmail.com",
-      password: "12345678",
-      phoneNumber: "09012345678",
-      // callbackURL:'/'
-    });
+    const res = await signIn.username(values);
 
-    console.log("res", res);
+    if (res?.data) {
+      toast.add({
+        title: "خوش آمدید!",
+      });
+    } else if (res?.error) {
+      const { status } = res?.error;
 
-    // if (res?.ok) {
-    //   toast.add({
-    //     title: res?.message,
-    //   });
-    // }
+      if (status === 401) {
+        toast.add({
+          title: "نام کاربری یا رمز عبور اشتباه می‌باشد.",
+        });
+      } else {
+        toast.add({
+          title: "مشکلی پیش آمده است.لطفا مجددا تلاش فرمایید.",
+        });
+      }
+    } else {
+      toast.add({
+        title: "مشکلی پیش آمده است.لطفا مجددا تلاش فرمایید.",
+      });
+    }
   }
 
   return (

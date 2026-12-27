@@ -13,6 +13,9 @@ if (!databaseUrl) {
 
 const adapter = new PrismaPg({
   connectionString: databaseUrl,
+  max: 10,
+  connectionTimeoutMillis: 10000,
+  idleTimeoutMillis: 30000,
 });
 
 export const prismadb = globalForPrisma.prismadb ?? new PrismaClient({ adapter });
