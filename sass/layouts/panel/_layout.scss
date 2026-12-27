@@ -1,6 +1,6 @@
 @use "../../_variables" as *;
 
-body:has(.panel-page) {
+.panel-page {
   display: grid;
   grid-template-columns: auto minmax(0, 1fr);
   grid-template-rows: auto minmax(0, 1fr);
@@ -13,19 +13,19 @@ body:has(.panel-page) {
   overflow: hidden;
 }
 
-body:has(.panel-page) .header {
+.panel-page .header {
   grid-area: header;
   min-width: 0;
 }
 
-body:has(.panel-page) .main {
+.panel-page .main {
   grid-area: main;
   min-width: 0;
   min-height: 0;
   overflow-y: auto;
 }
 
-body:has(.panel-page) aside.sidebar {
+.panel-page aside.sidebar {
   grid-area: sidebar;
   min-height: 0;
   z-index: 10001;
@@ -37,7 +37,7 @@ aside.sidebar.close .wrapper-sidebar-avatar svg {
 
 /* Responsive */
 @media screen and (max-width: 1024px) {
-  body:has(.panel-page) {
+  .panel-page {
     grid-template-columns: 10px minmax(0, 1fr);
     grid-template-rows: auto minmax(0, 1fr);
 
@@ -48,7 +48,7 @@ aside.sidebar.close .wrapper-sidebar-avatar svg {
     transition: $transition; // grid-template-columns 300ms ease;
   }
 
-  body:has(.panel-page).open aside.sidebar {
+  .panel-page.open aside.sidebar {
     width: 230px;
   }
 
@@ -78,13 +78,13 @@ aside.sidebar.close .wrapper-sidebar-avatar svg {
     padding: 0.5rem;
   }
 
-  body:has(.panel-page) .header {
+  .panel-page .header {
     grid-area: header;
     width: 100%;
     min-width: 0;
   }
 
-  body:has(.panel-page) .main {
+  .panel-page .main {
     grid-area: main;
     width: 100%;
     min-width: 0;
@@ -92,7 +92,7 @@ aside.sidebar.close .wrapper-sidebar-avatar svg {
 }
 
 @media screen and (max-width: 767px) {
-  body:has(.panel-page) {
+  .panel-page {
     grid-template-columns: 10px minmax(0, 1fr);
     grid-template-rows: auto minmax(0, 1fr);
 
@@ -101,7 +101,7 @@ aside.sidebar.close .wrapper-sidebar-avatar svg {
       "sidebar main";
   }
 
-  body:has(.panel-page) aside.sidebar {
+  .panel-page aside.sidebar {
     position: relative !important;
     grid-area: sidebar;
 
@@ -114,19 +114,19 @@ aside.sidebar.close .wrapper-sidebar-avatar svg {
     transition: $transition; // transform 300ms ease;
   }
 
-  body:has(.panel-page) aside.sidebar.close {
+  .panel-page aside.sidebar.close {
     width: 0 !important;
     min-width: 0;
     padding: 0.5rem;
   }
 
-  body:has(.panel-page) .header {
+  .panel-page .header {
     grid-area: header;
     width: 100%;
     min-width: 0;
   }
 
-  body:has(.panel-page) .main {
+  .panel-page .main {
     grid-area: main;
     width: 100%;
     min-width: 0;

@@ -1,6 +1,6 @@
 import Image from "next/image";
-import LoginCard from "./components/login-card";
 import BackHelper from "@/components/handle-back";
+import LoginCard from "./components/login-card";
 
 export default function UserLogin() {
   return (

@@ -13,6 +13,7 @@ import {
 } from "@/miz/themes/react/input-group/input-group";
 import { IconLock, IconUser } from "@tabler/icons-react";
 import SubmitButton from "@/miz/themes/react/submit-button/submit-button";
+import { signIn } from "@/lib/auth/client-session";
 
 export default function LoginCard() {
   const form = useForm({
@@ -27,17 +28,33 @@ export default function LoginCard() {
   const {
     handleSubmit,
     control,
-    formState: { isLoading },
+    formState: { isSubmitting },
   } = form;
 
   async function onSubmit(values) {
-    // const res = await sendVerifyCode(values);
+    const res = await signIn.username(values);
 
-    // if (res?.ok) {
-    //   toast.add({
-    //     title: res?.message,
-    //   });
-    // }
+    if (res?.data) {
+      toast.add({
+        title: "خوش آمدید!",
+      });
+    } else if (res?.error) {
+      const { status } = res?.error;
+
+      if (status === 401) {
+        toast.add({
+          title: "نام کاربری یا رمز عبور اشتباه می‌باشد.",
+        });
+      } else {
+        toast.add({
+          title: "مشکلی پیش آمده است.لطفا مجددا تلاش فرمایید.",
+        });
+      }
+    } else {
+      toast.add({
+        title: "مشکلی پیش آمده است.لطفا مجددا تلاش فرمایید.",
+      });
+    }
   }
 
   return (
@@ -98,7 +115,7 @@ export default function LoginCard() {
             </Field>
           )}
         />
-        <SubmitButton loading={isLoading}>ورود</SubmitButton>
+        <SubmitButton loading={isSubmitting}>ورود</SubmitButton>
       </FieldGroup>
     </form>
   );

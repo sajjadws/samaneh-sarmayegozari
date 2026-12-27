@@ -1,11 +1,10 @@
 import MainLayout from "@/components/layouts/main-layout";
-import { Toaster } from "@/miz/themes/react";
+import { AuthProvider } from "@/providers/auth-provider";
 
 export default function HomeLayout({ children }) {
   return (
-    <MainLayout>
-      {children}
-      <Toaster axis="z"/>
-    </MainLayout>
+    <AuthProvider>
+      <MainLayout>{children}</MainLayout>
+    </AuthProvider>
   );
 }

@@ -1,3 +1,5 @@
+"use server";
+
 import { prismadb } from "@/prisma/prismadb";
 
 export const getAllData = async (options = {}) => {
