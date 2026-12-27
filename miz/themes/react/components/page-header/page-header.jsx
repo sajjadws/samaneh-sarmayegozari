@@ -4,6 +4,7 @@ import { IconArrowLeft } from "@tabler/icons-react";
 import { useRouter } from "next/navigation";
 import { Button } from "@/miz/themes/react";
 import { cn } from "cn";
+import BackHelper from "@/components/handle-back";
 
 export function PageHeader({ className, title, description, showBackLink = true }) {
   const router = useRouter();
@@ -11,7 +12,7 @@ export function PageHeader({ className, title, description, showBackLink = true 
   return (
     <div
       className={cn(
-        "d-flex justify-content-space-between align-items-end align-items-md-center flex-row mb-8",
+        "d-flex justify-content-space-between align-items-end align-items-md-center mb-8 flex-row",
         className,
       )}
     >

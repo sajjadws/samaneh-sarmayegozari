@@ -1,3 +1,5 @@
+"use client";
+
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Controller, useForm } from "react-hook-form";
 import { Field, FieldError, FieldGroup } from "@/miz/themes/react/field/field";
@@ -96,9 +98,7 @@ export default function LoginCard() {
             </Field>
           )}
         />
-        <SubmitButton loading={isLoading} type="submit" className="txt-size-normal py-4">
-          ورود
-        </SubmitButton>
+        <SubmitButton loading={isLoading}>ورود</SubmitButton>
       </FieldGroup>
     </form>
   );
