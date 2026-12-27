@@ -76,9 +76,11 @@ export const DataTable = ({
 
   const allRows = table.getRowModel().rows;
 
-  const paginatedRows = useMemo(() => allRows.slice((page - 1) * perPage, page * perPage), [allRows, page, perPage]);
+  // const paginatedRows = useMemo(() => allRows.slice((page - 1) * perPage, page * perPage), [allRows, page, perPage]);
+  const paginatedRows = allRows;
 
-  const totalCount = useMemo(() => allRows.length, [allRows.length]);
+  // const totalCount = useMemo(() => allRows.length, [allRows.length]);
+  const totalCount = data.length;
 
   const getRowId = useCallback((row) => row?.original?.[rowIdAccessor] ?? row?.id, [rowIdAccessor]);
 
@@ -157,8 +159,7 @@ export const DataTable = ({
             {paginatedRows.map((row, idx) => {
               const rid = rowId ? row.original[rowId] : getRowId(row);
               return (
-                <TableRow key={rid} data-state={row.getIsSelected() && "selected"}>
-                  {showRowNumber !== false && (
+                <TableRow key={rid} data-state={row.getIsSelected() && "selected"}>                  {showRowNumber !== false && (
                     <TableCell>
                       <RowNumber number={idx} />
                     </TableCell>

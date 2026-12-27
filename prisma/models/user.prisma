@@ -18,6 +18,8 @@ model User {
   assignedPermissions UserPermission[] @relation("assignedPermissions")
   createdAt           DateTime         @default(now())
   updatedAt           DateTime         @updatedAt
+
+  logs Log[]
 }
 
 model UserInformation {
