@@ -4,7 +4,7 @@ model User {
   image               String?
   email               String?          @unique
   emailVerified       Boolean          @default(false)
-  phoneNumber         String          @unique
+  phoneNumber         String           @unique
   phoneNumberVerified Boolean          @default(false)
   username            String?          @unique
   displayUsername     String?

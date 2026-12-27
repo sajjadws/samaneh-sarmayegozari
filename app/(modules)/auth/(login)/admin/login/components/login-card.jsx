@@ -36,7 +36,7 @@ export default function LoginCard() {
       name: "ادمین سایت",
       email: "ma@gmail.com",
       password: "12345678",
-      phoneNumber: "09112345678",
+      phoneNumber: "09012345678",
       // callbackURL:'/'
     });
 
