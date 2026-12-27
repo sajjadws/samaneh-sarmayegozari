@@ -3,8 +3,6 @@ import { PageHeader } from "@/miz/themes/react/page-header/page-header";
 import { Suspense } from "react";
 import { columns } from "./components/columns";
 import { getAllData } from "./actions/crud";
-import { createLog } from "@/lib/actions/helps/create-log";
-
 
 export default async function LogsManagementPage({ searchParams }) {
   const { page, perPage, search = "", role } = await searchParams;
