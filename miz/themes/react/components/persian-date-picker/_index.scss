@@ -1,3 +1,4 @@
+@use "../../config/_component" as *;
 @use "sass:map";
 
 // Dimensions
@@ -51,7 +52,8 @@ $dp-shadow:
     font-size: 0.875rem;
     font-weight: 400;
 
-    color: var(--text);
+    color: var(--text-fields);
+    background-color: var(--fields);
 
     border: 1px solid var(--border);
     border-radius: 8px;

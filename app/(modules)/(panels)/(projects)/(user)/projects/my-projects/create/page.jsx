@@ -15,7 +15,7 @@ export default function CreateProject() {
   const [formData, setFormData] = useState({
     title: "",
     description: "",
-    durationDate: "",
+    duration: "",
   });
 
   const updateField = (data) => {

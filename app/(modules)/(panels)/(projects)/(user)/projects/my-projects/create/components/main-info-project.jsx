@@ -2,25 +2,38 @@
 
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Controller, useForm } from "react-hook-form";
-import { MainInfoSchema } from "../validations/main-info-schema";
+import { mainInfoSchema } from "../validations/main-info-schema";
 
-import { Separator, Field, FieldError, FieldGroup, FieldLabel, Input, Button } from "@/miz/themes/react";
+import { Separator, Field, FieldError, FieldGroup, FieldLabel, Input, Button, PersianDatePicker } from "@/miz/themes/react";
 import { IconArrowLeft } from "@tabler/icons-react";
+import { createProjectBasicInformation } from "../actions/create-project";
 
 export default function MainInfoProject({ formData, updateField, setStep }) {
-  const { control, handleSubmit } = useForm({
-    resolver: zodResolver(MainInfoSchema),
+  const {
+    control,
+    handleSubmit,
+    formState: { errors },
+  } = useForm({
+    resolver: zodResolver(mainInfoSchema),
     defaultValues: {
-      title: formData?.title || "پنل",
-      description: formData?.description || " هزینه و نتتذعغ",
-      durationDate: formData?.durationDate || "12",
+      title: formData?.title || "",
+      description: formData?.description || "",
+      startDate: formData?.startDate || "",
+      endDate: formData?.endDate || "",
     },
     mode: "onChange",
   });
 
-  const onSubmit = (values) => {
+  const onSubmit = async (values) => {
     updateField(values);
     setStep(1);
+    const res = await createProjectBasicInformation(values);
+    console.log(res);
+    if (res?.ok) {
+      toast.add({
+        title: res?.message,
+      });
+    }
   };
 
   const onError = (errors) => {
@@ -77,8 +90,8 @@ export default function MainInfoProject({ formData, updateField, setStep }) {
           )}
         />
 
-        <Controller
-          name="durationDate"
+        {/* <Controller
+          name="duration"
           control={control}
           render={({ field, fieldState }) => (
             <FieldGroup>
@@ -91,7 +104,35 @@ export default function MainInfoProject({ formData, updateField, setStep }) {
               </Field>
             </FieldGroup>
           )}
-        />
+        /> */}
+        <div className="d-flex flex-column gap-1">
+          <div className="d-flex gap-3">
+          <Field className="d-flex flex-column gap-1">
+            <FieldLabel>تاریخ شروع</FieldLabel>
+
+            <Controller
+              name="startDate"
+              control={control}
+              render={({ field }) => <PersianDatePicker value={field.value} onChange={field.onChange} />}
+            />
+
+            {errors.startDate && <FieldError className="danger-regular-color">{errors.startDate.message}</FieldError>}
+          </Field>
+
+          <Field className="d-flex flex-column gap-1">
+            <FieldLabel>تاریخ پایان</FieldLabel>
+
+            <Controller
+              name="endDate"
+              control={control}
+              render={({ field }) => <PersianDatePicker value={field.value} onChange={field.onChange} />}
+            />
+
+            {errors.endDate && <FieldError className="danger-regular-color">{errors.endDate.message}</FieldError>}
+          </Field>
+        </div>
+        <p className="text-color">test</p>
+        </div>
 
         <div className="d-flex justify-content-end">
           <Button type="submit">
