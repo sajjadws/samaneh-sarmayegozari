@@ -13,6 +13,7 @@ import {
 } from "@/miz/themes/react/input-group/input-group";
 import { IconLock, IconUser } from "@tabler/icons-react";
 import SubmitButton from "@/miz/themes/react/submit-button/submit-button";
+import { signUp } from "@/lib/auth/client-session";
 
 export default function LoginCard() {
   const form = useForm({
@@ -27,11 +28,19 @@ export default function LoginCard() {
   const {
     handleSubmit,
     control,
-    formState: { isLoading },
+    formState: { isSubmitting },
   } = form;
 
   async function onSubmit(values) {
-    // const res = await sendVerifyCode(values);
+    const res = await signUp.email({
+      name: "ادمین سایت",
+      email: "ma@gmail.com",
+      password: "12345678",
+      phoneNumber: "09112345678",
+      // callbackURL:'/'
+    });
+
+    console.log("res", res);
 
     // if (res?.ok) {
     //   toast.add({
@@ -98,7 +107,7 @@ export default function LoginCard() {
             </Field>
           )}
         />
-        <SubmitButton loading={isLoading}>ورود</SubmitButton>
+        <SubmitButton loading={isSubmitting}>ورود</SubmitButton>
       </FieldGroup>
     </form>
   );

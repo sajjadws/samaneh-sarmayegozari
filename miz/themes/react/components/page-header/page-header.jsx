@@ -4,7 +4,6 @@ import { IconArrowLeft } from "@tabler/icons-react";
 import { useRouter } from "next/navigation";
 import { Button } from "@/miz/themes/react";
 import { cn } from "cn";
-import BackHelper from "@/components/handle-back";
 
 export function PageHeader({ className, title, description, showBackLink = true }) {
   const router = useRouter();
