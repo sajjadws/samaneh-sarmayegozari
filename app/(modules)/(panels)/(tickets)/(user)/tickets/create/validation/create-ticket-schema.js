@@ -8,7 +8,7 @@ export const CreateTicketSchema = z.object({
     .min(3, "عنوان تیکت باید حداقل ۳ کاراکتر باشد")
     .max(100, "عنوان تیکت نباید بیشتر از ۱۰۰ کاراکتر باشد"),
 
-  description: z
+  content: z
     .string()
     .trim()
     .min(1, "وارد کردن توضیحات الزامی است")

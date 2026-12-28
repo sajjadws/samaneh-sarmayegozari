@@ -23,7 +23,7 @@ export default function CreateTickets(isLoading) {
     resolver: zodResolver(CreateTicketSchema),
     defaultValues: {
       title: "",
-      description: "",
+      content: "",
     },
     mode: "onChange",
   });
@@ -76,7 +76,7 @@ export default function CreateTickets(isLoading) {
             )}
           />
           <Controller
-            name="description"
+            name="content"
             control={form.control}
             render={({ field, fieldState }) => (
               <Field className="w-100">

@@ -13,7 +13,7 @@ export const createItem = async (data, userId) => {
 
         ticketMessages: {
           create: {
-            content: data.description,
+            content: data.content,
             type: "question",
           },
         },
@@ -29,11 +29,11 @@ export const createItem = async (data, userId) => {
       message: "تیکت با موفقیت ثبت شد",
     };
   } catch (error) {
-    console.error("Create Ticket Error:", error);
+    console.error("CREATE TICKET ERROR:", error);
 
     return {
       success: false,
-      message: "خطا در ایجاد تیکت",
+      message: error.message,
     };
   }
 };
