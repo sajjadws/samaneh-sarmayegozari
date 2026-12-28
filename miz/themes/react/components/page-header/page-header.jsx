@@ -11,7 +11,7 @@ export function PageHeader({ className, title, description, showBackLink = true 
   return (
     <div
       className={cn(
-        "d-flex justify-content-space-between align-items-end align-items-md-center flex-row mb-8",
+        "d-flex justify-content-space-between align-items-end align-items-md-center mb-8 flex-row",
         className,
       )}
     >

@@ -8,6 +8,7 @@ import PasswordRecovery from "./components/password-recovery";
 import NumberVerification from "./components/number-verification";
 import NewPassword from "./components/new-password";
 import SuccessChangePassword from "./components/success-change-pasword";
+import BackHelper from "@/components/handle-back";
 
 export default function UserForgotPassword() {
   const router = useRouter();
@@ -33,13 +34,7 @@ export default function UserForgotPassword() {
           </div>
         </div>
         <div className="block">
-          <div
-            className="return-link d-flex align-items-center primary-color position-absolute cursor-pointer gap-1"
-            onClick={() => router.back()}
-          >
-            <span className="txt-size-normal primary-color user-select-none">بازگشت</span>
-            <IconArrowLeft />
-          </div>
+          <BackHelper />
           <Image
             className="h-100vh d-md-none w-100 object-cover"
             src={isDark ? "/media/images/sarmayeh-dark.jpg" : "/media/images/sarmayeh.png"}

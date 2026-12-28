@@ -1,0 +1,125 @@
+require("dotenv").config();
+const { auth } = require("../lib/auth/auth");
+const { prismadb } = require("./prismadb");
+
+const PERMISSIONS = [
+  { perm: "users.read", title: "مشاهده کاربران" },
+  { perm: "users.create", title: "ایجاد کاربر" },
+  { perm: "users.update", title: "ویرایش کاربر" },
+  { perm: "users.delete", title: "حذف کاربر" },
+
+  { perm: "projects.read", title: "مشاهده پروژه‌ها" },
+  { perm: "projects.create", title: "ایجاد پروژه" },
+  { perm: "projects.update", title: "ویرایش پروژه" },
+  { perm: "projects.delete", title: "حذف پروژه" },
+
+  { perm: "roles.read", title: "مشاهده نقش‌ها" },
+  { perm: "roles.create", title: "ایجاد نقش" },
+  { perm: "roles.update", title: "ویرایش نقش" },
+  { perm: "roles.delete", title: "حذف نقش" },
+  { perm: "roles.assign", title: "اختصاص نقش به کاربر" },
+
+  { perm: "permissions.read", title: "مشاهده دسترسی‌ها" },
+  { perm: "permissions.create", title: "ایجاد دسترسی" },
+  { perm: "permissions.update", title: "ویرایش دسترسی" },
+  { perm: "permissions.delete", title: "حذف دسترسی" },
+
+  { perm: "test.read", title: "مشاهده تست‌ها" },
+  { perm: "test.create", title: "ایجاد تست" },
+  { perm: "test.update", title: "ویرایش تست" },
+  { perm: "test.delete", title: "حذف تست" },
+];
+
+async function main() {
+  console.log("Starting database seed...");
+
+  for (const permission of PERMISSIONS) {
+    await prismadb.permission.upsert({
+      where: { perm: permission.perm },
+      update: { title: permission.title },
+      create: permission,
+    });
+  }
+
+  console.log("Permissions created");
+
+  const allPermissions = await prismadb.permission.findMany({
+    select: { id: true },
+  });
+
+  const adminRole = await prismadb.role.upsert({
+    where: { perm: "ADMIN" },
+    update: { title: "ادمین" },
+    create: {
+      perm: "ADMIN",
+      title: "ادمین",
+      description: "دسترسی کامل به تمامی محتوای سایت",
+    },
+  });
+
+  const userRole = await prismadb.role.upsert({
+    where: { perm: "USER" },
+    update: { title: "کاربر" },
+    create: {
+      perm: "USER",
+      title: "کاربر",
+      description: "کاربر سایت",
+    },
+  });
+
+  await prismadb.rolePermission.createMany({
+    data: allPermissions.map((permission) => ({
+      roleId: adminRole.id,
+      permissionId: permission.id,
+    })),
+    skipDuplicates: true,
+  });
+
+  console.log("ADMIN role created and permissions assigned");
+
+  let admin = await prismadb.user.findUnique({
+    where: { phoneNumber: "09012345678" },
+  });
+
+  if (!admin) {
+    const result = await auth.api.signUpEmail({
+      body: {
+        name: "ادمین سایت",
+        email: "admin@gmail.com",
+        username: "admin",
+        password: "admin123",
+        phoneNumber: "09012345678",
+      },
+    });
+
+    admin = await prismadb.user.findUnique({
+      where: { id: result.user.id },
+    });
+
+    admin = await prismadb.user.update({
+      where: { id: admin.id },
+      data: {
+        phoneNumber: "09012345678",
+        roleId: adminRole.id,
+      },
+    });
+  } else {
+    await prismadb.user.update({
+      where: { id: admin.id },
+      data: { roleId: adminRole.id },
+    });
+  }
+
+  console.log("ADMIN user created/updated");
+
+  console.log("Database seeding completed");
+}
+
+main()
+  .catch((error) => {
+    console.error("Seed failed:", error);
+    process.exitCode = 1;
+  })
+  .finally(async () => {
+    await prismadb.$disconnect();
+  });

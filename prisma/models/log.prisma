@@ -1,0 +1,20 @@
+model Log {
+  id          String   @id @default(cuid())
+  description String
+  type        LogType
+  userId      String
+  user        User     @relation(fields: [userId], references: [id])
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+enum LogType {
+  update_permission
+  create
+  update
+  delete
+}
+
+// model AddToUser {
+//   logs Log[]
+// }
