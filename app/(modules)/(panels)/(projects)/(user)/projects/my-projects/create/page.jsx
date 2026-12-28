@@ -10,12 +10,15 @@ import DocumentsProjects from "./components/documents-project";
 import SuccessProject from "./components/success-project";
 
 export default function CreateProject() {
-  const [step, setStep] = useState(0);
+  const [step, setStep] = useState(1);
+
+  const [projectId, setProjectId] = useState("cmy6z3g39000l08u8j10cghci");
 
   const [formData, setFormData] = useState({
     title: "",
     description: "",
-    duration: "",
+    startDate: "",
+    endDate: "",
   });
 
   const updateField = (data) => {
@@ -29,9 +32,9 @@ export default function CreateProject() {
     <div className="d-flex flex-column gap-8">
       <DocumentsSteps currentStep={step} />
 
-      {step === 0 && <MainInfoProject formData={formData} updateField={updateField} setStep={setStep} />}
+      {step === 0 && <MainInfoProject projectId={projectId} setProjectId={setProjectId} formData={formData} updateField={updateField} setStep={setStep} />}
 
-      {step === 1 && <PhaseInfo setStep={setStep} />}
+      {step === 1 && <PhaseInfo projectId={projectId} setStep={setStep} />}
 
       {step === 2 && <TeameInfo formData={formData} updateField={updateField} setStep={setStep} />}
 

@@ -1,3 +1,4 @@
+@use "../../../../sass/kernel/kernel-functions/_break-point" as *;
 @use "../../../../sass/config/_typography" as *;
 @use "../../../../sass/kernel" as *;
 @use "../../config" as *;
@@ -8,7 +9,7 @@ $toast-transition: get-transition();
 .toast-viewport {
   position: fixed;
   z-index: 1000;
-  inset-inline-end: 1rem;
+  inset-inline-start: 1rem;
   inset-block-end: 1rem;
 
   width: min(24rem, calc(100vw - 2rem));
@@ -328,7 +329,7 @@ $toast-transition: get-transition();
   border-radius: 0.375rem;
 
   background-color: transparent;
-  color: var(--text-secondary);
+  color: var(--secondary-text);
 
   cursor: pointer;
 
@@ -340,7 +341,7 @@ $toast-transition: get-transition();
   }
 
   &:hover {
-    background-color: var(--secondary);
+    background-color: var(--disabled-light);
     color: var(--text);
   }
 
@@ -351,7 +352,7 @@ $toast-transition: get-transition();
 }
 
 // Responsive
-@media (max-width: 480px) {
+@media (max-width: get-break-point-value("sm")) {
   .toast-viewport {
     inset-inline: 0.75rem;
     inset-block-end: 0.75rem;

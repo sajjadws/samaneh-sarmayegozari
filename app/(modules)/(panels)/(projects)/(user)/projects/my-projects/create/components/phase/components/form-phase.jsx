@@ -18,13 +18,13 @@ export default function FormPhase({ initialData, onSave, onCancel }) {
     mode: "onChange",
 
     defaultValues: {
-      title: initialData?.title ?? "",
-      description: initialData?.description ?? "",
-      startDate: initialData?.startDate ?? "",
-      endDate: initialData?.endDate ?? "",
-      targetAmount: initialData?.targetAmount ?? "",
-      expectedRevenue: initialData?.expectedRevenue ?? "",
-      expectedProfit: initialData?.expectedProfit ?? "",
+      title: initialData?.title ?? "123",
+      description: initialData?.description ?? "1234567890",
+      startDate: initialData?.startDate ?? "1405/01/01",
+      endDate: initialData?.endDate ?? "1405/01/02",
+      targetAmount: initialData?.targetAmount ?? "5000",
+      projectedRevenue: initialData?.projectedRevenue ?? "10000",
+      projectedProfit: initialData?.projectedProfit ?? "1000",
     },
   });
 
@@ -93,17 +93,17 @@ export default function FormPhase({ initialData, onSave, onCancel }) {
 
             <Field className="d-flex flex-column gap-1">
               <FieldLabel>درآمد پیش‌بینی شده (تومان)</FieldLabel>
-              <Input type="number" {...register("expectedRevenue")} />
-              {errors.expectedRevenue && (
-                <FieldError className="danger-regular-color">{errors.expectedRevenue.message}</FieldError>
+              <Input type="number" {...register("projectedRevenue")} />
+              {errors.projectedRevenue && (
+                <FieldError className="danger-regular-color">{errors.projectedRevenue.message}</FieldError>
               )}
             </Field>
 
             <Field className="d-flex flex-column gap-1">
               <FieldLabel>سود پیش‌بینی شده (تومان)</FieldLabel>
-              <Input type="number" {...register("expectedProfit")} />
-              {errors.expectedProfit && (
-                <FieldError className="danger-regular-color">{errors.expectedProfit.message}</FieldError>
+              <Input type="number" {...register("projectedProfit")} />
+              {errors.projectedProfit && (
+                <FieldError className="danger-regular-color">{errors.projectedProfit.message}</FieldError>
               )}
             </Field>
 

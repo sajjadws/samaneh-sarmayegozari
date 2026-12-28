@@ -137,7 +137,7 @@ export default function Sidebar({ theme, setTheme, ...props }) {
   return (
     <aside
       className={cn(
-        "sidebar position-relative z-index-1 position-sticky flex-column align-items-md-center bg-menu-color bw-1 border-color bl-style-solid gap-3 p-4",
+        "sidebar position-relative z-index-10 position-sticky flex-column align-items-md-center bg-menu-color bw-1 border-color bl-style-solid gap-3 p-4",
         asideClassName,
         isClosed && "close",
         isOpening && "opening",

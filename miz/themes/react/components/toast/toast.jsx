@@ -130,7 +130,7 @@ function ToastList({ axis = "y" }) {
   ));
 }
 
-function Toaster({ children, axis = "y", className, ...props }) {
+function Toaster({ children, axis = "z", className, ...props }) {
   return (
     <ToastProvider toastManager={toastManager} {...props}>
       {children}

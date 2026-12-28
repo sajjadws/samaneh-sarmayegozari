@@ -28,7 +28,6 @@
 .panel-page aside.sidebar {
   grid-area: sidebar;
   min-height: 0;
-  z-index: 10001;
 }
 
 aside.sidebar.close .wrapper-sidebar-avatar svg {
@@ -142,7 +141,7 @@ aside.sidebar.close .wrapper-sidebar-avatar svg {
 
   .wrapper-iconlayoutsideber {
     transform: translateX(-80%);
-    z-index: 10001;
+    z-index: 12;
   }
 
   aside.sidebar.close .link-item svg,

@@ -6,32 +6,31 @@ import CellActions from "./cell-actions";
 const columnHelper = createColumnHelper();
 
 export const columns = columnHelper.columns([
-  columnHelper.accessor("firstName", {
-    header: "ردیف",
-  }),
-  columnHelper.accessor((row) => row.lastName, {
-    id: "lastName",
+  // columnHelper.accessor("firstName", {
+  //   header: "ردیف",
+  // }),
+  columnHelper.accessor("title", {
     header: "عنوان فاز",
   }),
-  columnHelper.accessor((row) => row.lastName, {
+  columnHelper.accessor("description", {
     header: "توضیحات",
   }),
-  columnHelper.accessor((row) => row.lastName, {
+  columnHelper.accessor("startDate", {
     header: "تاریخ شروع",
   }),
-  columnHelper.accessor((row) => row.lastName, {
+  columnHelper.accessor("endDate", {
     header: "تاریخ پایان",
   }),
-  columnHelper.accessor((row) => row.lastName, {
+  columnHelper.accessor("targetAmount", {
     header: "مبلغ هدف",
   }),
-  columnHelper.accessor((row) => row.lastName, {
-    header: "مبلغ‌مورد‌نیاز",
-  }),
-  columnHelper.accessor((row) => row.lastName, {
+  columnHelper.accessor("projectedRevenue", {
     header: "درآمد پیش بینی شده",
   }),
-  columnHelper.accessor("progress", {
+  columnHelper.accessor("projectedProfit", {
+    header: "درآمد پیش بینی شده",
+  }),
+  columnHelper.accessor("display", {
     header: "عملیات",
     cell: (cellData) => <CellActions cellData={cellData} />,
   }),

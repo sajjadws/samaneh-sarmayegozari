@@ -1,6 +1,5 @@
 model Session {
   id        String   @id
-  user      User     @relation(fields: [userId], references: [id])
   userId    String
   token     String   @unique
   expiresAt DateTime
@@ -8,6 +7,7 @@ model Session {
   userAgent String?
   createdAt DateTime
   updatedAt DateTime
+  user      User     @relation(fields: [userId], references: [id])
 
   @@index([userId])
 }
@@ -15,7 +15,6 @@ model Session {
 model Account {
   id                    String    @id
   userId                String
-  user                  User      @relation(fields: [userId], references: [id])
   accountId             String
   providerId            String
   accessToken           String?
@@ -27,6 +26,7 @@ model Account {
   password              String?
   createdAt             DateTime
   updatedAt             DateTime
+  user                  User      @relation(fields: [userId], references: [id])
 
   @@index([userId])
 }

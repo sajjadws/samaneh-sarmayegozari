@@ -45,6 +45,7 @@ export const DataTable = ({
   showPerPage = true,
   showRowNumber = true,
   rowIdAccessor = "id",
+  rowNumberTitle,
   emptyState,
   rowId,
   className,
@@ -145,7 +146,7 @@ export const DataTable = ({
           <TableHeader>
             {table.getHeaderGroups().map((hg) => (
               <TableRow key={hg.id} className={cn("primary-color")}>
-                {showRowNumber !== false && <TableHead>#</TableHead>}
+                {showRowNumber !== false && <TableHead>{rowNumberTitle ?? "#"}</TableHead>}
                 {hg.headers.map((header) => (
                   <TableHead key={header.id}>
                     {header.isPlaceholder ? null : flexRender(header.column.columnDef.header, header.getContext())}

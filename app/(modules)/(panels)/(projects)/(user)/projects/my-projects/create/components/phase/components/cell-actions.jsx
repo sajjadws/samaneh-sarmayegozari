@@ -11,10 +11,10 @@ export default function CellActions() {
   return (
     <>
       <div className="d-flex align-items-center gap-1">
-        <Button variant="danger" size="icon-sm" onClick={() => setDoOpen(true)}>
+        <Button variant="success" size="icon-sm" onClick={() => setDoOpen(true)}>
           <IconEdit />
         </Button>
-        <Button variant="success" size="icon-sm" onClick={() => setIsOpen(true)}>
+        <Button variant="danger" size="icon-sm" onClick={() => setIsOpen(true)}>
           <IconTrash />
         </Button>
       </div>
@@ -28,6 +28,7 @@ export default function CellActions() {
         <FormPhase />
       </Modal>
 
+      {/* <DeleteModal title=" این مورد" deleteFunction={} isOpen={isOpen} onClose={() => setIsOpen(false)} /> */}
       <DeleteModal title=" این مورد" isOpen={isOpen} onClose={() => setIsOpen(false)} />
     </>
   );

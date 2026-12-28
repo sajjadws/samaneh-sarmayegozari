@@ -4,20 +4,19 @@ model Project {
   description       String
   rejectDescription String?
   step              ProjectStep        @default(BASIC_INFORMATION)
-  fundedAmount      Int?               @default(0) // مبلغ تأمین‌شده
-  targetAmount      Int?               @default(0) // مبلغ هدف تأمین سرمایه
-  projectedRevenue  Int?               @default(0) // درآمد پیش‌بینی‌شده
-  projectedProfit   Int?               @default(0) // سود پیش‌بینی‌شده
+  fundedAmount      Int?               @default(0)
+  targetAmount      Int?               @default(0)
+  projectedRevenue  Int?               @default(0)
+  projectedProfit   Int?               @default(0)
   publicationStatus PublicationStatus? @default(PENDING)
   status            ProjectStatus?     @default(DRAFT)
   startDate         DateTime?          @db.Date
   endDate           DateTime?          @db.Date
-  // financial
   createdAt         DateTime           @default(now())
   updatedAt         DateTime           @updatedAt
   phases            Phase[]
-  team              Team[]
   docs              ProjectDoc[]
+  team              Team[]
 }
 
 model Team {
@@ -27,28 +26,26 @@ model Team {
   expertise                 String
   descriptionResponsibility String
   projectId                 String
-  project                   Project  @relation(fields: [projectId], references: [id])
   userId                    String
-  user                      User     @relation(fields: [userId], references: [id])
   createdAt                 DateTime @default(now())
   updatedAt                 DateTime @updatedAt
+  project                   Project  @relation(fields: [projectId], references: [id])
+  user                      User     @relation(fields: [userId], references: [id])
 }
 
 model Phase {
-  id                 String    @id @default(cuid())
-  title              String
-  description        String
-  fundedAmount       String
-  targetAmount       String
-  progressPercentage Int
-  projectedRevenue   String
-  projectedProfit    String
-  startDate          DateTime? @db.Date
-  endDate            DateTime? @db.Date
-  createdAt          DateTime  @default(now())
-  updatedAt          DateTime  @updatedAt
-  projectId          String
-  project            Project   @relation(fields: [projectId], references: [id])
+  id               String    @id @default(cuid())
+  title            String
+  description      String
+  targetAmount     Int?      @default(0)
+  projectedRevenue Int?      @default(0)
+  projectedProfit  Int?      @default(0)
+  startDate        DateTime? @db.Date
+  endDate          DateTime? @db.Date
+  createdAt        DateTime  @default(now())
+  updatedAt        DateTime  @updatedAt
+  projectId        String
+  project          Project   @relation(fields: [projectId], references: [id])
 }
 
 model ProjectDoc {
@@ -72,21 +69,21 @@ enum ProjectDocType {
 }
 
 enum ProjectStep {
-  BASIC_INFORMATION // اطلاعات اصلی طرح
-  TECHNICAL_INFORMATION // اطلاعات فنی
-  IMPLEMENTATION_TEAM // تیم مجری
-  DOCUMENTS_AND_IMAGES // اسناد و تصاویر
+  BASIC_INFORMATION
+  TECHNICAL_INFORMATION
+  IMPLEMENTATION_TEAM
+  DOCUMENTS_AND_IMAGES
 }
 
 enum PublicationStatus {
-  APPROVED // تایید شده
-  REJECTED // رد شده
-  PENDING // در انتظار بررسی
+  APPROVED
+  REJECTED
+  PENDING
 }
 
 enum ProjectStatus {
-  DRAFT // پیش نویس
-  IN_PROGRESS // در حال اجرا
-  FUNDRAISING // در حال جذب سرمایه
-  COMPLETED // تمام شده
+  DRAFT
+  IN_PROGRESS
+  FUNDRAISING
+  COMPLETED
 }

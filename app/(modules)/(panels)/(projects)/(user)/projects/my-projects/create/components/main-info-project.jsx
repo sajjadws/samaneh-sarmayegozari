@@ -1,14 +1,83 @@
 "use client";
 
 import { zodResolver } from "@hookform/resolvers/zod";
-import { Controller, useForm } from "react-hook-form";
+import { Controller, useForm, useWatch } from "react-hook-form";
 import { mainInfoSchema } from "../validations/main-info-schema";
-
-import { Separator, Field, FieldError, FieldGroup, FieldLabel, Input, Button, PersianDatePicker } from "@/miz/themes/react";
+import { jalaaliMonthLength, toGregorian } from "jalaali-js";
+import {
+  Separator,
+  Field,
+  FieldError,
+  FieldGroup,
+  FieldLabel,
+  Input,
+  Button,
+  PersianDatePicker,
+  toast,
+} from "@/miz/themes/react";
 import { IconArrowLeft } from "@tabler/icons-react";
 import { createProjectBasicInformation } from "../actions/create-project";
 
-export default function MainInfoProject({ formData, updateField, setStep }) {
+const normalizeDate = (value) => {
+  if (!value || typeof value !== "string") return [];
+
+  return value
+    .replace(/[۰-۹]/g, (digit) => "۰۱۲۳۴۵۶۷۸۹".indexOf(digit))
+    .split(/[-/]/)
+    .map(Number);
+};
+
+const getDuration = (startDate, endDate) => {
+  if (!startDate || !endDate) return "";
+
+  const [sy, sm, sd] = normalizeDate(startDate);
+  const [ey, em, ed] = normalizeDate(endDate);
+
+  if (
+    ![sy, sm, sd, ey, em, ed].every(Number.isFinite) ||
+    sm < 1 ||
+    sm > 12 ||
+    em < 1 ||
+    em > 12 ||
+    sd < 1 ||
+    sd > jalaaliMonthLength(sy, sm) ||
+    ed < 1 ||
+    ed > jalaaliMonthLength(ey, em)
+  ) {
+    return "";
+  }
+
+  const startValue = sy * 10000 + sm * 100 + sd;
+  const endValue = ey * 10000 + em * 100 + ed;
+
+  if (endValue <= startValue) return "";
+
+  let years = ey - sy;
+  let months = em - sm;
+  let days = ed - sd;
+
+  if (days < 0) {
+    months--;
+
+    const previousMonth = em === 1 ? 12 : em - 1;
+    const previousYear = em === 1 ? ey - 1 : ey;
+
+    days += jalaaliMonthLength(previousYear, previousMonth);
+  }
+
+  if (months < 0) {
+    years--;
+    months += 12;
+  }
+
+  return (
+    [years > 0 && `${years} سال`, months > 0 && `${months} ماه`, days > 0 && `${days} روز`]
+      .filter(Boolean)
+      .join(" و ") || "کمتر از یک روز"
+  );
+};
+
+export default function MainInfoProject({ setProjectId, projectId, formData, updateField, setStep }) {
   const {
     control,
     handleSubmit,
@@ -16,29 +85,41 @@ export default function MainInfoProject({ formData, updateField, setStep }) {
   } = useForm({
     resolver: zodResolver(mainInfoSchema),
     defaultValues: {
-      title: formData?.title || "",
-      description: formData?.description || "",
-      startDate: formData?.startDate || "",
-      endDate: formData?.endDate || "",
+      title: formData?.title || "123",
+      description: formData?.description || "1234567890",
+      startDate: formData?.startDate || "1405/10/06",
+      endDate: formData?.endDate || "1405/10/07",
     },
     mode: "onChange",
   });
 
   const onSubmit = async (values) => {
+    const res = await createProjectBasicInformation(values, projectId);
+
+    if (!res?.ok) {
+      toast.add({
+        title: res?.message || "خطا در ثبت اطلاعات",
+      });
+      return;
+    }
+
+    setProjectId(res.data.id);
     updateField(values);
     setStep(1);
-    const res = await createProjectBasicInformation(values);
-    console.log(res);
-    if (res?.ok) {
-      toast.add({
-        title: res?.message,
-      });
-    }
+
+    toast.add({
+      title: res.message,
+    });
   };
 
   const onError = (errors) => {
     console.log("Validation Errors:", errors);
   };
+
+  const [startDate, endDate] = useWatch({
+    control,
+    name: ["startDate", "endDate"],
+  });
 
   return (
     <div className="bg-card-color radius-all-normal shadow-light px-6 py-6">
@@ -89,49 +170,35 @@ export default function MainInfoProject({ formData, updateField, setStep }) {
             </FieldGroup>
           )}
         />
-
-        {/* <Controller
-          name="duration"
-          control={control}
-          render={({ field, fieldState }) => (
-            <FieldGroup>
-              <Field className="d-flex flex-column gap-2">
-                <FieldLabel className="txt-size-title text-color">مدت زمان اجرای طرح (ماه)</FieldLabel>
-
-                <Input {...field} type="number" min="1" max="600" placeholder="مثلاً 18" />
-
-                {fieldState.error && <FieldError errors={[fieldState.error]} />}
-              </Field>
-            </FieldGroup>
-          )}
-        /> */}
-        <div className="d-flex flex-column gap-1">
+        <div className="d-flex flex-column gap-3">
           <div className="d-flex gap-3">
-          <Field className="d-flex flex-column gap-1">
-            <FieldLabel>تاریخ شروع</FieldLabel>
+            <Field className="d-flex flex-column gap-1">
+              <FieldLabel>تاریخ شروع</FieldLabel>
 
-            <Controller
-              name="startDate"
-              control={control}
-              render={({ field }) => <PersianDatePicker value={field.value} onChange={field.onChange} />}
-            />
+              <Controller
+                name="startDate"
+                control={control}
+                render={({ field }) => <PersianDatePicker value={field.value} onChange={field.onChange} />}
+              />
 
-            {errors.startDate && <FieldError className="danger-regular-color">{errors.startDate.message}</FieldError>}
-          </Field>
+              {errors.startDate && <FieldError className="danger-regular-color">{errors.startDate.message}</FieldError>}
+            </Field>
 
-          <Field className="d-flex flex-column gap-1">
-            <FieldLabel>تاریخ پایان</FieldLabel>
+            <Field className="d-flex flex-column gap-1">
+              <FieldLabel>تاریخ پایان</FieldLabel>
 
-            <Controller
-              name="endDate"
-              control={control}
-              render={({ field }) => <PersianDatePicker value={field.value} onChange={field.onChange} />}
-            />
+              <Controller
+                name="endDate"
+                control={control}
+                render={({ field }) => <PersianDatePicker value={field.value} onChange={field.onChange} />}
+              />
 
-            {errors.endDate && <FieldError className="danger-regular-color">{errors.endDate.message}</FieldError>}
-          </Field>
-        </div>
-        <p className="text-color">test</p>
+              {errors.endDate && <FieldError className="danger-regular-color">{errors.endDate.message}</FieldError>}
+            </Field>
+          </div>
+          <p className="text-color txt-size-normal">
+            مدت زمان اجرای طرح: {getDuration(startDate, endDate) || "تعیین نشده"}
+          </p>
         </div>
 
         <div className="d-flex justify-content-end">

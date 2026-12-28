@@ -1,31 +1,61 @@
 "use client";
 
-import { Button, DataTable, Separator } from "@/miz/themes/react";
+import { Button, DataTable, Separator, toast } from "@/miz/themes/react";
 import { IconArrowLeft, IconArrowRight, IconPlus } from "@tabler/icons-react";
 import { columns } from "./components/columns";
 import { Modal } from "@/miz/themes/react";
 import FormPhase from "./components/form-phase";
-import { Suspense, useState } from "react";
+import { Suspense, useEffect, useState } from "react";
+import { createPhase } from "./actions/create-phase";
+import { getDataById } from "./actions/crud";
 
-const testData = [
-  {
-    firstName: "TK-001",
-    lastName: "مشکل در ورود عملیات واریز وجه",
-    age: "علی رضایی",
-    status: "1405/01/01",
-    progress: 916,
-  },
-  {
-    firstName: "TK-002",
-    lastName: "پیگیری وضعیت سرمایه گذاری",
-    age: "اسما مهدوی",
-    status: "1405/01/03",
-    progress: 988,
-  },
-];
-
-export default function PhaseInfo({ setStep }) {
+export default function PhaseInfo({ setStep, projectId }) {
   const [isOpen, setIsOpen] = useState(false);
+  const [data, setData] = useState([]);
+
+  const giveData = async () => {
+    const res = await getDataById(projectId);
+
+    setData((prev) => [...prev, res.data]);
+  };
+
+  const handleSave = async (values) => {
+    const res = await createPhase(values, projectId);
+
+    if (res?.ok) {
+      setData((prev) => [...prev, res.data]);
+      setIsOpen(false);
+      toast.add({
+        title: res?.message,
+      });
+    }
+
+    return res;
+  };
+
+  useEffect(() => {
+    if (projectId) {
+      console.log(giveData());
+    }
+  }, [projectId]);
+
+  // const testData = [
+  //   {
+  //     firstName: "TK-001",
+  //     lastName: "مشکل در ورود عملیات واریز وجه",
+  //     age: "علی رضایی",
+  //     status: "1405/01/01",
+  //     progress: 916,
+  //   },
+  //   {
+  //     firstName: "TK-002",
+  //     lastName: "پیگیری وضعیت سرمایه گذاری",
+  //     age: "اسما مهدوی",
+  //     status: "1405/01/03",
+  //     progress: 988,
+  //   },
+  // ];
+
   return (
     <>
       <div className="bg-card-color radius-all-normal shadow-light px-6 py-6">
@@ -47,12 +77,13 @@ export default function PhaseInfo({ setStep }) {
 
           <Suspense>
             <DataTable
-              data={testData}
+              data={data}
               columns={columns}
-              showRowNumber={false}
+              showRowNumber={true}
               showPerPage={false}
               showSearchBox={false}
               showPagination={false}
+              rowNumberTitle={"ردیف"}
             />
           </Suspense>
 
@@ -77,7 +108,7 @@ export default function PhaseInfo({ setStep }) {
         onClose={() => setIsOpen(false)}
         className="radius-all-large bg-color"
       >
-        <FormPhase />
+        <FormPhase onCancel={() => setIsOpen(false)} onSave={handleSave} />
       </Modal>
     </>
   );
