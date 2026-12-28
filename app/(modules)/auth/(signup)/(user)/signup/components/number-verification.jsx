@@ -3,7 +3,7 @@
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Controller, useForm } from "react-hook-form";
 import { Field, FieldError, FieldGroup } from "@/miz/themes/react/field/field";
-import { VerificationSchema } from "../validations/verification-schema";
+import { verificationSchema } from "../validations/verification-schema";
 import {
   InputGroup,
   InputGroupInput,
@@ -11,22 +11,22 @@ import {
   InputGroupText,
 } from "@/miz/themes/react/input-group/input-group";
 import { IconCircleCheck } from "@tabler/icons-react";
-import Link from "next/link";
 import SubmitButton from "@/miz/themes/react/submit-button/submit-button";
 
-export default function NumberVerification({ setStep }) {
+export default function NumberVerification({ setStep, defaultValues }) {
   const form = useForm({
-    resolver: zodResolver(VerificationSchema),
+    resolver: zodResolver(verificationSchema),
     defaultValues: {
       code: "",
     },
     mode: "onChange",
   });
 
-  const onSubmit = (data) => {
-    console.log(data);
+  const onSubmit = (values) => {
     setStep(2);
   };
+
+  const { setValue } = form;
 
   return (
     <form
@@ -37,7 +37,7 @@ export default function NumberVerification({ setStep }) {
       <div className="d-flex flex-column align-items-center justify-content-center gap-2">
         <h1 className="txt-size-big-title primary-color font-weight-bold txt-wrap-nowrap">تایید شماره همراه</h1>
         <p className="txt-size-normal secondary-text-color font-weight-medium">
-          کد تایید به شماره 09123456789 ارسال شد.
+          کد تایید به شماره <span className="primary-color">{defaultValues?.phoneNumber}</span> ارسال شد.
         </p>
       </div>
       <FieldGroup className="d-flex flex-column gap-6">
@@ -63,11 +63,16 @@ export default function NumberVerification({ setStep }) {
             </Field>
           )}
         />
-        <SubmitButton title="تایید" className="txt-size-normal py-5" />
+        <SubmitButton className="txt-size-normal py-5">تایید</SubmitButton>
         <div className="text-center">
-          <span className="txt-size-normal text-color font-weight-medium">کدی دریافت نکرده اید؟</span>
-          <div className="d-inline txt-size-normal secondary-color font-weight-medium">
-            دریافت مجدد کد
+          <div
+            onClick={() => {
+              setStep(0);
+              setValue("code", "");
+            }}
+            className="d-inline txt-size-normal secondary-color font-weight-medium"
+          >
+            ویرایش شماره تماس
           </div>
         </div>
       </FieldGroup>

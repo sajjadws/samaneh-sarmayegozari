@@ -83,6 +83,7 @@ export default function LoginCard() {
               <InputGroup aria-invalid={fieldState.invalid}>
                 <InputGroupInput
                   {...field}
+                  disabled={isSubmitting}
                   type="text"
                   placeholder="نام کاربری"
                   className="font-weight-regular txt-size-subtitle py-4"
@@ -105,6 +106,7 @@ export default function LoginCard() {
               <InputGroup aria-invalid={fieldState.invalid}>
                 <InputGroupInput
                   {...field}
+                  disabled={isSubmitting}
                   type="password"
                   placeholder="رمز عبور"
                   dir="ltr"
