@@ -17,7 +17,7 @@ import { routes } from "@/lib/routes/routes";
 import { sendVerifyCode } from "../actions/sign-up";
 import { toast } from "@/miz/themes/react";
 
-export default function SignUpCard({ setStep, defaultValues, setDefaultValues }) {
+export default function SignUpCard({ handleChangeStep, defaultValues }) {
   const form = useForm({
     resolver: zodResolver(signupSchema),
     defaultValues: {
@@ -38,8 +38,7 @@ export default function SignUpCard({ setStep, defaultValues, setDefaultValues })
     console.log("sending-res", res);
 
     if (res?.ok) {
-      setStep(1);
-      setDefaultValues({ ...defaultValues, ...values });
+      handleChangeStep(1, res?.data);
     } else {
       toast.add({
         title: res?.message,

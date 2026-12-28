@@ -15,7 +15,16 @@ export default function UserSignUp() {
   const [step, setStep] = useState(0);
   const [defaultValues, setDefaultValues] = useState({
     phoneNumber: "",
+    code: "",
   });
+
+  console.log(defaultValues);
+
+  const handleChangeStep = (step = 0, values = {}) => {
+    console.log("values", values);
+    setDefaultValues((prev) => ({ ...prev, ...values }));
+    setStep(step);
+  };
 
   return (
     <div id="user-signup" className="section bg-color p-0">
@@ -26,12 +35,12 @@ export default function UserSignUp() {
               {step === 0 ? (
                 <SignUpCard
                   key={pathname}
-                  setStep={setStep}
+                  handleChangeStep={handleChangeStep}
                   defaultValues={defaultValues}
                   setDefaultValues={setDefaultValues}
                 />
               ) : step === 1 ? (
-                <NumberVerification key={pathname} setStep={setStep} defaultValues={defaultValues} />
+                <NumberVerification key={pathname} handleChangeStep={handleChangeStep} defaultValues={defaultValues} />
               ) : (
                 <CompleteInformation key={pathname} defaultValues={defaultValues} />
               )}

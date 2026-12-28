@@ -32,13 +32,19 @@ export const sendVerifyCode = async (values) => {
       };
     }
 
+    const createdUser = await prismadb.user.create({
+      data: { phoneNumber },
+    });
+
     const data = await auth.api.sendPhoneNumberOTP({
       body: { phoneNumber },
     });
 
+    console.log("dataaaaaaaaaaaaaaaaaaaaaaaaaaaa", data);
+
     return {
       ok: true,
-      data: { ...values },
+      data: { ...createdUser },
       message: "کد تایید با موفقیت ارسال شد.",
     };
   } catch (error) {
@@ -79,7 +85,7 @@ export const checkVerifyCode = async (values) => {
       },
     });
 
-    console.log("data", data);
+    console.log("dataaaaaaaaaaaaaaaaaaaaaaaaaaaa", data);
 
     return {
       ok: true,
@@ -87,7 +93,15 @@ export const checkVerifyCode = async (values) => {
       message: "شماره موبایل با موفقیت تأیید شد.",
     };
   } catch (error) {
-    console.log("[CHECK_VERIFY_CODE_ERROR]", error.message);
+    console.log("[CHECK_VERIFY_CODE_ERROR]", error);
+
+    if (error?.statusCode === 400) {
+      return {
+        message: "کد وارد شده اشتباه می‌باشد",
+        status: 400,
+        ok: false,
+      };
+    }
 
     return {
       message: JSON.stringify({
