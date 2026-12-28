@@ -28,8 +28,11 @@ import { Button } from "@/miz/themes/react";
 import Link from "next/link";
 import { routes } from "@/lib/routes/routes";
 import { usePathname } from "next/navigation";
+import { useUser } from "@/hooks/use-user";
 
 export default function Header({ theme, setTheme }) {
+  const { globalUser } = useUser();
+
   const isDark = theme === "dark";
   function handelThemeWebSite(event) {
     setTheme(event.target.checked ? "light" : "dark");
@@ -163,8 +166,10 @@ export default function Header({ theme, setTheme }) {
               <DropdownMenuLabel className="d-flex justify-content-end">
                 <div className="d-flex align-items-center cursor-pointer gap-2">
                   <div className="d-flex flex-column align-items-end">
-                    <span className="text-color txt-size-normal">مدیر سیستم</span>
-                    <span className="secondary-text-color txt-size-subtitle">مدیر کل</span>
+                    <span className="text-color txt-size-normal">{globalUser?.name}</span>
+                    {globalUser?.role?.perm === "ADMIN" && (
+                      <span className="secondary-text-color txt-size-subtitle">مدیر کل</span>
+                    )}
                   </div>
                   <div className="d-flex align-items-center avatar cursor-pointer flex-wrap gap-6">
                     <Avatar className="cursor-pointer">

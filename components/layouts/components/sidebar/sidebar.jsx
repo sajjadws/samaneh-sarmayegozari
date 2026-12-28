@@ -30,6 +30,7 @@ import {
   DropdownMenuSeparator,
   DropdownMenuItem,
 } from "@/miz/themes/react/dropdown-menu/dropdown-menu";
+import { useUser } from "@/hooks/use-user";
 
 function isPathActive(pathname, href) {
   if (!pathname || !href) return false;
@@ -49,6 +50,8 @@ function hasActiveDescendant(item, pathname) {
 }
 
 export default function Sidebar({ theme, setTheme, ...props }) {
+  const { globalUser } = useUser();
+
   const pathname = usePathname();
 
   const role = pathname.split("/")[1] == "admin" ? "admin" : "user";
@@ -255,11 +258,11 @@ export default function Sidebar({ theme, setTheme, ...props }) {
       {role === "admin" ? (
         <div className="wrapper-sidebar-avatar d-flex align-items-center primary-border-right gradient-light-primary radius-all-normal my-10 w-100 gap-3 p-2">
           <Avatar className="profile-card-avatar">
-            <AvatarImage src="/media/images/profile.jpg" alt="علی شفیعی" className="radius-all-full h-100 w-100" />
+            <AvatarImage src="/media/images/profile.jpg" alt="user-avatar" className="radius-all-full h-100 w-100" />
           </Avatar>
 
           <div className="profile-card-info d-flex flex-column gap-5">
-            <p className="profile-card-name text-color txt-size-normal lh-0">علی شفیعی</p>
+            <p className="profile-card-name text-color txt-size-normal lh-0">{globalUser?.name}</p>
             <div className="profile-card-details d-flex align-items-center txt-size-subtitle secondary-text-color lh-1 gap-1">
               <span className="bw-1 bl-style-solid border-color pl-1">مالک</span>
               <span>دسترسی کامل</span>
@@ -270,11 +273,11 @@ export default function Sidebar({ theme, setTheme, ...props }) {
         <div className="wrapper-sidebar-avatar primary-border-right gradient-light-primary radius-all-normal d-flex align-items-center justify-content-space-between my-10 w-100 p-2">
           <div className="d-flex align-items-center w-100 gap-3">
             <Avatar className="profile-card-avatar">
-              <AvatarImage src="/media/images/profile.jpg" alt="علی رضایی" className="radius-all-full h-100 w-100" />
+              <AvatarImage src="/media/images/profile.jpg" alt="user-avatar" className="radius-all-full h-100 w-100" />
             </Avatar>
 
             <div className="profile-card-info d-flex flex-column gap-5">
-              <p className="profile-card-name text-color txt-size-normal lh-0">علی رضایی</p>
+              <p className="profile-card-name text-color txt-size-normal lh-0">{globalUser?.name}</p>
               <div className="profile-card-details d-flex align-items-center txt-size-subtitle secondary-text-color lh-1 gap-1">
                 <span>Alirezaei@gmail.com</span>
               </div>
