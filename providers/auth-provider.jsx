@@ -1,29 +1,21 @@
 "use client";
 
 import { useEffect, useTransition } from "react";
-import { useRouter } from "next/navigation";
 import { useUser } from "@/hooks/use-user";
 import { PageLoader } from "@/miz/themes/react";
 
 export function AuthProvider({ children }) {
-  const { getUser } = useUser();
-
-  const router = useRouter();
-
-  const [loading, startTransition] = useTransition();
+  const { setData, getUser, layoutLoading } = useUser();
 
   const getUserInfo = async () => {
-    // const res = await getUser();
-    // console.log("res", res);
+    const res = await getUser();
+    console.log("res", res);
+    setData({ layoutLoading: false });
   };
 
   useEffect(() => {
-    startTransition(getUserInfo);
+    getUserInfo();
   }, []);
 
-  if (loading) {
-    return <PageLoader />;
-  }
-
-  return children;
+  return layoutLoading ? <PageLoader /> : children;
 }
