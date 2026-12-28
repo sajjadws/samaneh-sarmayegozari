@@ -1,3 +1,14 @@
+enum TicketMessageType {
+  QUESTION
+  RESPONSE
+}
+
+enum TicketStatus {
+  CLOSED
+  READ
+  ONREAD
+}
+
 model Ticket {
   id        String       @id @default(cuid())
   title     String
@@ -21,15 +32,4 @@ model TicketMessage {
   updatedAt DateTime @updatedAt
 
   ticket Ticket @relation(fields: [ticketId], references: [id])
-}
-
-enum TicketMessageType {
-  question
-  response
-}
-
-enum TicketStatus {
-  closed
-  read
-  onread
 }
