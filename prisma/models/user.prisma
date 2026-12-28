@@ -4,22 +4,23 @@ model User {
   image               String?
   email               String?          @unique
   emailVerified       Boolean          @default(false)
-  phoneNumber         String?          @unique
+  phoneNumber         String           @unique
   phoneNumberVerified Boolean          @default(false)
   username            String?          @unique
   displayUsername     String?
   roleId              String?
-  role                Role?            @relation(fields: [roleId], references: [id])
   status              UserStatus       @default(ACTIVE)
-  userInformation     UserInformation?
-  sessions            Session[]
-  accounts            Account[]
-  userPermission      UserPermission[] @relation("userPermissions")
-  assignedPermissions UserPermission[] @relation("assignedPermissions")
   createdAt           DateTime         @default(now())
   updatedAt           DateTime         @updatedAt
-
-  ticketMessages TicketMessage[]
+  accounts            Account[]
+  Log                 Log[]
+  tickets             Ticket[]
+  sessions            Session[]
+  Team                Team[]
+  role                Role?            @relation(fields: [roleId], references: [id])
+  userInformation     UserInformation?
+  assignedPermissions UserPermission[] @relation("assignedPermissions")
+  userPermission      UserPermission[] @relation("userPermissions")
 }
 
 model UserInformation {
@@ -29,9 +30,9 @@ model UserInformation {
   nationalCode String?  @unique @db.VarChar(10)
   avatar       String   @default("/public/media/images/profile.jpg")
   userId       String   @unique
-  user         User     @relation(fields: [userId], references: [id])
   createdAt    DateTime @default(now())
   updatedAt    DateTime @updatedAt
+  user         User     @relation(fields: [userId], references: [id])
 }
 
 enum UserStatus {

@@ -1,0 +1,108 @@
+model Log {
+  id          String   @id
+  description String
+  type        LogType
+  userId      String
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime
+  User        User     @relation(fields: [userId], references: [id])
+}
+
+model Phase {
+  id                 String    @id
+  title              String
+  description        String
+  fundedAmount       String
+  targetAmount       String
+  progressPercentage Int
+  projectedRevenue   String
+  projectedProfit    String
+  startDate          DateTime? @db.Date
+  endDate            DateTime? @db.Date
+  createdAt          DateTime  @default(now())
+  updatedAt          DateTime
+  projectId          String
+  Project            Project   @relation(fields: [projectId], references: [id])
+}
+
+model Project {
+  id                String             @id
+  title             String             @db.VarChar(50)
+  description       String
+  rejectDescription String?
+  step              ProjectStep        @default(BASIC_INFORMATION)
+  fundedAmount      Int?               @default(0)
+  targetAmount      Int?               @default(0)
+  projectedRevenue  Int?               @default(0)
+  projectedProfit   Int?               @default(0)
+  publicationStatus PublicationStatus? @default(PENDING)
+  status            ProjectStatus?     @default(DRAFT)
+  startDate         DateTime?          @db.Date
+  endDate           DateTime?          @db.Date
+  createdAt         DateTime           @default(now())
+  updatedAt         DateTime
+  Phase             Phase[]
+  ProjectDoc        ProjectDoc[]
+  Team              Team[]
+}
+
+model ProjectDoc {
+  id          String         @id
+  url         String
+  name        String
+  type        ProjectDocType
+  description String
+  status      Int            @default(1)
+  createdAt   DateTime       @default(now())
+  updatedAt   DateTime
+  projectId   String?
+  Project     Project?       @relation(fields: [projectId], references: [id])
+}
+
+model Team {
+  id                        String   @id
+  fullName                  String
+  post                      String
+  expertise                 String
+  descriptionResponsibility String
+  projectId                 String
+  userId                    String
+  createdAt                 DateTime @default(now())
+  updatedAt                 DateTime
+  Project                   Project  @relation(fields: [projectId], references: [id])
+  User                      User     @relation(fields: [userId], references: [id])
+}
+
+enum LogType {
+  update_permission
+  create
+  update
+  delete
+}
+
+enum ProjectDocType {
+  VIDEO
+  GALLERY
+  FEATURED_IMAGE
+  DOCUMENT
+}
+
+enum ProjectStatus {
+  DRAFT
+  IN_PROGRESS
+  FUNDRAISING
+  COMPLETED
+}
+
+enum ProjectStep {
+  BASIC_INFORMATION
+  TECHNICAL_INFORMATION
+  IMPLEMENTATION_TEAM
+  DOCUMENTS_AND_IMAGES
+}
+
+enum PublicationStatus {
+  APPROVED
+  REJECTED
+  PENDING
+}
