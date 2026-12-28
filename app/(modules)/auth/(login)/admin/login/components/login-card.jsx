@@ -14,8 +14,12 @@ import {
 import { IconLock, IconUser } from "@tabler/icons-react";
 import SubmitButton from "@/miz/themes/react/submit-button/submit-button";
 import { signIn } from "@/lib/auth/client-session";
+import { useRouter } from "next/navigation";
+import { routes } from "@/lib/routes/routes";
 
 export default function LoginCard() {
+  const router = useRouter();
+
   const form = useForm({
     resolver: zodResolver(adminLoginSchema),
     defaultValues: {
@@ -38,6 +42,7 @@ export default function LoginCard() {
       toast.add({
         title: "خوش آمدید!",
       });
+      router.replace(routes.panels.admin.dashboard);
     } else if (res?.error) {
       const { status } = res?.error;
 
