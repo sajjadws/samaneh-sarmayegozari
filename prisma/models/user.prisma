@@ -8,6 +8,7 @@ model User {
   phoneNumberVerified Boolean          @default(false)
   username            String?          @unique
   displayUsername     String?
+  rolePerm            String?          @default("USER")
   roleId              String?
   role                Role?            @relation(fields: [roleId], references: [id])
   status              UserStatus       @default(ACTIVE)

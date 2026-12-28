@@ -31,6 +31,9 @@ export function AuthProvider({ children }) {
 
       if (res?.ok && res?.data) {
         setData({ globalUser: res.data });
+        if (res?.data?.role?.perm !== "ADMIN" && pathname.startsWith("/admin")) {
+          router.replace(routes.panels.user.dashboard);
+        }
       } else {
         unsuccessGetUser(res?.message);
       }
