@@ -1,21 +1,49 @@
 "use client";
 
-import { useEffect, useTransition } from "react";
+import { useEffect } from "react";
 import { useUser } from "@/hooks/use-user";
-import { PageLoader } from "@/miz/themes/react";
+import { PageLoader, toast } from "@/miz/themes/react";
+import { usePathname, useRouter } from "next/navigation";
+import { routes } from "@/lib/routes/routes";
+import { getUserBySession } from "@/lib/actions-helpers/get-user-by-session";
 
 export function AuthProvider({ children }) {
-  const { setData, getUser, layoutLoading } = useUser();
+  const { globalUser, setData, layoutLoading } = useUser();
+
+  const router = useRouter();
+  const pathname = usePathname();
+
+  const unsuccessGetUser = (message) => {
+    setData({ globalUser: null });
+    if (pathname.startsWith("/admin")) {
+      router.replace(routes.auth.admin.login);
+    } else {
+      router.replace(routes.auth.user.login);
+    }
+    toast.add({
+      title: message,
+    });
+  };
 
   const getUserInfo = async () => {
-    const res = await getUser();
-    console.log("res", res);
-    setData({ layoutLoading: false });
+    try {
+      const res = await getUserBySession();
+      console.log("res", res);
+      if (res?.ok && res?.data) {
+        setData({ globalUser: res.data });
+      } else {
+        unsuccessGetUser(res?.message);
+      }
+    } catch (error) {
+      unsuccessGetUser("مشکلی پیش آمده است.لطفا مجددا تلاش فرمایید.");
+    } finally {
+      setData({ layoutLoading: false });
+    }
   };
 
   useEffect(() => {
     getUserInfo();
   }, []);
 
-  return layoutLoading ? <PageLoader /> : children;
+  return layoutLoading || !globalUser ? <PageLoader /> : children;
 }
