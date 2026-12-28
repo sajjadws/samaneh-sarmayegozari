@@ -28,7 +28,7 @@ export function AuthProvider({ children }) {
   const getUserInfo = async () => {
     try {
       const res = await getUserBySession();
-      console.log("res", res);
+
       if (res?.ok && res?.data) {
         setData({ globalUser: res.data });
       } else {
