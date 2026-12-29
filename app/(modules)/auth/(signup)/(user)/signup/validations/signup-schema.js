@@ -1,8 +1,6 @@
+import { iranPhoneField } from "@/lib/zod-config";
 import { z } from "zod";
 
-export const SignupSchema = z.object({
-  phoneNumber: z
-    .string()
-    .min(1, "شماره موبایل را وارد کنید")
-    .regex(/^09\d{9}$/, "شماره موبایل معتبر نیست"),
+export const signupSchema = z.object({
+  phoneNumber: iranPhoneField,
 });

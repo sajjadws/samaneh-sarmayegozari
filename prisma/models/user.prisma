@@ -1,23 +1,25 @@
 model User {
-  id                  String           @id @default(cuid())
-  name                String?
-  image               String?
-  email               String?          @unique
-  emailVerified       Boolean          @default(false)
-  phoneNumber         String           @unique
-  phoneNumberVerified Boolean          @default(false)
-  username            String?          @unique
-  displayUsername     String?
-  roleId              String?
-  role                Role?            @relation(fields: [roleId], references: [id])
-  status              UserStatus       @default(ACTIVE)
-  userInformation     UserInformation?
-  sessions            Session[]
-  accounts            Account[]
-  userPermission      UserPermission[] @relation("userPermissions")
-  assignedPermissions UserPermission[] @relation("assignedPermissions")
-  createdAt           DateTime         @default(now())
-  updatedAt           DateTime         @updatedAt
+  id                    String           @id @default(cuid())
+  name                  String?
+  image                 String?
+  email                 String?          @unique
+  emailVerified         Boolean          @default(false)
+  phoneNumber           String           @unique
+  phoneNumberVerified   Boolean          @default(false)
+  username              String?          @unique
+  registrationCompleted Boolean          @default(false)
+  displayUsername       String?
+  rolePerm              String?          @default("USER")
+  roleId                String?
+  role                  Role?            @relation(fields: [roleId], references: [id])
+  status                UserStatus       @default(ACTIVE)
+  userInformation       UserInformation?
+  sessions              Session[]
+  accounts              Account[]
+  userPermission        UserPermission[] @relation("userPermissions")
+  assignedPermissions   UserPermission[] @relation("assignedPermissions")
+  createdAt             DateTime         @default(now())
+  updatedAt             DateTime         @updatedAt
 
   logs    Log[]
   teams   Team[]
@@ -25,13 +27,13 @@ model User {
 }
 
 model UserInformation {
-  id           String   @id
+  id           String   @id @default(cuid())
   firstName    String
   lastName     String
-  nationalCode String?  @unique @db.VarChar(10)
-  avatar       String   @default("/public/media/images/profile.jpg")
+  nationalCode String   @unique @db.VarChar(10)
+  avatar       String?
   userId       String   @unique
-  user         User     @relation(fields: [userId], references: [id])
+  user         User     @relation(fields: [userId], references: [id], onDelete: Cascade)
   createdAt    DateTime @default(now())
   updatedAt    DateTime @updatedAt
 }

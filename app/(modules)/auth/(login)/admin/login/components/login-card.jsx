@@ -43,6 +43,7 @@ export default function LoginCard() {
         title: "خوش آمدید!",
       });
       router.replace(routes.panels.admin.dashboard);
+      router.refresh();
     } else if (res?.error) {
       const { status } = res?.error;
 
@@ -83,6 +84,7 @@ export default function LoginCard() {
               <InputGroup aria-invalid={fieldState.invalid}>
                 <InputGroupInput
                   {...field}
+                  disabled={isSubmitting}
                   type="text"
                   placeholder="نام کاربری"
                   className="font-weight-regular txt-size-subtitle py-4"
@@ -105,6 +107,7 @@ export default function LoginCard() {
               <InputGroup aria-invalid={fieldState.invalid}>
                 <InputGroupInput
                   {...field}
+                  disabled={isSubmitting}
                   type="password"
                   placeholder="رمز عبور"
                   dir="ltr"

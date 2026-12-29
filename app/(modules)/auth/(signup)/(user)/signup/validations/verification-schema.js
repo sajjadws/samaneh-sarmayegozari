@@ -1,6 +1,6 @@
 import { z } from "zod";
 
-export const VerificationSchema = z.object({
+export const verificationSchema = z.object({
   code: z
     .string()
     .min(1, "وارد کردن کد تأیید الزامی است")

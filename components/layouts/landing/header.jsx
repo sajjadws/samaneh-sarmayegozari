@@ -7,6 +7,7 @@ import { IconMenu2, IconMoon, IconSun, IconX } from "@tabler/icons-react";
 import { routes } from "@/lib/routes/routes";
 import Link from "next/link";
 import { cn } from "cn";
+import { useSession } from "@/lib/auth/client-session";
 
 const items = [
   {
@@ -20,6 +21,8 @@ const items = [
 ];
 
 export default function Header({ theme, setTheme }) {
+  const { data: session } = useSession();
+
   const [isDark, setIsDark] = useState(false);
 
   const [isOpenSidebar, setIsOpenSidebar] = useState(false);
@@ -82,9 +85,21 @@ export default function Header({ theme, setTheme }) {
             <div className="d-flex flex-column gap-4">
               <Link href={routes.landing.root}>
                 {isDark ? (
-                  <Image className="logo-typography-sidebar object-contain" width={97} height={17} alt="logo" src={"/media/images/Logo-dark.png"} />
+                  <Image
+                    className="logo-typography-sidebar object-contain"
+                    width={97}
+                    height={17}
+                    alt="logo"
+                    src={"/media/images/Logo-dark.png"}
+                  />
                 ) : (
-                  <Image className="logo-typography-sidebar object-contain" width={97} height={17} alt="logo" src={"/media/images/Logo.png"} />
+                  <Image
+                    className="logo-typography-sidebar object-contain"
+                    width={97}
+                    height={17}
+                    alt="logo"
+                    src={"/media/images/Logo.png"}
+                  />
                 )}
               </Link>
               <ul className="d-flex flex-column gap-4">
@@ -104,7 +119,7 @@ export default function Header({ theme, setTheme }) {
               id="theme"
               hidden
             />
-            <label htmlFor="theme" className="position-absolute bottom-0 inset-start-0 m-5">
+            <label htmlFor="theme" className="position-absolute inset-start-0 bottom-0 m-5">
               <div className="theme d-flex justify-content-center align-items-center radius-all-full">
                 <div className="theme-icon bg-secondary-color radius-all-full d-flex justify-content-center align-items-center cursor-pointer">
                   {isDark ? <IconMoon color="white" size={20} /> : <IconSun size={20} color="white" />}
@@ -116,7 +131,7 @@ export default function Header({ theme, setTheme }) {
             {isDark ? (
               <>
                 <Image
-                  className="logo-typography object-contain d-inline-block d-lg-none"
+                  className="logo-typography d-inline-block d-lg-none object-contain"
                   width={220}
                   height={40}
                   alt="logo"
@@ -133,7 +148,7 @@ export default function Header({ theme, setTheme }) {
             ) : (
               <>
                 <Image
-                  className="logo-typography object-contain d-inline-block d-lg-none"
+                  className="logo-typography d-inline-block d-lg-none object-contain"
                   width={220}
                   height={40}
                   alt="logo"
@@ -172,9 +187,19 @@ export default function Header({ theme, setTheme }) {
               </div>
             </div>
           </label>
-          <Link href={routes.auth.user.login}>
-            <Button className="px-4 py-2">ورود / ثبت نام</Button>
-          </Link>
+          {session && session?.user?.rolePerm === "ADMIN" ? (
+            <Link href={routes.panels.admin.dashboard}>
+              <Button className="px-4 py-2">ورود به پنل ادمین</Button>
+            </Link>
+          ) : session && session?.user?.rolePerm === "USER" && session?.user?.registrationCompleted ? (
+            <Link href={routes.panels.user.dashboard}>
+              <Button className="px-4 py-2">ورود به پنل کاربری</Button>
+            </Link>
+          ) : (
+            <Link href={routes.auth.user.login}>
+              <Button className="px-4 py-2">ورود / ثبت نام</Button>
+            </Link>
+          )}
         </div>
       </div>
     </header>
