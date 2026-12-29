@@ -159,16 +159,19 @@ export default function LoginCard() {
           ورود
         </SubmitButton>
 
-        <div className="text-center">
-          <Link href={routes.auth.user.forgotPassword} className="txt-size-subtitle secondary-color">
-            رمز عبور خود را فراموش کرده اید؟
-          </Link>
-        </div>
-        <div className="text-center">
-          <span className="txt-size-normal text-color font-weight-medium">حساب کاربری ندارید؟</span>
-          <Link href={routes.auth.user.signUp} className="txt-size-normal secondary-color font-weight-medium">
-            ثبت نام کنید.
-          </Link>
+        <div className="d-flex justify-content-space-between">
+          <div className="text-center">
+            <span className="txt-size-normal text-color font-weight-medium">حساب کاربری ندارید؟</span>
+            <div className="txt-size-normal secondary-color font-weight-medium">
+              <Link href={routes.auth.user.signUp}>ثبت نام کنید</Link>
+            </div>
+          </div>
+          <div className="text-center">
+            <span className="txt-size-normal text-color font-weight-medium">رمز عبور خود را فراموش کرده اید؟</span>
+            <div className="txt-size-normal secondary-color font-weight-medium">
+              <Link href={routes.auth.user.forgotPassword}>فراموشی رمز عبور</Link>
+            </div>
+          </div>
         </div>
       </FieldGroup>
     </form>
