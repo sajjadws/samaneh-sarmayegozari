@@ -11,7 +11,8 @@ import { usePathname } from "next/navigation";
 export default function UserSignUp() {
   const pathname = usePathname();
 
-  const [isDark, setIsDark] = useState(false);
+  const isDark = false;
+
   const [step, setStep] = useState(0);
   const [defaultValues, setDefaultValues] = useState({
     phoneNumber: "",
@@ -21,7 +22,6 @@ export default function UserSignUp() {
   console.log(defaultValues);
 
   const handleChangeStep = (step = 0, values = {}) => {
-    console.log("values", values);
     setDefaultValues((prev) => ({ ...prev, ...values }));
     setStep(step);
   };

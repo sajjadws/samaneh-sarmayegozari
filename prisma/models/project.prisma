@@ -52,7 +52,7 @@ model ProjectFile {
   id          String         @id @default(cuid())
   url         String
   name        String
-  type        ProjectDocType
+  type        ProjectFileType
   description String
   status      Int            @default(1)
   createdAt   DateTime       @default(now())
@@ -61,7 +61,7 @@ model ProjectFile {
   project     Project?       @relation(fields: [projectId], references: [id])
 }
 
-enum ProjectDocType {
+enum ProjectFileType {
   VIDEO
   GALLERY
   FEATURED_IMAGE
