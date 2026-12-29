@@ -147,9 +147,9 @@ export default function Sidebar({ theme, setTheme, ...props }) {
       )}
     >
       <div className="scrollbar-width-none z-index-1 overflow-scroll">
-        <div className="wrapper-logo d-flex cursor-pointer px-7 pt-5 pb-3">
+        <Link href={routes.landing.root} className="wrapper-logo d-flex cursor-pointer px-7 pt-5 pb-3">
           <Image className="object-contain" src={logoSrc} alt="Logo" width={190} height={40} />
-        </div>
+        </Link>
         <div
           onClick={handleCloseSideBar}
           className="d-flex align-items-center wrapper-iconlayoutsideber justify-content-center radius-all-full primary-color w-fit-content bg-menu-color position-absolute z-index-2 left-0 p-2"
