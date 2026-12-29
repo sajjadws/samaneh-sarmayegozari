@@ -3,7 +3,7 @@
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Controller, useForm } from "react-hook-form";
 import { Field, FieldError, FieldGroup } from "@/miz/themes/react/field/field";
-import { SignupSchema } from "../validations/signup-schema";
+import { signupSchema } from "../validations/signup-schema";
 import {
   InputGroup,
   InputGroupInput,
@@ -14,26 +14,43 @@ import { IconDeviceMobile } from "@tabler/icons-react";
 import Link from "next/link";
 import SubmitButton from "@/miz/themes/react/submit-button/submit-button";
 import { routes } from "@/lib/routes/routes";
+import { sendVerifyCode } from "../actions/sign-up";
+import { toast } from "@/miz/themes/react";
 
-export default function SignUpCard({ setStep }) {
+export default function SignUpCard({ handleChangeStep, defaultValues }) {
   const form = useForm({
-    resolver: zodResolver(SignupSchema),
+    resolver: zodResolver(signupSchema),
     defaultValues: {
-      phoneNumber: "",
+      phoneNumber: defaultValues?.phoneNumber,
     },
     mode: "onChange",
   });
 
-  const onSubmit = (data) => {
-    console.log(data);
-    setStep(1);
+  const {
+    handleSubmit,
+    control,
+    formState: { isSubmitting },
+  } = form;
+
+  const onSubmit = async (values) => {
+    const res = await sendVerifyCode(values);
+
+    console.log("sending-res", res);
+
+    if (res?.ok) {
+      handleChangeStep(1, res?.data);
+    } else {
+      toast.add({
+        title: res?.message,
+      });
+    }
   };
 
   return (
     <form
       className="d-flex flex-column txt-align-center w-100 gap-8"
       id="form-rhf-input"
-      onSubmit={form.handleSubmit(onSubmit)}
+      onSubmit={handleSubmit(onSubmit)}
     >
       <div className="d-flex flex-column align-items-center justify-content-center gap-2">
         <h1 className="txt-size-big-title primary-color font-weight-bold txt-wrap-nowrap">ایجاد حساب کاربری</h1>
@@ -44,14 +61,15 @@ export default function SignUpCard({ setStep }) {
       <FieldGroup className="d-flex flex-column gap-6">
         <Controller
           name="phoneNumber"
-          control={form.control}
+          control={control}
           render={({ field, fieldState }) => (
             <Field className="d-flex flex-column gap-6">
               <InputGroup aria-invalid={fieldState.invalid}>
                 <InputGroupInput
                   {...field}
+                  disabled={isSubmitting}
                   type="number"
-                  placeholder="09*********"
+                  placeholder="شماره تماس"
                   className="font-weight-regular txt-size-subtitle py-4"
                 />
                 <InputGroupAddon>
@@ -64,18 +82,14 @@ export default function SignUpCard({ setStep }) {
             </Field>
           )}
         />
-        <SubmitButton
-          title=" ارسال کد تایید"
-          onClick={() => {
-            setStep(1);
-          }}
-          className="txt-size-normal py-5"
-        />
+        <SubmitButton loading={isSubmitting} className="txt-size-normal py-5">
+          ارسال کد تایید
+        </SubmitButton>
         <div className="text-center">
-          <span className="txt-size-normal text-color font-weight-medium">حساب کاربری ندارید؟</span>
-          <Link href={routes.auth.user.login} className="txt-size-normal secondary-color font-weight-medium">
-            ورود به حساب
-          </Link>
+          <span className="txt-size-normal text-color font-weight-medium">حساب کاربری دارید؟</span>
+          <div className="txt-size-normal secondary-color font-weight-medium">
+            <Link href={routes.auth.user.login}>ورود به حساب</Link>
+          </div>
         </div>
       </FieldGroup>
     </form>

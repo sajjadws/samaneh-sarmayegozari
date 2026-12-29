@@ -1,11 +1,21 @@
 "use client";
 
-import { useRef } from "react";
 import { Combobox as ComboboxPrimitive } from "@base-ui/react";
 import { cn } from "cn";
+import { createContext, useContext, useRef } from "react";
 
-function Combobox({ className, ...props }) {
-  return <ComboboxPrimitive.Root data-slot="combobox" className={cn("combobox", className)} {...props} />;
+const ComboboxAnchorContext = createContext(null);
+
+function Combobox({ className, children, ...props }) {
+  const anchorRef = useRef(null);
+
+  return (
+    <ComboboxAnchorContext.Provider value={anchorRef}>
+      <ComboboxPrimitive.Root data-slot="combobox" className={cn("combobox", className)} {...props}>
+        {children}
+      </ComboboxPrimitive.Root>
+    </ComboboxAnchorContext.Provider>
+  );
 }
 
 function ComboboxValue({ className, ...props }) {
@@ -60,12 +70,13 @@ function ComboboxClear({ className, ...props }) {
 }
 
 function ComboboxInput({ className, disabled = false, showTrigger = true, showClear = false, ...props }) {
+  const anchorRef = useContext(ComboboxAnchorContext);
+
   return (
-    <div className={cn("combobox-input-wrapper", className)}>
+    <div ref={anchorRef} className={cn("combobox-input-wrapper", className)}>
       <ComboboxPrimitive.Input data-slot="combobox-input" className="combobox-input" disabled={disabled} {...props} />
 
       {showTrigger && <ComboboxTrigger disabled={disabled} />}
-
       {showClear && <ComboboxClear disabled={disabled} />}
     </div>
   );
@@ -80,6 +91,8 @@ function ComboboxContent({
   anchor,
   ...props
 }) {
+  const anchorRef = useContext(ComboboxAnchorContext);
+
   return (
     <ComboboxPrimitive.Portal>
       <ComboboxPrimitive.Positioner
@@ -87,7 +100,7 @@ function ComboboxContent({
         sideOffset={sideOffset}
         align={align}
         alignOffset={alignOffset}
-        anchor={anchor}
+        anchor={anchor || anchorRef}
         className="combobox-positioner"
       >
         <ComboboxPrimitive.Popup

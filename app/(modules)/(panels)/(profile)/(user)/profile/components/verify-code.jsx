@@ -5,7 +5,7 @@ export default function VerifyCode({ setIsOpen }) {
     <div className="d-flex flex-column gap-6">
       <div className="d-flex flex-column w-100 gap-2">
         <label htmlFor="new-number" className="text-color">
-          کد تایید ارسال شده به شماره 09123456789 را وارد کنید.{" "}
+          کد تایید ارسال شده به شماره 09123456789 را وارد کنید.
         </label>
         <Input type="number" id="new-number" className="w-100" />
       </div>

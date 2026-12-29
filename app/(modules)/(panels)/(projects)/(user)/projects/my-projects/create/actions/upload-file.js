@@ -1,48 +1,147 @@
+// "use server";
+
+// import { saveFile } from "@/lib/storage/local-storage";
+
+// export const uploadProjectFiles = async (formData) => {
+//   try {
+//     const data = {
+//       coverImage: null,
+//       images: [],
+//       documents: [],
+//     };
+
+//     const coverImage = formData.get("coverImage");
+
+//     if (coverImage?.size > 0) {
+//       data.coverImage = await saveFile(coverImage);
+//     }
+
+//     const images = formData.getAll("images");
+
+//     for (const file of images) {
+//       if (!file.size) continue;
+//       data.images.push(await saveFile(file));
+//     }
+
+//     const documents = formData.getAll("documents");
+
+//     for (const file of documents) {
+//       if (!file.size) continue;
+//       data.documents.push(await saveFile(file));
+//     }
+
+//     return {
+//       ok: true,
+//       status: 200,
+//       data,
+//       message: "فایل‌ها با موفقیت آپلود شدند.",
+//     };
+//   } catch (error) {
+//     console.error("Upload files error:", error);
+
+//     return {
+//       ok: false,
+//       status: 500,
+//       data: null,
+//       message: "آپلود فایل‌ها با خطا مواجه شد.",
+//     };
+//   }
+// };
+
+
+
+
+
+
 "use server";
 
-import { deleteFile, saveFile } from "@/lib/storage/local-storage";
+import { saveFile } from "@/lib/storage/local-storage";
+import { prismadb } from "@/prisma/prismadb";
 
-export const uploadProjectFiles = async (formData) => {
-  const results = {
-    coverImage: null,
-    images: [],
-    documents: [],
-  };
+export const uploadProjectFiles = async (formData, projectId) => {
+  try {
+    if (!projectId) {
+      return {
+        ok: false,
+        status: 400,
+        data: null,
+        message: "شناسه پروژه معتبر نیست.",
+      };
+    }
 
-  const coverImage = formData.get("coverImage");
+    const data = {
+      coverImage: null,
+      images: [],
+      documents: [],
+    };
 
-  if (coverImage?.size > 0) {
-    const format = coverImage.name.split(".").pop().toLowerCase();
+    const saveAndCreateDoc = async (file, type) => {
+      // ذخیره فایل روی سرور
+      const uploadedFile = await saveFile(file);
 
-    results.coverImage = await saveFile(coverImage, "image", format);
+      // ذخیره اطلاعات فایل در دیتابیس
+      const data = await prismadb.projectFile.create({
+        data: {
+          url: uploadedFile.fileUrl,
+          name: uploadedFile.originalName,
+          type,
+          description: "",
+          projectId,
+        },
+      });
+
+      return {
+        ...uploadedFile,
+        docId: data.id,
+      };
+    };
+
+    // تصویر شاخص
+    const coverImage = formData.get("coverImage");
+
+    if (coverImage?.size > 0) {
+      data.coverImage = await saveAndCreateDoc(
+        coverImage,
+        "FEATURED_IMAGE"
+      );
+    }
+
+    // تصاویر گالری
+    const images = formData.getAll("images");
+
+    for (const file of images) {
+      if (!file.size) continue;
+
+      data.images.push(
+        await saveAndCreateDoc(file, "GALLERY")
+      );
+    }
+
+    // اسناد پروژه
+    const documents = formData.getAll("documents");
+
+    for (const file of documents) {
+      if (!file.size) continue;
+
+      data.documents.push(
+        await saveAndCreateDoc(file, "DOCUMENT")
+      );
+    }
+
+    return {
+      ok: true,
+      status: 200,
+      data,
+      message: "فایل‌ها با موفقیت آپلود و ثبت شدند.",
+    };
+  } catch (error) {
+    console.error("Upload files error:", error);
+
+    return {
+      ok: false,
+      status: 500,
+      data: null,
+      message: "آپلود یا ثبت اطلاعات فایل‌ها با خطا مواجه شد.",
+    };
   }
-
-  const images = formData.getAll("images");
-
-  for (const file of images) {
-    if (!file.size) continue;
-
-    const format = file.name.split(".").pop().toLowerCase();
-
-    const result = await saveFile(file, "image", format);
-
-    results.images.push(result);
-  }
-
-  const documents = formData.getAll("documents");
-
-  for (const file of documents) {
-    if (!file.size) continue;
-
-    const format = file.name.split(".").pop().toLowerCase();
-
-    const result = await saveFile(file, "document", format);
-
-    results.documents.push(result);
-  }
-
-  return {
-    ok: true,
-    data: results,
-  };
 };

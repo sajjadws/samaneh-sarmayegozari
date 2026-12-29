@@ -1,13 +1,22 @@
 "use server";
 
 import { deleteFile } from "@/lib/storage/local-storage";
+import { prismadb } from "@/prisma/prismadb";
 
-export const deleteProjectFile = async (category, fileName) => {
+export const deleteProjectFile = async (docId, folderDate, fileName) => {
   try {
-    await deleteFile(category, fileName);
+    await deleteFile(folderDate, fileName);
+
+    const data = await prismadb.projectFile.delete({
+      where: {
+        id: docId,
+      },
+    });
 
     return {
       ok: true,
+      status: 200,
+      data,
       message: "فایل با موفقیت حذف شد.",
     };
   } catch (error) {
@@ -15,7 +24,8 @@ export const deleteProjectFile = async (category, fileName) => {
 
     return {
       ok: false,
-      message: "حذف فایل انجام نشد.",
+      status: 500,
+      message: "حذف فایل با خطا مواجه شد.",
     };
   }
 };

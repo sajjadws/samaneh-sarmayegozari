@@ -118,9 +118,9 @@ $combobox-icon-size: 16px;
 
 .combobox-positioner {
   z-index: 50;
-  min-width: 180px;
-  width: 100%;
-  max-width: 410px;
+  width: var(--anchor-width);
+  min-width: var(--anchor-width);
+  max-width: var(--available-width);
   outline: none;
 }
 

@@ -77,7 +77,7 @@ export default function TeameInfo({ setStep }) {
         onClose={() => setIsOpen(false)}
         className="radius-all-large bg-color"
       >
-        <FormTeame />
+        <FormTeame onCancel={() => setIsOpen(false)}/>
       </Modal>
     </>
   );

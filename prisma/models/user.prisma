@@ -1,26 +1,29 @@
 model User {
-  id                  String           @id @default(cuid())
-  name                String?
-  image               String?
-  email               String?          @unique
-  emailVerified       Boolean          @default(false)
-  phoneNumber         String           @unique
-  phoneNumberVerified Boolean          @default(false)
-  username            String?          @unique
-  displayUsername     String?
-  roleId              String?
-  status              UserStatus       @default(ACTIVE)
-  createdAt           DateTime         @default(now())
-  updatedAt           DateTime         @updatedAt
-  accounts            Account[]
-  logs                Log[]
-  sessions            Session[]
-  teams               Team[]
-  role                Role?            @relation(fields: [roleId], references: [id])
-  userInformation     UserInformation?
-  assignedPermissions UserPermission[] @relation("assignedPermissions")
-  userPermission      UserPermission[] @relation("userPermissions")
-  tickets             Ticket[]
+  id                    String           @id @default(cuid())
+  name                  String?
+  image                 String?
+  email                 String?          @unique
+  emailVerified         Boolean          @default(false)
+  phoneNumber           String           @unique
+  phoneNumberVerified   Boolean          @default(false)
+  username              String?          @unique
+  registrationCompleted Boolean          @default(false)
+  displayUsername       String?
+  rolePerm              String?          @default("USER")
+  roleId                String?
+  role                  Role?            @relation(fields: [roleId], references: [id])
+  status                UserStatus       @default(ACTIVE)
+  userInformation       UserInformation?
+  sessions              Session[]
+  accounts              Account[]
+  userPermission        UserPermission[] @relation("userPermissions")
+  assignedPermissions   UserPermission[] @relation("assignedPermissions")
+  createdAt             DateTime         @default(now())
+  updatedAt             DateTime         @updatedAt
+
+  logs    Log[]
+  teams   Team[]
+  tickets Ticket[]
 }
 
 model UserInformation {

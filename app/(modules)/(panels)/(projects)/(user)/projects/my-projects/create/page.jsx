@@ -10,7 +10,7 @@ import DocumentsProjects from "./components/documents-project";
 import SuccessProject from "./components/success-project";
 
 export default function CreateProject() {
-  const [step, setStep] = useState(3);
+  const [step, setStep] = useState(2);
 
   const [projectId, setProjectId] = useState("cmy6z3g39000l08u8j10cghci");
 
@@ -38,7 +38,7 @@ export default function CreateProject() {
 
       {step === 2 && <TeameInfo formData={formData} updateField={updateField} setStep={setStep} />}
 
-      {step === 3 && <DocumentsProjects formData={formData} updateField={updateField} setStep={setStep} />}
+      {step === 3 && <DocumentsProjects projectId={projectId} formData={formData} updateField={updateField} setStep={setStep} />}
 
       {step === 4 && <SuccessProject formData={formData} updateField={updateField} setStep={setStep} />}
     </div>

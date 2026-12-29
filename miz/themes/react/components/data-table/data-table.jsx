@@ -98,7 +98,7 @@ export const DataTable = ({
       )}
       <div
         className={cn(
-          "d-flex justify-content-space-between w-100 flex-md-wrap justify-content-md-center flex-row gap-3 gap-md-7",
+          "d-flex justify-content-space-between flex-md-wrap justify-content-md-center gap-md-7 w-100 flex-row gap-3",
           selectors.length < 1 && "flex-row flex-wrap",
         )}
       >
@@ -112,7 +112,7 @@ export const DataTable = ({
               "d-flex justify-content-end align-items-center flex-row-md-reverse max-w-lg-fit-content justify-content-lg-end grow-1 flex-row gap-2",
             selectors.length <= 4 &&
               showSearchBox !== false &&
-              "d-flex justify-content-end align-items-center max-w-lg-fit-content h-fit-content justify-content-sm-center w-100 flex-wrap max-w-42 grow-1 gap-2",
+              "d-flex justify-content-end align-items-center max-w-lg-fit-content h-fit-content justify-content-sm-center w-100 max-w-42 grow-1 flex-wrap gap-2",
           )}
         >
           {modalContent && modalContent}
@@ -160,12 +160,12 @@ export const DataTable = ({
             {paginatedRows.map((row, idx) => {
               const rid = rowId ? row.original[rowId] : getRowId(row);
               return (
-                <TableRow key={rid} data-state={row.getIsSelected() && "selected"}>                  {showRowNumber !== false && (
+                <TableRow key={rid} data-state={row.getIsSelected() && "selected"}>
+                  {showRowNumber !== false && (
                     <TableCell>
                       <RowNumber number={idx} />
                     </TableCell>
                   )}
-
                   {row.getVisibleCells().map((cell) => {
                     return (
                       <TableCell key={cell.id}>{flexRender(cell.column.columnDef.cell, cell.getContext())}</TableCell>

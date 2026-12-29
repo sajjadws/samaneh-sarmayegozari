@@ -1,7 +1,7 @@
 model Ticket {
   id        String       @id @default(cuid())
   title     String
-  status    TicketStatus @default(onread)
+  status    TicketStatus @default(ONREAD)
   createdAt DateTime     @default(now())
   updatedAt DateTime     @updatedAt
 
@@ -14,7 +14,7 @@ model Ticket {
 model TicketMessage {
   id      String            @id @default(cuid())
   content String
-  type    TicketMessageType @default(question)
+  type    TicketMessageType @default(QUESTION)
 
   ticketId  String
   createdAt DateTime @default(now())
@@ -24,12 +24,12 @@ model TicketMessage {
 }
 
 enum TicketMessageType {
-  question
-  response
+  QUESTION
+  RESPONSE
 }
 
 enum TicketStatus {
-  closed
-  read
-  onread
+  CLOSED
+  READ
+  ONREAD
 }

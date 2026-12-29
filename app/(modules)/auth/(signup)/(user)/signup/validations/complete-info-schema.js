@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { passwordField } from "@/lib/zod-config";
 
 const isValidNationalCode = (code) => {
   if (!/^\d{10}$/.test(code)) return false;
@@ -39,10 +40,5 @@ export const CompleteInfoSchema = z.object({
       message: "کد ملی معتبر نیست",
     }),
 
-  phoneNumber: z
-    .string()
-    .trim()
-    .regex(/^09\d{9}$/, "شماره موبایل معتبر نیست"),
-
-  password: z.string().min(8, "رمز عبور باید حداقل ۸ کاراکتر باشد").max(64, "رمز عبور نباید بیشتر از ۶۴ کاراکتر باشد"),
+  password: passwordField,
 });
