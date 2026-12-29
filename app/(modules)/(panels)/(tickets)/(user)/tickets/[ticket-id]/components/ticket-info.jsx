@@ -27,20 +27,20 @@ export default async function TicketInfo({ ticketId }) {
       <div className="d-flex flex-column gap-4 p-0">
         <div className="d-flex flex-column gap-1">
           <span className="txt-size-subtitle secondary-text-color font-weight-regular">شناسه تیکت:</span>
-          {/* <span className="text-color txt-size-normal font-weight-medium">TK-001</span> */}
-          <span className="text-color txt-size-normal font-weight-medium">{data.id}</span>
+          <span className="text-color txt-size-normal font-weight-medium">TK-001</span>
+          {/* <span className="text-color txt-size-normal font-weight-medium">{data.id}</span> */}
         </div>
         <div className="d-flex flex-column gap-1">
           <span className="txt-size-subtitle secondary-text-color font-weight-regular">زمان درخواست:</span>
-          {/* <span className="text-color txt-size-normal font-weight-medium">1405/01/01</span> */}
-          <span className="text-color txt-size-normal font-weight-medium">{data.createdAt.toLocaleDateString("fa-IR")}</span>
+          <span className="text-color txt-size-normal font-weight-medium">1405/01/01</span>
+          {/* <span className="text-color txt-size-normal font-weight-medium">{data.createdAt.toLocaleDateString("fa-IR")}</span> */}
         </div>
         <div className="d-flex flex-column gap-1">
           <span className="txt-size-subtitle secondary-text-color font-weight-regular"> وضعیت:</span>
-          {/* <Badge variant="warning" size="lg" className="on-primary-color radius-all-full">
+          <Badge variant="warning" size="lg" className="on-primary-color radius-all-full">
             درحال بررسی
-          </Badge> */}
-          {ticketStatusBadge(data.status)}
+          </Badge>
+          {/* {ticketStatusBadge(data.status)} */}
         </div>
       </div>
     </Card>

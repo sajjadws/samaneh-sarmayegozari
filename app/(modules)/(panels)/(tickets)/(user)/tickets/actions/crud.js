@@ -59,25 +59,36 @@ export const getAllData = async (options = {}) => {
   };
 };
 
-
 export const getDataById = async (id) => {
   const data = await prismadb.ticket.findUnique({
     where: {
-      id,
+      id: id,
     },
+
     include: {
       ticketMessages: {
-        include: {
-          user: true
-        }
-      }
+        orderBy: {
+          createdAt: "asc",
+        },
+      },
+
+      user: true,
     },
   });
+
+  if (!data) {
+    return {
+      ok: false,
+      status: 404,
+      data: null,
+      message: "تیکت موردنظر پیدا نشد.",
+    };
+  }
 
   return {
     ok: true,
     status: 200,
     data,
-    message: "داده ها ارسال شد.",
+    message: "اطلاعات تیکت دریافت شد.",
   };
 };

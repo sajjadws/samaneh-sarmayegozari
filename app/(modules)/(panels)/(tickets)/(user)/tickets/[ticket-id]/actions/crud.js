@@ -1,3 +1,5 @@
+"use server";
+
 import { prismadb } from "@/prisma/prismadb";
 
 export const getAllData = async (options = {}) => {
@@ -57,4 +59,52 @@ export const getAllData = async (options = {}) => {
     },
     massage: "داده ها ارسال شدند.",
   };
+};
+
+export const createItem = async ({ ticketId, content }) => {
+  try {
+    if (!ticketId || !content?.trim()) {
+      return {
+        ok: false,
+        message: "متن پیام نمی‌تواند خالی باشد.",
+      };
+    }
+
+    const ticket = await prismadb.ticket.findUnique({
+      where: {
+        id: ticketId,
+      },
+      select: {
+        id: true,
+      },
+    });
+
+    if (!ticket) {
+      return {
+        ok: false,
+        message: "تیکت موردنظر پیدا نشد.",
+      };
+    }
+
+    const message = await prismadb.ticketMessage.create({
+      data: {
+        content: content.trim(),
+        type: "QUESTION",
+        ticketId: ticketId,
+      },
+    });
+
+    return {
+      ok: true,
+      data: message,
+      message: "پیام با موفقیت ارسال شد.",
+    };
+  } catch (error) {
+    console.error("Create Ticket Message Error:", error);
+
+    return {
+      ok: false,
+      message: "ارسال پیام با خطا مواجه شد.",
+    };
+  }
 };

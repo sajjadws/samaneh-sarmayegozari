@@ -15,6 +15,7 @@ model User {
   accounts            Account[]
   Log                 Log[]
   tickets             Ticket[]
+  Team                Team[]
   sessions            Session[]
   role                Role?            @relation(fields: [roleId], references: [id])
   userInformation     UserInformation?

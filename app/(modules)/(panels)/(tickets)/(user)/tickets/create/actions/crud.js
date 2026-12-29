@@ -14,7 +14,7 @@ export const createItem = async (data, userId) => {
         ticketMessages: {
           create: {
             content: data.content,
-            type: "question",
+            type: "QUESTION",
           },
         },
       },
