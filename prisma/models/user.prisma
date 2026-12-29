@@ -7,26 +7,27 @@ model User {
   phoneNumber           String           @unique
   phoneNumberVerified   Boolean          @default(false)
   username              String?          @unique
+  registrationCompleted Boolean          @default(false)
   displayUsername       String?
+  rolePerm              String?          @default("USER")
   roleId                String?
+  role                  Role?            @relation(fields: [roleId], references: [id])
   status                UserStatus       @default(ACTIVE)
+  userInformation       UserInformation?
+  sessions              Session[]
+  accounts              Account[]
+  userPermission        UserPermission[] @relation("userPermissions")
+  assignedPermissions   UserPermission[] @relation("assignedPermissions")
   createdAt             DateTime         @default(now())
   updatedAt             DateTime         @updatedAt
-  rolePerm              String?          @default("USER")
-  registrationCompleted Boolean          @default(false)
-  accounts              Account[]
-  Log                   Log[]
-  sessions              Session[]
-  Team                  Team[]
-  tickets               Ticket[]
-  role                  Role?            @relation(fields: [roleId], references: [id])
-  userInformation       UserInformation?
-  assignedPermissions   UserPermission[] @relation("assignedPermissions")
-  userPermission        UserPermission[] @relation("userPermissions")
+
+  logs    Log[]
+  teams   Team[]
+  tickets Ticket[]
 }
 
 model UserInformation {
-  id           String   @id
+  id           String   @id @default(cuid())
   firstName    String
   lastName     String
   nationalCode String   @unique @db.VarChar(10)

@@ -13,12 +13,16 @@ export function AuthProvider({ children }) {
   const router = useRouter();
   const pathname = usePathname();
 
-  const unsuccessGetUser = (message) => {
+  const unsuccessGetUser = (message, status) => {
     setData({ globalUser: null });
     if (pathname.startsWith("/admin")) {
       router.replace(routes.auth.admin.login);
     } else {
-      router.replace(routes.auth.user.login);
+      if (status === 404) {
+        router.replace(routes.auth.user.signUp);
+      } else {
+        router.replace(routes.auth.user.login);
+      }
     }
     toast.add({
       title: message,
@@ -32,10 +36,13 @@ export function AuthProvider({ children }) {
       if (res?.ok && res?.data) {
         setData({ globalUser: res.data });
         if (res?.data?.role?.perm !== "ADMIN" && pathname.startsWith("/admin")) {
+          toast.add({
+            title: "شما به پنل کاربری بازگشتید",
+          });
           router.replace(routes.panels.user.dashboard);
         }
       } else {
-        unsuccessGetUser(res?.message);
+        unsuccessGetUser(res?.message, res?.status);
       }
     } catch (error) {
       unsuccessGetUser("مشکلی پیش آمده است.لطفا مجددا تلاش فرمایید.");

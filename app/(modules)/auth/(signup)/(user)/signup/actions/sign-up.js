@@ -1,9 +1,12 @@
 "use server";
 
+import { headers } from "next/headers";
 import { auth } from "@/lib/auth/auth";
 import { signupSchema } from "../validations/signup-schema";
 import { verificationSchema } from "../validations/verification-schema";
 import { prismadb } from "@/prisma/prismadb";
+import { CompleteInfoSchema } from "../validations/complete-info-schema";
+import { serverSession } from "@/lib/auth/server-session";
 
 export const sendVerifyCode = async (values) => {
   try {
@@ -22,9 +25,10 @@ export const sendVerifyCode = async (values) => {
 
     const user = await prismadb.user.findUnique({
       where: { phoneNumber },
+      include: { userInformation: true },
     });
 
-    if (user) {
+    if (user && user?.userInformation) {
       return {
         ok: false,
         status: 400,
@@ -32,15 +36,15 @@ export const sendVerifyCode = async (values) => {
       };
     }
 
-    const createdUser = await prismadb.user.create({
-      data: { phoneNumber },
+    const createdUser = await prismadb.user.upsert({
+      where: { phoneNumber },
+      create: { phoneNumber },
+      update: {},
     });
 
     const data = await auth.api.sendPhoneNumberOTP({
       body: { phoneNumber },
     });
-
-    console.log("dataaaaaaaaaaaaaaaaaaaaaaaaaaaa", data);
 
     return {
       ok: true,
@@ -85,8 +89,6 @@ export const checkVerifyCode = async (values) => {
       },
     });
 
-    console.log("dataaaaaaaaaaaaaaaaaaaaaaaaaaaa", data);
-
     return {
       ok: true,
       data,
@@ -102,6 +104,94 @@ export const checkVerifyCode = async (values) => {
         ok: false,
       };
     }
+
+    return {
+      message: JSON.stringify({
+        message: "Internal error",
+        error: error.message,
+      }),
+      status: 500,
+      ok: false,
+    };
+  }
+};
+
+export const completeInformation = async (values) => {
+  const session = await serverSession();
+  console.log("session", session);
+
+  try {
+    const validateData = CompleteInfoSchema.safeParse(values);
+
+    if (!validateData.success) {
+      return {
+        ok: false,
+        status: 400,
+        message: "فرمت دیتای ارسالی صحیح نمیباشد",
+        errors: validateData.error.flatten().fieldErrors,
+      };
+    }
+
+    const user = await prismadb.user.findUnique({
+      where: {
+        id: session.user.id,
+      },
+      include: {
+        userInformation: true,
+      },
+    });
+
+    if (!user) {
+      return {
+        ok: false,
+        status: 404,
+        message: "کاربر یافت نشد.",
+      };
+    }
+
+    if (user.userInformation) {
+      return {
+        ok: false,
+        status: 400,
+        message: "ثبت‌نام این کاربر قبلاً تکمیل شده است.",
+      };
+    }
+
+    await auth.api.setPassword({
+      body: {
+        newPassword: values.password,
+      },
+      headers: await headers(),
+    });
+
+    const data = await prismadb.$transaction([
+      prismadb.userInformation.create({
+        data: {
+          userId: user.id,
+          firstName: values.firstName,
+          lastName: values.lastName,
+          nationalCode: values.nationalCode,
+        },
+      }),
+
+      prismadb.user.update({
+        where: { id: user.id },
+        data: {
+          name: `${values.firstName} ${values.lastName}`,
+          registrationCompleted: true,
+        },
+      }),
+    ]);
+
+    console.log("dataaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", data);
+
+    return {
+      ok: true,
+      data,
+      message: "ثبت نام شما با موفقیت تکمیل شد.",
+    };
+  } catch (error) {
+    console.log("[CHECK_VERIFY_CODE_ERROR]", error);
 
     return {
       message: JSON.stringify({

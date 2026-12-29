@@ -43,6 +43,7 @@ export default function LoginCard() {
         title: "خوش آمدید!",
       });
       router.replace(routes.panels.admin.dashboard);
+      router.refresh();
     } else if (res?.error) {
       const { status } = res?.error;
 

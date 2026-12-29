@@ -187,13 +187,13 @@ export default function Header({ theme, setTheme }) {
               </div>
             </div>
           </label>
-          {session && session?.user ? (
-            <Link
-              href={session?.user?.rolePerm === "ADMIN" ? routes.panels.admin.dashboard : routes.panels.user.dashboard}
-            >
-              <Button className="px-4 py-2">
-                {session?.user?.rolePerm === "ADMIN" ? "ورود به پنل ادمین" : "ورود به پنل کاربری"}
-              </Button>
+          {session && session?.user?.rolePerm === "ADMIN" ? (
+            <Link href={routes.panels.admin.dashboard}>
+              <Button className="px-4 py-2">ورود به پنل ادمین</Button>
+            </Link>
+          ) : session && session?.user?.rolePerm === "USER" && session?.user?.registrationCompleted ? (
+            <Link href={routes.panels.user.dashboard}>
+              <Button className="px-4 py-2">ورود به پنل کاربری</Button>
             </Link>
           ) : (
             <Link href={routes.auth.user.login}>
