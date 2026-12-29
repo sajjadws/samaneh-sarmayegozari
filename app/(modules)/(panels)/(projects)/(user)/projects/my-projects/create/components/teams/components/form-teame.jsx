@@ -3,7 +3,7 @@
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Controller, useForm } from "react-hook-form";
 import { TeamMemberSchema } from "../validations/team-member-schema.js";
-import { Input, Button, useComboboxAnchor } from "@/miz/themes/react";
+import { Input, Button } from "@/miz/themes/react";
 import {
   Combobox,
   ComboboxInput,
@@ -12,61 +12,10 @@ import {
   ComboboxEmpty,
   ComboboxContent,
 } from "@/miz/themes/react";
+import { createUserTeam, getUsersTeam } from "../actions/crud.js";
+import { useRef, useState } from "react";
 
-const list = [
-  { id: "1", name: "علی رضایی" },
-  { id: "2", name: "John Smith" },
-  { id: "3", name: "محمد احمدی" },
-  { id: "4", name: "Michael Johnson" },
-  { id: "5", name: "زهرا کریمی" },
-  // { id: "6", name: "David Wilson" },
-  // { id: "7", name: "رضا محمدی" },
-  // { id: "8", name: "Emma Brown" },
-  // { id: "9", name: "سارا حسینی" },
-  // { id: "10", name: "James Taylor" },
-  // { id: "11", name: "مهدی مرادی" },
-  // { id: "12", name: "Olivia Davis" },
-  // { id: "13", name: "نگار موسوی" },
-  // { id: "14", name: "Daniel Miller" },
-  // { id: "15", name: "حسین کریمی" },
-  // { id: "16", name: "Sophia Anderson" },
-  // { id: "17", name: "فاطمه جعفری" },
-  // { id: "18", name: "William Thomas" },
-  // { id: "19", name: "امیر حسینی" },
-  // { id: "20", name: "Isabella Moore" },
-  // { id: "21", name: "مریم احمدی" },
-  // { id: "22", name: "Benjamin Martin" },
-  // { id: "23", name: "پارسا حیدری" },
-  // { id: "24", name: "Charlotte Lee" },
-  // { id: "25", name: "آرمان صادقی" },
-  // { id: "26", name: "Henry White" },
-  // { id: "27", name: "نیما سلیمانی" },
-  // { id: "28", name: "Amelia Harris" },
-  // { id: "29", name: "سعید اکبری" },
-  // { id: "30", name: "Lucas Clark" },
-  // { id: "31", name: "الهام نوری" },
-  // { id: "32", name: "Mia Lewis" },
-  // { id: "33", name: "محمدرضا کاظمی" },
-  // { id: "34", name: "Alexander Walker" },
-  // { id: "35", name: "نازنین رحیمی" },
-  // { id: "36", name: "Ethan Hall" },
-  // { id: "37", name: "پویا شریفی" },
-  // { id: "38", name: "Ava Young" },
-  // { id: "39", name: "حامد رستمی" },
-  // { id: "40", name: "Noah Allen" },
-  // { id: "41", name: "مهسا قاسمی" },
-  // { id: "42", name: "Grace King" },
-  // { id: "43", name: "کیان محمودی" },
-  // { id: "44", name: "Jack Wright" },
-  // { id: "45", name: "ریحانه امینی" },
-  // { id: "46", name: "Liam Scott" },
-  // { id: "47", name: "آیدا زمانی" },
-  // { id: "48", name: "Ella Green" },
-  // { id: "49", name: "سجاد عباسی" },
-  // { id: "50", name: "Leo Baker" },
-];
-
-export default function FormTeame({ initialData, onSave, onCancel }) {
+export default function FormTeame({ initialData, onSave, onCancel, projectId }) {
   const {
     register,
     handleSubmit,
@@ -76,7 +25,7 @@ export default function FormTeame({ initialData, onSave, onCancel }) {
     resolver: zodResolver(TeamMemberSchema),
 
     defaultValues: {
-      userName: initialData?.userName || "",
+      userId: initialData?.userId || "",
       post: initialData?.post || "",
       expertise: initialData?.expertise || "",
       descriptionResponsibility: initialData?.descriptionResponsibility || "",
@@ -84,12 +33,32 @@ export default function FormTeame({ initialData, onSave, onCancel }) {
 
     mode: "onChange",
   });
+  const [users, setUsers] = useState([]);
+  const [inputValue, setInputValue] = useState("");
+
+  const timerRef = useRef(null);
+
+  const handleSearch = (search) => {
+    console.log(search);
+    clearTimeout(timerRef.current);
+
+    timerRef.current = setTimeout(async () => {
+      const res = await getUsersTeam(search);
+      console.log(res);
+
+      if (res?.ok) {
+        setUsers(res.data);
+      }
+    }, 1500);
+  };
 
   const onSubmit = async (values) => {
     try {
       await onSave?.(values);
+
+      const res = await createUserTeam(projectId, values);
     } catch (error) {
-      console.error("خطا در ذخیره عضو تیم:", error);
+      console.error("خطا در ذخیره عضو به تیم:", error);
     }
   };
 
@@ -101,35 +70,52 @@ export default function FormTeame({ initialData, onSave, onCancel }) {
             <label>نام و نام خانوادگی</label>
 
             <Controller
-              name="userName"
+              name="userId"
               control={control}
               render={({ field }) => (
-                <Combobox items={list}>
-                  <ComboboxInput placeholder="Select a framework" />
+                <Combobox
+                  items={users}
+                  getItemValue={(user) => user.id}
+                  getItemLabel={(user) => user.name}
+                  value={field.value}
+                  inputValue={inputValue}
+                  onValueChange={(userId) => {
+                    field.onChange(userId);
+                  }}
+                  onInputValueChange={(value) => {
+                    setInputValue(value);
+                    handleSearch(value);
+                  }}
+                >
+                  <ComboboxInput placeholder="شماره موبایل یا نام کاربر را جستجو کنید..." />
+
                   <ComboboxContent>
-                    <ComboboxEmpty>No items found.</ComboboxEmpty>
-                    <ComboboxList>
-                      {(item) => (
-                        <ComboboxItem key={item.id} value={item.name}>
-                          {item.name}
-                        </ComboboxItem>
-                      )}
-                    </ComboboxList>
+                    {users.length == 0 ? (
+                      <ComboboxEmpty>کاربر مورد نظر یافت نشد.</ComboboxEmpty>
+                    ) : (
+                      <ComboboxList>
+                        {users.map((user) => (
+                          <ComboboxItem key={user.id} value={user.id}>
+                            {user.name}
+                          </ComboboxItem>
+                        ))}
+                      </ComboboxList>
+                    )}
                   </ComboboxContent>
                 </Combobox>
               )}
             />
 
-            {errors.userName && <small className="danger-regular-color">{errors.userName.message}</small>}
+            {errors.userId && <small className="danger-regular-color">{errors.userId.message}</small>}
           </div>
 
           <div className="d-flex gap-6">
             <div className="d-flex flex-column w-50 gap-1">
               <label>سمت</label>
 
-              <Input {...register("position")} placeholder="مثلاً مدیر پروژه" />
+              <Input {...register("post")} placeholder="مثلاً مدیر پروژه" />
 
-              {errors.position && <small className="danger-regular-color">{errors.position.message}</small>}
+              {errors.post && <small className="danger-regular-color">{errors.post.message}</small>}
             </div>
 
             <div className="d-flex flex-column w-50 gap-1">

@@ -24,8 +24,12 @@ const testData = [
   },
 ];
 
-export default function TeameInfo({ setStep }) {
+export default function TeameInfo({ setStep, projectId }) {
   const [isOpen, setIsOpen] = useState(false);
+
+  // const handleSubmitFormTeam = async () => {
+  // };
+
   return (
     <>
       <div className="bg-card-color radius-all-normal shadow-light px-6 py-6">
@@ -77,7 +81,8 @@ export default function TeameInfo({ setStep }) {
         onClose={() => setIsOpen(false)}
         className="radius-all-large bg-color"
       >
-        <FormTeame onCancel={() => setIsOpen(false)}/>
+        {/* <FormTeame initialData={teamData} onCancel={() => setIsOpen(false)} onSave={handleSubmitFormTeam}/> */}
+        <FormTeame projectId={projectId} onCancel={() => setIsOpen(false)}/>
       </Modal>
     </>
   );

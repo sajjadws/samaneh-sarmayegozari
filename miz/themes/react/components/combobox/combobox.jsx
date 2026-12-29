@@ -2,16 +2,35 @@
 
 import { Combobox as ComboboxPrimitive } from "@base-ui/react";
 import { cn } from "cn";
-import { createContext, useContext, useRef } from "react";
+import { createContext, useContext, useMemo, useRef } from "react";
 
 const ComboboxAnchorContext = createContext(null);
 
-function Combobox({ className, children, ...props }) {
+// function Combobox({ className, children, ...props }) {
+//   const anchorRef = useRef(null);
+
+//   return (
+//     <ComboboxAnchorContext.Provider value={anchorRef}>
+//       <ComboboxPrimitive.Root data-slot="combobox" className={cn("combobox", className)} {...props}>
+//         {children}
+//       </ComboboxPrimitive.Root>
+//     </ComboboxAnchorContext.Provider>
+//   );
+// }
+
+function Combobox({ className, children, items, getItemValue, getItemLabel, ...props }) {
   const anchorRef = useRef(null);
+
+  const comboItems = useMemo(() => {
+    return ComboboxPrimitive.createItems(items || [], {
+      getValue: getItemValue,
+      getLabel: getItemLabel,
+    });
+  }, [items, getItemValue, getItemLabel]);
 
   return (
     <ComboboxAnchorContext.Provider value={anchorRef}>
-      <ComboboxPrimitive.Root data-slot="combobox" className={cn("combobox", className)} {...props}>
+      <ComboboxPrimitive.Root data-slot="combobox" className={cn("combobox", className)} items={comboItems} {...props}>
         {children}
       </ComboboxPrimitive.Root>
     </ComboboxAnchorContext.Provider>

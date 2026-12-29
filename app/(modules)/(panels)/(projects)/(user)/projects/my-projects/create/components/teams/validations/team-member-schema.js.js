@@ -1,7 +1,7 @@
 import { z } from "zod";
 
 export const TeamMemberSchema = z.object({
-  userName: z.string().min(1, "انتخاب نام و نام خانوادگی الزامی است."),
+  userId: z.string().min(1, "انتخاب کاربر الزامی است."),
 
   post: z.string().trim().min(2, "سمت باید حداقل ۲ کاراکتر باشد.").max(100, "سمت نباید بیشتر از ۱۰۰ کاراکتر باشد."),
 

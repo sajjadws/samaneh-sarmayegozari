@@ -12,7 +12,7 @@ import SuccessProject from "./components/success-project";
 export default function CreateProject() {
   const [step, setStep] = useState(2);
 
-  const [projectId, setProjectId] = useState("cmy6z3g39000l08u8j10cghci");
+  const [projectId, setProjectId] = useState("cmy8xwegb00007wu8pzlnswkx");
 
   const [formData, setFormData] = useState({
     title: "",
@@ -36,7 +36,7 @@ export default function CreateProject() {
 
       {step === 1 && <PhaseInfo projectId={projectId} setStep={setStep} />}
 
-      {step === 2 && <TeameInfo formData={formData} updateField={updateField} setStep={setStep} />}
+      {step === 2 && <TeameInfo projectId={projectId} formData={formData} updateField={updateField} setStep={setStep} />}
 
       {step === 3 && <DocumentsProjects projectId={projectId} formData={formData} updateField={updateField} setStep={setStep} />}
 
