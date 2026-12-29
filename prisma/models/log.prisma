@@ -3,9 +3,9 @@ model Log {
   description String
   type        LogType
   userId      String
-  user        User     @relation(fields: [userId], references: [id])
   createdAt   DateTime @default(now())
   updatedAt   DateTime @updatedAt
+  user        User     @relation(fields: [userId], references: [id])
 }
 
 enum LogType {
@@ -14,7 +14,3 @@ enum LogType {
   update
   delete
 }
-
-// model AddToUser {
-//   logs Log[]
-// }

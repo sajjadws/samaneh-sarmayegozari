@@ -14,7 +14,7 @@ import { Button } from "@/miz/themes/react";
 import { Textarea } from "@/miz/themes/react/textarea/textarea";
 import { CreateTicketSchema } from "./validation/create-ticket-schema";
 import { IconSend } from "@tabler/icons-react";
-// import SubmitButton from "@/miz/themes/react/submit-button/submit-button";
+import SubmitButton from "@/miz/themes/react/submit-button/submit-button";
 import { useState } from "react";
 import { handleCreateTicket } from "./actions/crud";
 
@@ -93,15 +93,10 @@ export default function CreateTickets(isLoading) {
             )}
           />
           <div className="d-flex justify-content-end">
-            {/* <SubmitButton loading={isLoading} className="w-fit-content">
+            <SubmitButton loading={loading} className="w-fit-content">
               ارسال تیکت
               <IconSend size={18} />
-            </SubmitButton> */}
-
-            <Button type="submit" disabled={loading} className="w-fit-content" variant="default">
-              <span>ارسال تیکت</span>
-              <IconSend size={18} />
-            </Button>
+            </SubmitButton>
           </div>
         </FieldGroup>
       </form>

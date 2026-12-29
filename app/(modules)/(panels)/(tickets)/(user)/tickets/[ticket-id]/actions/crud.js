@@ -1,6 +1,8 @@
 "use server";
 
+import { headers } from "next/headers";
 import { prismadb } from "@/prisma/prismadb";
+import { auth } from "@/lib/auth/auth";
 
 export const getAllData = async (options = {}) => {
   const searchString = options.q;
@@ -70,6 +72,26 @@ export const createItem = async ({ ticketId, content }) => {
       };
     }
 
+    const session = await auth.api.getSession({
+      headers: await headers(),
+    });
+
+    if (!session) {
+      return {
+        ok: false,
+        message: "لطفاً ابتدا وارد حساب کاربری شوید.",
+      };
+    }
+
+    const messageType = session.user.role === "USER" ? "QUESTION" : session.user.role === "ADMIN" ? "RESPONSE" : null;
+
+    if (!messageType) {
+      return {
+        ok: false,
+        message: "شما مجوز ارسال پیام ندارید.",
+      };
+    }
+
     const ticket = await prismadb.ticket.findUnique({
       where: {
         id: ticketId,
@@ -89,8 +111,8 @@ export const createItem = async ({ ticketId, content }) => {
     const message = await prismadb.ticketMessage.create({
       data: {
         content: content.trim(),
-        type: "QUESTION",
-        ticketId: ticketId,
+        type: messageType,
+        ticketId: ticket.id,
       },
     });
 

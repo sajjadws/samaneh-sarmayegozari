@@ -1,39 +1,40 @@
 model User {
-  id                  String           @id @default(cuid())
-  name                String?
-  image               String?
-  email               String?          @unique
-  emailVerified       Boolean          @default(false)
-  phoneNumber         String           @unique
-  phoneNumberVerified Boolean          @default(false)
-  username            String?          @unique
-  displayUsername     String?
-  rolePerm            String?          @default("USER")
-  roleId              String?
-  status              UserStatus       @default(ACTIVE)
-  createdAt           DateTime         @default(now())
-  updatedAt           DateTime         @updatedAt
-  accounts            Account[]
-  Log                 Log[]
-  tickets             Ticket[]
-  Team                Team[]
-  sessions            Session[]
-  role                Role?            @relation(fields: [roleId], references: [id])
-  userInformation     UserInformation?
-  assignedPermissions UserPermission[] @relation("assignedPermissions")
-  userPermission      UserPermission[] @relation("userPermissions")
+  id                    String           @id @default(cuid())
+  name                  String?
+  image                 String?
+  email                 String?          @unique
+  emailVerified         Boolean          @default(false)
+  phoneNumber           String           @unique
+  phoneNumberVerified   Boolean          @default(false)
+  username              String?          @unique
+  displayUsername       String?
+  roleId                String?
+  status                UserStatus       @default(ACTIVE)
+  createdAt             DateTime         @default(now())
+  updatedAt             DateTime         @updatedAt
+  rolePerm              String?          @default("USER")
+  registrationCompleted Boolean          @default(false)
+  accounts              Account[]
+  Log                   Log[]
+  sessions              Session[]
+  Team                  Team[]
+  tickets               Ticket[]
+  role                  Role?            @relation(fields: [roleId], references: [id])
+  userInformation       UserInformation?
+  assignedPermissions   UserPermission[] @relation("assignedPermissions")
+  userPermission        UserPermission[] @relation("userPermissions")
 }
 
 model UserInformation {
   id           String   @id
   firstName    String
   lastName     String
-  nationalCode String?  @unique @db.VarChar(10)
-  avatar       String   @default("/public/media/images/profile.jpg")
+  nationalCode String   @unique @db.VarChar(10)
+  avatar       String?
   userId       String   @unique
   createdAt    DateTime @default(now())
   updatedAt    DateTime @updatedAt
-  user         User     @relation(fields: [userId], references: [id])
+  user         User     @relation(fields: [userId], references: [id], onDelete: Cascade)
 }
 
 enum UserStatus {

@@ -1,26 +1,22 @@
 model Ticket {
-  id        String       @id @default(cuid())
-  title     String
-  status    TicketStatus @default(ONREAD)
-  createdAt DateTime     @default(now())
-  updatedAt DateTime     @updatedAt
-
-  userId String
-  user   User   @relation(fields: [userId], references: [id])
-
+  id             String          @id @default(cuid())
+  title          String
+  status         TicketStatus    @default(ONREAD)
+  createdAt      DateTime        @default(now())
+  updatedAt      DateTime        @updatedAt
+  userId         String
+  user           User            @relation(fields: [userId], references: [id])
   ticketMessages TicketMessage[]
 }
 
 model TicketMessage {
-  id      String            @id @default(cuid())
-  content String
-  type    TicketMessageType @default(QUESTION)
-
+  id        String            @id @default(cuid())
+  content   String
+  type      TicketMessageType @default(now())
   ticketId  String
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
-
-  ticket Ticket @relation(fields: [ticketId], references: [id])
+  createdAt DateTime          @default(now())
+  updatedAt DateTime          @updatedAt
+  ticket    Ticket            @relation(fields: [ticketId], references: [id])
 }
 
 enum TicketMessageType {
