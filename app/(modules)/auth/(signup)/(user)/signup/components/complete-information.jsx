@@ -1,5 +1,6 @@
 "use client";
 
+import { useRouter } from "next/navigation.js";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Controller, useForm } from "react-hook-form";
 import { Field, FieldError, FieldGroup } from "@/miz/themes/react/field/field";
@@ -13,8 +14,12 @@ import {
 } from "@/miz/themes/react/input-group/input-group";
 import { IconUser, IconUserCircle, IconListCheck, IconLock } from "@tabler/icons-react";
 import SubmitButton from "@/miz/themes/react/submit-button/submit-button.jsx";
+import { completeInformation } from "../actions/sign-up.js";
+import { routes } from "@/lib/routes/routes.js";
 
 export default function CompleteInformation({ defaultValues }) {
+  const router = useRouter();
+
   const form = useForm({
     resolver: zodResolver(CompleteInfoSchema),
     defaultValues: {
@@ -26,21 +31,30 @@ export default function CompleteInformation({ defaultValues }) {
     mode: "onChange",
   });
 
+  const {
+    handleSubmit,
+    control,
+    formState: { isSubmitting },
+  } = form;
+
   async function onSubmit(values) {
-    const res = await sendVerifyCode(values);
+    const res = await completeInformation(values);
 
     if (res?.ok) {
-      toast.add({
-        title: res?.message,
-      });
+      router.replace(routes.panels.user.dashboard);
+      router.refresh();
     }
+
+    toast.add({
+      title: res?.message,
+    });
   }
 
   return (
     <form
       className="d-flex flex-column txt-align-center w-100 gap-8"
       id="form-rhf-input"
-      onSubmit={form.handleSubmit(onSubmit)}
+      onSubmit={handleSubmit(onSubmit)}
     >
       <div className="d-flex flex-column align-items-center justify-content-center gap-2">
         <h1 className="txt-size-big-title primary-color font-weight-bold txt-wrap-nowrap">تکمیل اطلاعات حساب</h1>
@@ -54,12 +68,13 @@ export default function CompleteInformation({ defaultValues }) {
       <FieldGroup className="d-flex flex-column gap-6">
         <Controller
           name="firstName"
-          control={form.control}
+          control={control}
           render={({ field, fieldState }) => (
             <Field className="d-flex flex-column gap-6">
               <InputGroup aria-invalid={fieldState.invalid}>
                 <InputGroupInput
                   {...field}
+                  disabled={isSubmitting}
                   type="text"
                   placeholder="نام"
                   className="font-weight-regular txt-size-subtitle py-4"
@@ -76,12 +91,13 @@ export default function CompleteInformation({ defaultValues }) {
         />
         <Controller
           name="lastName"
-          control={form.control}
+          control={control}
           render={({ field, fieldState }) => (
             <Field className="d-flex flex-column gap-6">
               <InputGroup aria-invalid={fieldState.invalid}>
                 <InputGroupInput
                   {...field}
+                  disabled={isSubmitting}
                   type="text"
                   placeholder="نام خانوادگی"
                   className="font-weight-regular txt-size-subtitle py-4"
@@ -98,12 +114,13 @@ export default function CompleteInformation({ defaultValues }) {
         />
         <Controller
           name="nationalCode"
-          control={form.control}
+          control={control}
           render={({ field, fieldState }) => (
             <Field className="d-flex flex-column gap-6">
               <InputGroup aria-invalid={fieldState.invalid}>
                 <InputGroupInput
                   {...field}
+                  disabled={isSubmitting}
                   type="number"
                   placeholder="کد ملی"
                   className="font-weight-regular txt-size-subtitle py-4"
@@ -121,12 +138,13 @@ export default function CompleteInformation({ defaultValues }) {
 
         <Controller
           name="password"
-          control={form.control}
+          control={control}
           render={({ field, fieldState }) => (
             <Field className="d-flex flex-column gap-6">
               <InputGroup aria-invalid={fieldState.invalid}>
                 <InputGroupInput
                   {...field}
+                  disabled={isSubmitting}
                   type="password"
                   placeholder="رمز عبور"
                   className="font-weight-regular txt-size-subtitle py-4"
@@ -142,7 +160,9 @@ export default function CompleteInformation({ defaultValues }) {
           )}
         />
 
-        <SubmitButton className="txt-size-normal py-5">ایجاد حساب</SubmitButton>
+        <SubmitButton loading={isSubmitting} className="txt-size-normal py-5">
+          ایجاد حساب
+        </SubmitButton>
       </FieldGroup>
     </form>
   );

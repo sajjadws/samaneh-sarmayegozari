@@ -21,7 +21,6 @@ export default function UserSignUp() {
   console.log(defaultValues);
 
   const handleChangeStep = (step = 0, values = {}) => {
-    console.log("values", values);
     setDefaultValues((prev) => ({ ...prev, ...values }));
     setStep(step);
   };

@@ -1,4 +1,5 @@
 require("dotenv").config();
+const { hashPassword } = require("better-auth/crypto");
 const { auth } = require("../lib/auth/auth");
 const { prismadb } = require("./prismadb");
 
@@ -89,6 +90,7 @@ async function main() {
         username: "admin",
         password: "admin123",
         phoneNumber: "09012345678",
+        rememberMe: true,
       },
     });
 
@@ -108,6 +110,26 @@ async function main() {
       where: { id: admin.id },
       data: { roleId: adminRole.id },
     });
+
+    const account = await prismadb.account.findFirst({
+      where: {
+        userId: admin.id,
+        providerId: "credential",
+      },
+    });
+
+    if (!account) {
+      const hashedPassword = await hashPassword("admin123");
+
+      await prismadb.account.create({
+        data: {
+          userId: admin.id,
+          accountId: admin.id,
+          providerId: "credential",
+          password: hashedPassword,
+        },
+      });
+    }
   }
 
   console.log("ADMIN user created/updated");

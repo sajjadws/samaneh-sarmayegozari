@@ -39,6 +39,9 @@ export default function SignUpCard({ handleChangeStep, defaultValues }) {
 
     if (res?.ok) {
       handleChangeStep(1, res?.data);
+      toast.add({
+        title: res?.message,
+      });
     } else {
       toast.add({
         title: res?.message,
