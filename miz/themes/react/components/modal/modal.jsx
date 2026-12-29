@@ -1,6 +1,7 @@
 "use client";
 
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from "@/miz/themes/react/dialog/dialog";
+import { cn } from "cn";
 
 export const Modal = ({
   title,
@@ -32,7 +33,7 @@ export const Modal = ({
         ) : (
           empty
         )}
-        <div className="w-full gap-3 border-color bw-1 bt-style-solid pt-7">{children}</div>
+        <div className={cn("w-100 gap-3 pt-7", (title == " ") ? "" : "border-color bw-1 bt-style-solid")}>{children}</div>
       </DialogContent>
     </Dialog>
   );

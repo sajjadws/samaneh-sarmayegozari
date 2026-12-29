@@ -2,59 +2,47 @@
 
 import { Button, DataTable, Separator, toast } from "@/miz/themes/react";
 import { IconArrowLeft, IconArrowRight, IconPlus } from "@tabler/icons-react";
-import { columns } from "./components/columns";
+import { getColumns } from "./components/columns";
 import { Modal } from "@/miz/themes/react";
 import FormPhase from "./components/form-phase";
 import { Suspense, useEffect, useState } from "react";
-import { createPhase } from "./actions/create-phase";
-import { getDataById } from "./actions/crud";
+import { getDataByProjectId, createPhase } from "./actions/crud";
 
 export default function PhaseInfo({ setStep, projectId }) {
   const [isOpen, setIsOpen] = useState(false);
   const [data, setData] = useState([]);
 
   const giveData = async () => {
-    const res = await getDataById(projectId);
+    const res = await getDataByProjectId(projectId);
 
-    setData((prev) => [...prev, res.data]);
+    if (res?.ok) {
+      setData(res.data);
+    }
   };
+
+  useEffect(() => {
+    if (projectId) {
+      giveData();
+    }
+  }, [projectId]);
 
   const handleSave = async (values) => {
     const res = await createPhase(values, projectId);
 
     if (res?.ok) {
       setData((prev) => [...prev, res.data]);
+
       setIsOpen(false);
+
       toast.add({
-        title: res?.message,
+        title: res.message,
       });
     }
 
     return res;
   };
 
-  useEffect(() => {
-    if (projectId) {
-      console.log(giveData());
-    }
-  }, [projectId]);
-
-  // const testData = [
-  //   {
-  //     firstName: "TK-001",
-  //     lastName: "مشکل در ورود عملیات واریز وجه",
-  //     age: "علی رضایی",
-  //     status: "1405/01/01",
-  //     progress: 916,
-  //   },
-  //   {
-  //     firstName: "TK-002",
-  //     lastName: "پیگیری وضعیت سرمایه گذاری",
-  //     age: "اسما مهدوی",
-  //     status: "1405/01/03",
-  //     progress: 988,
-  //   },
-  // ];
+  const columns = getColumns(setData);
 
   return (
     <>

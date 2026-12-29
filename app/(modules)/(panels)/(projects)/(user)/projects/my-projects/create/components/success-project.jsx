@@ -1,5 +1,6 @@
 "use client";
 
+import { routes } from "@/lib/routes/routes";
 import { Button } from "@/miz/themes/react";
 import { IconCircleCheck } from "@tabler/icons-react";
 import Link from "next/link";
@@ -9,10 +10,10 @@ export default function SuccessProject({ project, onViewDetails, onDashboard }) 
 
   return (
     <div
-      className="project-success-overlay position-fixed z-index-10 d-flex align-items-center bg-color justify-content-center w-100 px-3 py-3"
+      className="project-success-overlay z-index-10 d-flex align-items-center bg-color justify-content-center w-100 px-3 py-3"
       dir="rtl"
     >
-      <div className="bg-color radius-all-medium d-flex position-relative flex-column align-items-center w-md-80 w-sm-100 h-80 w-60 gap-4 p-10">
+      <div className="bg-color radius-all-medium d-flex w-100 flex-column align-items-center gap-4 p-10">
         <div className="success-icon-wrapper radius-all-full bg-primary-light-color">
           <IconCircleCheck size={90} stroke={1.1} />
         </div>

@@ -3,8 +3,27 @@
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Controller, useForm } from "react-hook-form";
 import { phaseSchema } from "../validations/phase-chema";
-import { Separator, Field, FieldError, FieldGroup, FieldLabel, Input, Button } from "@/miz/themes/react";
+import { Field, FieldError, FieldGroup, FieldLabel, Input, Button } from "@/miz/themes/react";
 import { PersianDatePicker } from "@/miz/themes/react";
+
+const toEnglishDigits = (value) =>
+  String(value).replace(/[۰-۹٠-٩]/g, (digit) => {
+    const index = "۰۱۲۳۴۵۶۷۸۹".indexOf(digit);
+    return String(index === -1
+      ? "٠١٢٣٤٥٦٧٨٩".indexOf(digit)
+      : index);
+  });
+
+const formatNumber = (value) => {
+  if (value === "" || value == null) return "";
+
+  return toEnglishDigits(value)
+    .replace(/,/g, "")
+    .replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+};
+
+const removeFormatting = (value) =>
+  toEnglishDigits(value).replace(/,/g, "");
 
 export default function FormPhase({ initialData, onSave, onCancel }) {
   const {
@@ -85,7 +104,22 @@ export default function FormPhase({ initialData, onSave, onCancel }) {
 
             <Field className="d-flex flex-column gap-1">
               <FieldLabel>مبلغ هدف (تومان)</FieldLabel>
-              <Input type="number" {...register("targetAmount")} />
+
+              <Controller
+                name="targetAmount"
+                control={control}
+                render={({ field }) => (
+                  <Input
+                    type="text"
+                    value={formatNumber(field.value)}
+                    onChange={(e) => {
+                      const value = removeFormatting(e.target.value);
+                      field.onChange(value);
+                    }}
+                  />
+                )}
+              />
+
               {errors.targetAmount && (
                 <FieldError className="danger-regular-color">{errors.targetAmount.message}</FieldError>
               )}
@@ -93,19 +127,52 @@ export default function FormPhase({ initialData, onSave, onCancel }) {
 
             <Field className="d-flex flex-column gap-1">
               <FieldLabel>درآمد پیش‌بینی شده (تومان)</FieldLabel>
-              <Input type="number" {...register("projectedRevenue")} />
+
+              <Controller
+                name="projectedRevenue"
+                control={control}
+                render={({ field }) => (
+                  <Input
+                    type="text"
+                    value={formatNumber(field.value)}
+                    onChange={(e) => {
+                      const value = removeFormatting(e.target.value);
+                      field.onChange(value);
+                    }}
+                  />
+                )}
+              />
+
               {errors.projectedRevenue && (
                 <FieldError className="danger-regular-color">{errors.projectedRevenue.message}</FieldError>
               )}
             </Field>
 
             <Field className="d-flex flex-column gap-1">
-              <FieldLabel>سود پیش‌بینی شده (تومان)</FieldLabel>
-              <Input type="number" {...register("projectedProfit")} />
-              {errors.projectedProfit && (
-                <FieldError className="danger-regular-color">{errors.projectedProfit.message}</FieldError>
-              )}
-            </Field>
+  <FieldLabel>سود پیش‌بینی شده (تومان)</FieldLabel>
+
+  <Controller
+    name="projectedProfit"
+    control={control}
+    render={({ field }) => (
+      <Input
+        type="text"
+        inputMode="numeric"
+        value={formatNumber(field.value)}
+        onChange={(e) => {
+          const value = removeFormatting(e.target.value);
+          field.onChange(value);
+        }}
+      />
+    )}
+  />
+
+  {errors.projectedProfit && (
+    <FieldError className="danger-regular-color">
+      {errors.projectedProfit.message}
+    </FieldError>
+  )}
+</Field>
 
             <div className="d-flex justify-content-end gap-3">
               <Button type="submit" disabled={isSubmitting}>

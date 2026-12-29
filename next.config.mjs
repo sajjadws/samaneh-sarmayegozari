@@ -5,6 +5,9 @@ const nextConfig = {
   reactCompiler: true,
   experimental: {
     agentFeedback: true,
+    serverActions: {
+      bodySizeLimit: "20mb",
+    },
   },
 };
 

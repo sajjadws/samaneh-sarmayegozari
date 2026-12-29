@@ -1,11 +1,39 @@
 import { z } from "zod";
-import { jalaaliMonthLength } from "jalaali-js";
+import { jalaaliMonthLength, toJalaali } from "jalaali-js";
+
+const INT_MAX = 2147483647;
+const INT_MIN = -2147483648;
 
 const toEnglishDigits = (value) =>
   String(value)
     .replace(/[۰-۹]/g, (digit) => "۰۱۲۳۴۵۶۷۸۹".indexOf(digit))
     .replace(/[٠-٩]/g, (digit) => "٠١٢٣٤٥٦٧٨٩".indexOf(digit));
 
+// تبدیل Date به تاریخ شمسی
+const dateToJalaliString = (value) => {
+  if (!(value instanceof Date) || Number.isNaN(value.getTime())) {
+    return "";
+  }
+
+  const { jy, jm, jd } = toJalaali(value.getUTCFullYear(), value.getUTCMonth() + 1, value.getUTCDate());
+
+  return `${jy}/${String(jm).padStart(2, "0")}/${String(jd).padStart(2, "0")}`;
+};
+
+// تبدیل ورودی تاریخ به رشته
+const datePreprocess = (value) => {
+  if (value instanceof Date) {
+    return dateToJalaliString(value);
+  }
+
+  if (typeof value === "string") {
+    return value.trim();
+  }
+
+  return "";
+};
+
+// اعتبارسنجی تاریخ شمسی
 const normalizeDate = (value) => {
   if (!value || typeof value !== "string") return null;
 
@@ -29,12 +57,39 @@ const normalizeDate = (value) => {
   return `${year}${String(month).padStart(2, "0")}${String(day).padStart(2, "0")}`;
 };
 
-const amountSchema = z
-  .string()
-  .trim()
-  .regex(/^\d+$/, "مبلغ باید عدد صحیح باشد.")
-  .refine((value) => Number(value) > 0, "مبلغ باید بزرگ‌تر از صفر باشد.")
-  .refine((value) => Number.isSafeInteger(Number(value)), "مبلغ بیش از حد مجاز است.");
+const amountPreprocess = (value) => {
+  if (typeof value === "number") {
+    return Number.isFinite(value) ? String(value) : "";
+  }
+
+  if (typeof value === "string") {
+    return toEnglishDigits(value.trim());
+  }
+
+  return "";
+};
+
+// اعتبارسنجی مبلغ با محدوده Int
+const amountSchema = z.preprocess(
+  amountPreprocess,
+  z
+    .string()
+    .min(1, "وارد کردن مبلغ الزامی است.")
+    .regex(/^\d+$/, "مبلغ باید عدد صحیح باشد.")
+    .refine((value) => Number.isInteger(Number(value)), "مبلغ باید عدد صحیح باشد.")
+    .refine((value) => Number(value) > 0, "مبلغ باید بزرگ‌تر از صفر باشد.")
+    .refine((value) => Number(value) <= INT_MAX, `حداکثر مبلغ مجاز ${INT_MAX} است.`),
+);
+
+// اعتبارسنجی تاریخ
+const dateSchema = (fieldName) =>
+  z.preprocess(
+    datePreprocess,
+    z
+      .string()
+      .min(1, `${fieldName} را انتخاب کنید.`)
+      .refine((value) => normalizeDate(value) !== null, `${fieldName} معتبر نیست.`),
+  );
 
 export const phaseSchema = z
   .object({
@@ -50,15 +105,8 @@ export const phaseSchema = z
       .min(10, "توضیحات فاز حداقل باید ۱۰ کاراکتر باشد.")
       .max(500, "توضیحات حداکثر باید ۵۰۰ کاراکتر باشد."),
 
-    startDate: z
-      .string()
-      .min(1, "تاریخ شروع را انتخاب کنید.")
-      .refine((value) => normalizeDate(value) !== null, "تاریخ شروع معتبر نیست."),
-
-    endDate: z
-      .string()
-      .min(1, "تاریخ پایان را انتخاب کنید.")
-      .refine((value) => normalizeDate(value) !== null, "تاریخ پایان معتبر نیست."),
+    startDate: dateSchema("تاریخ شروع"),
+    endDate: dateSchema("تاریخ پایان"),
 
     targetAmount: amountSchema,
     projectedRevenue: amountSchema,
