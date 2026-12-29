@@ -15,19 +15,64 @@ import { Checkbox } from "@/miz/themes/react/checkbox/checkbox";
 import Link from "next/link";
 import SubmitButton from "@/miz/themes/react/submit-button/submit-button";
 import { routes } from "@/lib/routes/routes";
+import { useRouter } from "next/navigation";
+import { signIn } from "@/lib/auth/client-session";
+import { toast } from "@/miz/themes/react";
 
 export default function LoginCard() {
+  const router = useRouter();
+
   const form = useForm({
     resolver: zodResolver(loginSchema),
     defaultValues: {
       phoneNumber: "",
       password: "",
+      rememberMe: true,
     },
     mode: "onChange",
   });
 
+  const {
+    handleSubmit,
+    control,
+    formState: { isSubmitting },
+  } = form;
+
+  async function onSubmit(values) {
+    console.log("values", values);
+    const res = await signIn.phoneNumber(values);
+
+    if (res?.data) {
+      toast.add({
+        title: "خوش آمدید!",
+      });
+      router.replace(routes.panels.user.dashboard);
+      router.refresh();
+    } else if (res?.error) {
+      const { status } = res?.error;
+
+      if (status === 401) {
+        toast.add({
+          title: "نام کاربری یا رمز عبور اشتباه می‌باشد.",
+        });
+      } else {
+        toast.add({
+          title: "مشکلی پیش آمده است.لطفا مجددا تلاش فرمایید.",
+        });
+      }
+    } else {
+      toast.add({
+        title: "مشکلی پیش آمده است.لطفا مجددا تلاش فرمایید.",
+      });
+    }
+  }
+
   return (
-    <form className="d-flex flex-column txt-align-center w-100 gap-8" id="form-rhf-input">
+    <form
+      onSubmit={handleSubmit(onSubmit)}
+      className="d-flex flex-column txt-align-center w-100 gap-8"
+      id="form-rhf-input"
+    >
       <div className="d-flex flex-column align-items-center justify-content-center gap-2">
         <h1 className="txt-size-big-title primary-color font-weight-bold txt-wrap-nowrap">ورور به حساب کاربری</h1>
         <p className="txt-size-normal secondary-text-color font-weight-medium">
@@ -37,12 +82,13 @@ export default function LoginCard() {
       <FieldGroup className="d-flex flex-column gap-6">
         <Controller
           name="phoneNumber"
-          control={form.control}
+          control={control}
           render={({ field, fieldState }) => (
             <Field className="d-flex flex-column gap-6">
               <InputGroup aria-invalid={fieldState.invalid}>
                 <InputGroupInput
                   {...field}
+                  disabled={isSubmitting}
                   type="number"
                   placeholder="شماره موبایل"
                   className="font-weight-regular txt-size-subtitle py-4"
@@ -63,12 +109,13 @@ export default function LoginCard() {
         />
         <Controller
           name="password"
-          control={form.control}
+          control={control}
           render={({ field, fieldState }) => (
             <Field className="d-flex flex-column gap-6">
               <InputGroup aria-invalid={fieldState.invalid}>
                 <InputGroupInput
                   {...field}
+                  disabled={isSubmitting}
                   type="password"
                   placeholder="رمز عبور"
                   dir="ltr"
@@ -89,20 +136,29 @@ export default function LoginCard() {
           )}
         />
 
-        <Field orientation="horizontal">
-          <Checkbox
-            id="form-rhf-checkbox-responses"
-            name={form.name}
-            checked={form.value}
-            onCheckedChange={form.onChange}
-          />
-          <FieldLabel htmlFor="form-rhf-checkbox-responses" className="secondary-text-color txt-size-small">
-            من را به خاطر بسپار.
-          </FieldLabel>
-        </Field>
-        <Link className="w-100" href={routes.panels.user.dashboard}>
-          <SubmitButton title="ورود" className="txt-size-normal w-100 py-5" />
-        </Link>
+        <Controller
+          name="rememberMe"
+          control={control}
+          render={({ field, fieldState }) => (
+            <Field orientation="horizontal" data-invalid={fieldState.invalid}>
+              <Checkbox
+                id="rememberMe"
+                disabled={isSubmitting}
+                name={field.name}
+                checked={field.value}
+                onCheckedChange={field.onChange}
+              />
+              <FieldLabel htmlFor="rememberMe" className="secondary-text-color txt-size-small">
+                من را به خاطر بسپار.
+              </FieldLabel>
+            </Field>
+          )}
+        />
+
+        <SubmitButton loading={isSubmitting} className="txt-size-normal w-100 py-5">
+          ورود
+        </SubmitButton>
+
         <div className="text-center">
           <Link href={routes.auth.user.forgotPassword} className="txt-size-subtitle secondary-color">
             رمز عبور خود را فراموش کرده اید؟

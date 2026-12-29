@@ -1,20 +1,9 @@
-"use client";
-
 import Image from "next/image";
 import LoginCard from "./components/login-card";
-import { useState } from "react";
-import { IconArrowLeft } from "@tabler/icons-react";
-
-import { useRouter } from "next/navigation";
 import BackHelper from "@/components/handle-back";
 
 export default function UserLogin() {
-  const router = useRouter();
-  const [isDark, setIsDark] = useState(false);
-  const [userData, setUserData] = useState({
-    phoneNumber: "",
-    password: "",
-  });
+  const isDark = false;
 
   return (
     <div id="user-login" className="section bg-color p-0">
@@ -22,7 +11,7 @@ export default function UserLogin() {
         <div className="h-100vh block p-5">
           <div className="card-shadow bg-color radius-all-large d-flex flex-column align-items-center justify-content-center shadow-light h-100 w-100 gap-4 overflow-hidden">
             <div className="d-flex flex-column align-items-center justify-content-center p-sm-2 h-100 w-100 gap-5 p-12">
-              <LoginCard userData={userData} />
+              <LoginCard />
             </div>
           </div>
         </div>
