@@ -21,7 +21,6 @@ model Project {
 
 model Team {
   id                        String   @id @default(cuid())
-  fullName                  String
   post                      String
   expertise                 String
   descriptionResponsibility String
