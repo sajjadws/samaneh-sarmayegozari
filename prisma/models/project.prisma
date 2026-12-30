@@ -28,11 +28,6 @@ model Transaction {
   project   Project         @relation(fields: [projectId], references: [id])
   user      User            @relation(fields: [userId], references: [id])
 }
-
-enum TransactionType {
-  PARTICIPATION
-}
-
 model Team {
   id                        String   @id @default(cuid())
   post                      String
@@ -60,7 +55,6 @@ model Phase {
   projectId        String
   project          Project   @relation(fields: [projectId], references: [id])
 }
-
 model ProjectFile {
   id          String          @id @default(cuid())
   url         String
@@ -101,4 +95,8 @@ enum ProjectStatus {
   UPCOMING
   FUNDRAISING_FAILED
   SETTLED
+}
+
+enum TransactionType {
+  PARTICIPATION
 }
