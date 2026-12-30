@@ -21,9 +21,10 @@ model User {
   createdAt             DateTime         @default(now())
   updatedAt             DateTime         @updatedAt
 
-  logs    Log[]
-  teams   Team[]
-  tickets Ticket[]
+  logs         Log[]
+  teams        Team[]
+  tickets      Ticket[]
+  transactions Transaction[]
 }
 
 model UserInformation {
