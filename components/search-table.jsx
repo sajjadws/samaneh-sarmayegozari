@@ -7,7 +7,7 @@ import { Field, FieldGroup, InputGroup, InputGroupAddon, InputGroupInput } from 
 import { useRouter, useSearchParams } from "next/navigation";
 import { IconSearch } from "@tabler/icons-react";
 
-export default function SearchTable({ query, queryTitle }) {
+export default function SearchTable({ query, queryTitle, onChange }) {
   const searchParams = useSearchParams();
   const form = useForm({
     defaultValues: { search: query },
@@ -21,6 +21,7 @@ export default function SearchTable({ query, queryTitle }) {
 
     timerRef.current = setTimeout(() => {
       pushQuery(searchQuery);
+      onChange?.(searchQuery);
     }, 1500);
   }
 

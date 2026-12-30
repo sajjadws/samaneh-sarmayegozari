@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 import SearchTable from "@/components/search-table";
 import { Suspense } from "react";
@@ -10,13 +10,14 @@ import { UrlCombobox } from "./Combobox-fillter";
 import UrlRangeFilter from "./UrlRangeFilter";
 import { IconTrash } from "@tabler/icons-react";
 import { useRouter, usePathname } from "next/navigation";
+import { getProjectsWithFilter } from "../actions/get-projects";
 
-const projectStatuses = [
-  { label: "در مرحله برنامه‌ریزی", value: "planning" },
-  { label: "در حال آماده‌سازی", value: "preparing" },
-  { label: "در حال اجرا", value: "in_progress" },
-  { label: "بخشی از پروژه اجراشده", value: "partially_completed" },
-];
+// const projectStatuses = [
+//   { label: "در مرحله برنامه‌ریزی", value: "planning" },
+//   { label: "در حال آماده‌سازی", value: "preparing" },
+//   { label: "در حال اجرا", value: "in_progress" },
+//   { label: "بخشی از پروژه اجراشده", value: "partially_completed" },
+// ];
 
 const amountOptions = [
   { label: "همه مبالغ", value: "all" },
@@ -26,17 +27,24 @@ const amountOptions = [
   { label: "بیشتر از 1 میلیارد", value: "over_1_billion" },
 ];
 
-export default function ProjectsFilters() {
+export default function ProjectsFilters({ setData, projectStatuses: projectStatusOptions }) {
   const router = useRouter();
   const pathname = usePathname();
-  const [search, setSearch] = useState("");
+  const searchParams = useSearchParams();
+
+  const projectStatuses = Object.entries(projectStatusOptions).map(([status, option]) => ({
+    label: option.label,
+    value: status,
+  }));
+
+  const [search, setSearch] = useState(searchParams.get("name") ?? "");
   const [filters, setFilters] = useState({
     status: "",
     amount: "",
     startDate: "",
     endDate: "",
   });
-  const searchParams = useSearchParams();
+
   const clearFilters = () => {
     setFilters({
       status: "",
@@ -50,11 +58,25 @@ export default function ProjectsFilters() {
     router.replace(pathname);
   };
 
+  useEffect(() => {
+    const getData = async () => {
+      const res = await getProjectsWithFilter(search);
+      console.log("res", res);
+      console.log("search: >>", search);
+
+      if (res?.ok) {
+        setData(res.data);
+      }
+    };
+
+    getData();
+  }, [searchParams]);
+
   return (
     <div className="explorer-filters bg-on-primary-color radius-all-large postion-absolute d-flex align-items-strech justify-content-space-between bottom-0 w-90 gap-4 px-8 py-6">
       <div className="explorer-filter-item h-100">
         <Suspense className="h-100">
-          <SearchTable query={search} queryTitle="search" debounce={1000} onChange={(e) => setSearch(e.target.value)} />
+          <SearchTable query={search} queryTitle="name" debounce={1000} onChange={(value) => setSearch(value)} />
         </Suspense>
       </div>
 
