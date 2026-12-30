@@ -6,19 +6,33 @@ import { createContext, useContext, useMemo, useRef } from "react";
 
 const ComboboxAnchorContext = createContext(null);
 
-// function Combobox({ className, children, ...props }) {
+// function Combobox({ className, children, items, getItemValue, getItemLabel, ...props }) {
 //   const anchorRef = useRef(null);
+
+//   const comboItems = useMemo(() => {
+//     return ComboboxPrimitive.createItems(items || [], {
+//       getValue: getItemValue,
+//       getLabel: getItemLabel,
+//     });
+//   }, [items, getItemValue, getItemLabel]);
 
 //   return (
 //     <ComboboxAnchorContext.Provider value={anchorRef}>
-//       <ComboboxPrimitive.Root data-slot="combobox" className={cn("combobox", className)} {...props}>
+//       <ComboboxPrimitive.Root data-slot="combobox" className={cn("combobox", className)} items={comboItems} {...props}>
 //         {children}
 //       </ComboboxPrimitive.Root>
 //     </ComboboxAnchorContext.Provider>
 //   );
 // }
 
-function Combobox({ className, children, items, getItemValue, getItemLabel, ...props }) {
+function Combobox({
+  className,
+  children,
+  items,
+  getItemValue = (item) => item?.value ?? item?.id ?? item,
+  getItemLabel = (item) => item?.label ?? item?.name ?? String(item ?? ""),
+  ...props
+}) {
   const anchorRef = useRef(null);
 
   const comboItems = useMemo(() => {
@@ -30,7 +44,12 @@ function Combobox({ className, children, items, getItemValue, getItemLabel, ...p
 
   return (
     <ComboboxAnchorContext.Provider value={anchorRef}>
-      <ComboboxPrimitive.Root data-slot="combobox" className={cn("combobox", className)} items={comboItems} {...props}>
+      <ComboboxPrimitive.Root
+        data-slot="combobox"
+        className={cn("combobox", className)}
+        items={comboItems}
+        {...props}
+      >
         {children}
       </ComboboxPrimitive.Root>
     </ComboboxAnchorContext.Provider>

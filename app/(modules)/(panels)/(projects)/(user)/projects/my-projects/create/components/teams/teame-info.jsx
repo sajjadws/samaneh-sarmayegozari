@@ -34,7 +34,7 @@ export default function TeameInfo({ setStep, projectId }) {
 
   useEffect(() => {
     giveData();
-  }, [data]);
+  }, [projectId]);
 
   const columns = getColumns(setData);
 

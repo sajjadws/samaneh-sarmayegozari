@@ -3,13 +3,13 @@
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 
 import {
-  Combobox as ComboboxPrimitive,
+  Combobox,
   ComboboxInput,
   ComboboxContent,
   ComboboxList,
   ComboboxItem,
   ComboboxEmpty,
-} from "@/miz/themes/react/combobox/combobox";
+} from "@/miz/themes/react";
 import { IconSearch } from "@tabler/icons-react";
 
 export function UrlCombobox({ options = [], queryKey, resetPage = true, placeholder = "انتخاب کنید..." }) {
@@ -42,7 +42,7 @@ export function UrlCombobox({ options = [], queryKey, resetPage = true, placehol
   }
 
   return (
-    <ComboboxPrimitive
+    <Combobox
       items={options}
       value={selectedOption}
       onValueChange={handleValueChange}
@@ -61,6 +61,6 @@ export function UrlCombobox({ options = [], queryKey, resetPage = true, placehol
 
         <ComboboxEmpty>موردی یافت نشد.</ComboboxEmpty>
       </ComboboxContent>
-    </ComboboxPrimitive>
+    </Combobox>
   );
 }

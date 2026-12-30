@@ -54,7 +54,7 @@ export default function ProjectsFilters() {
     <div className="explorer-filters bg-on-primary-color radius-all-large postion-absolute d-flex align-items-strech justify-content-space-between bottom-0 w-90 gap-4 px-8 py-6">
       <div className="explorer-filter-item h-100">
         <Suspense className="h-100">
-          <SearchTable query={search} queryTitle="name" debounce={1000} onChange={(e) => setSearch(e.target.value)} />
+          <SearchTable query={search} queryTitle="search" debounce={1000} onChange={(e) => setSearch(e.target.value)} />
         </Suspense>
       </div>
 
