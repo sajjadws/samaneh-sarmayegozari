@@ -16,30 +16,11 @@ export const getProjectsWithFilter = async (searchString) => {
     },
   ];
 
-  const searchFilter2 = [
-    {
-      title: {
-        contains: searchString,
-      },
-    },
-    {
-      description: {
-        contains: searchString,
-      },
-    },
-  ];
-
   const andFilters = [
     { OR: searchFilter },
-    { OR: searchFilter2 },
     {
       status: {
-        notIn: ["DRAFT"],
-      },
-    },
-    {
-      publicationStatus: {
-        equals: "APPROVED"
+        notIn: ["DRAFT", "PENDING", "REJECTED", "APPROVED"],
       },
     },
   ];
@@ -61,6 +42,9 @@ export const getProjectsWithFilter = async (searchString) => {
         },
       },
     },
+    orderBy: {
+      createdAt: "asc"
+    }
     // skip,
     // take,
     // where: {},

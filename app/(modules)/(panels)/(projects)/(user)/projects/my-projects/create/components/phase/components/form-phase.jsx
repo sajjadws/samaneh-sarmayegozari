@@ -5,20 +5,7 @@ import { Controller, useForm } from "react-hook-form";
 import { phaseSchema } from "../validations/phase-chema";
 import { Field, FieldError, FieldGroup, FieldLabel, Input, Button } from "@/miz/themes/react";
 import { PersianDatePicker } from "@/miz/themes/react";
-
-const toEnglishDigits = (value) =>
-  String(value).replace(/[۰-۹٠-٩]/g, (digit) => {
-    const index = "۰۱۲۳۴۵۶۷۸۹".indexOf(digit);
-    return String(index === -1 ? "٠١٢٣٤٥٦٧٨٩".indexOf(digit) : index);
-  });
-
-const formatNumber = (value) => {
-  if (value === "" || value == null) return "";
-
-  return toEnglishDigits(value)
-    .replace(/,/g, "")
-    .replace(/\B(?=(\d{3})+(?!\d))/g, ",");
-};
+import { formatNumber } from "@/lib/helpers/format-number";
 
 const removeFormatting = (value) => toEnglishDigits(value).replace(/,/g, "");
 

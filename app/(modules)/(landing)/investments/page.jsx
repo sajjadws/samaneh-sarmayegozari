@@ -22,25 +22,29 @@ import Link from "next/link";
 import { routes } from "@/lib/routes/routes";
 import { getProjectsWithFilter } from "./actions/get-projects";
 import { BadgeStatus } from "@/components/badge-status";
+import { formatNumber } from "@/lib/helpers/format-number";
 
 export default function ExplorerPage() {
   const [data, setData] = useState([]);
 
   const projectStatusOptions = {
-    APPROVED: { label: "در حال بررسی", variant: "pendding" },
-    REJECTED: { label: "در حال بررسی", variant: "pendding" },
-    PENDING: { label: "در حال بررسی", variant: "pendding" },
-  };
+    DRAFT: { label: "پیش نویس", variant: "disabled" },
+    PENDING: { label: "در حال بررسی", variant: "warning" },
+    REJECTED: { label: "رد شده", variant: "danger" },
+    APPROVED: { label: "تایید شده", variant: "success" },
 
-  const projectPublicationStatusOptions = {
-    COMPLETED: { label: "تمام شده", variant: "pendding" },
-    IN_PROGRESS: { label: "در حال اجرا", variant: "pendding" },
-    FUNDRAISING: { label: "در حال جذب سرمایه", variant: "pendding" },
+    IN_PROGRESS: { label: "در حال اجرا", variant: "warning" },
+    FUNDRAISING: { label: "در حال جذب سرمایه", variant: "warning" },
+    COMPLETED: { label: "به پایان رسیده", variant: "success" },
+
+    UPCOMING: { label: "بزودی", variant: "warning" },
+    FUNDRAISING_FAILED: { label: "عدم موفقیت در جمع آوری سرمایه", variant: "danger" },
+    SETTLED: { label: "تسویه شده", variant: "success" },
   };
 
   useEffect(() => {
     const getData = async () => {
-      const res = await getProjectsWithFilter("1");
+      const res = await getProjectsWithFilter("");
 
       if (res?.ok) {
         setData(res.data);
@@ -126,36 +130,40 @@ export default function ExplorerPage() {
             </CardContent>
           </Card> */}
           {data.map((project) => (
-            <Card className="flex-column radius-all-large shadow-1 gap-4 p-5">
+            <Card key={project.id} className="flex-column radius-all-large shadow-1 gap-4 p-5">
               <CardHeader className="position-relative">
-                <Image
-                  className="aspect-ratio-2x1 radius-all-normal w-100 object-cover"
-                  alt="card image"
-                  src={project.files[0].url}
-                  width={371}
-                  height={188}
-                />
+                <Link
+                  className="aspect-ratio-2x1 w-100"
+                  href={routes.landing.investments.details(project?.id)}
+                >
+                  <Image
+                    className="w-100 h-100 radius-all-normal object-cover"
+                    alt={project?.title}
+                    src={project?.files[0]?.url ?? "/"}
+                    width={371}
+                    height={188}
+                  />
+                </Link>
                 <BadgeStatus options={projectStatusOptions} status={project.status} />
               </CardHeader>
               <CardContent className="d-flex flex-column gap-4">
                 <div className="d-flex flex-column gap-2">
-                  <Link href={routes.landing.investments.details("test")}>
-                    <CardTitle className="txt-size-high-title title-text-color">عنوان طرح</CardTitle>
+                  <Link className="w-fit-content" href={routes.landing.investments.details(project?.id)}>
+                    <CardTitle className="txt-size-high-title title-text-color">{project?.title}</CardTitle>
                   </Link>
                   <CardDescription className="txt-size-normal secondary-text-color font-weight-medium">
-                    لورم ایپسوم متن ساختگی با تولید سادگی نامفهوم از صنعت چاپ .لورم ایپسوم متن ساختگی با تولید سادگی
-                    نامفهوم از صنعت چاپ
+                    {project?.description}
                   </CardDescription>
                 </div>
                 <div className="d-flex align-items-center justify-content-space-between bg-primary-light-color radius-all-large w-100 p-4">
                   <div className="d-flex flex-column">
                     <span className="txt-size-subtitle text-color">مبلغ هدف:</span>
-                    <span className="txt-size-subtitle text-color">50/000/000/000 تومان</span>
+                    <span className="txt-size-subtitle text-color">{formatNumber(project?.targetAmount)} تومان</span>
                   </div>
                   <div className="divider bw-1 border-color border-style-solid h-100"></div>
                   <div className="d-flex flex-column">
-                    <span className="txt-size-subtitle text-color">مبلغ هدف:</span>
-                    <span className="txt-size-subtitle text-color">50/000/000/000 تومان</span>
+                    <span className="txt-size-subtitle text-color">مبلغ تامین شده:</span>
+                    <span className="txt-size-subtitle text-color">{formatNumber(project?.fundedAmount)} تومان</span>
                   </div>
                 </div>
                 <div className="d-flex align-items-center justify-content-space-between radius-all-large w-100 p-4">
@@ -179,7 +187,7 @@ export default function ExplorerPage() {
                   </ProgressTrack>
                   <ProgressValue className="text-color txt-size-normal font-weight-medium" />
                 </Progress>
-                <Link href={routes.landing.investments.details("test")} className="w-100">
+                <Link href={routes.landing.investments.details(project?.id)} className="w-100">
                   <Button className="w-100">
                     <span>مشاهده جزئیات</span>
                     <IconArrowLeft />
