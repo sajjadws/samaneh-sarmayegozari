@@ -24,6 +24,12 @@ export default function NewPassword({ setStep }) {
     mode: "onChange",
   });
 
+  const {
+    handleSubmit,
+    control,
+    formState: { isSubmitting },
+  } = form;
+
   const onSubmit = (data) => {
     console.log(data);
     setStep(3);
@@ -33,7 +39,7 @@ export default function NewPassword({ setStep }) {
     <form
       className="d-flex flex-column txt-align-center w-100 gap-8"
       id="form-rhf-input"
-      onSubmit={form.handleSubmit(onSubmit)}
+      onSubmit={handleSubmit(onSubmit)}
     >
       <div className="d-flex flex-column align-items-center justify-content-center gap-2">
         <h1 className="txt-size-big-title primary-color font-weight-bold txt-wrap-nowrap">رمز عبور جدید</h1>
@@ -42,12 +48,13 @@ export default function NewPassword({ setStep }) {
       <FieldGroup className="d-flex flex-column gap-6">
         <Controller
           name="password"
-          control={form.control}
+          control={control}
           render={({ field, fieldState }) => (
             <Field className="d-flex flex-column gap-6">
               <InputGroup aria-invalid={fieldState.invalid}>
                 <InputGroupInput
                   {...field}
+                  disabled={isSubmitting}
                   type="password"
                   placeholder="رمز عبور جدید"
                   className="font-weight-regular txt-size-subtitle py-4"
@@ -64,7 +71,8 @@ export default function NewPassword({ setStep }) {
         />
         <Controller
           name="confirmPassword"
-          control={form.control}
+          control={control}
+          disabled={isSubmitting}
           render={({ field, fieldState }) => (
             <Field className="d-flex flex-column gap-6">
               <InputGroup aria-invalid={fieldState.invalid}>
@@ -84,7 +92,9 @@ export default function NewPassword({ setStep }) {
             </Field>
           )}
         />
-        <SubmitButton title=" تایید" className="txt-size-normal py-5" />
+        <SubmitButton loading={isSubmitting} className="txt-size-normal py-5">
+          تایید
+        </SubmitButton>
       </FieldGroup>
     </form>
   );

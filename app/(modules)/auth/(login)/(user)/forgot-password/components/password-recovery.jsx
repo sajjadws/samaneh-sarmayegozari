@@ -3,7 +3,7 @@
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Controller, useForm } from "react-hook-form";
 import { Field, FieldError, FieldGroup } from "@/miz/themes/react/field/field";
-import { PasswordRecoverySchema } from "../validations/password-recovery-schema";
+import { passwordRecoverySchema } from "../validations/password-recovery-schema";
 import {
   InputGroup,
   InputGroupInput,
@@ -11,28 +11,47 @@ import {
   InputGroupText,
 } from "@/miz/themes/react/input-group/input-group";
 import { IconDeviceMobile } from "@tabler/icons-react";
-import Link from "next/link";
 import SubmitButton from "@/miz/themes/react/submit-button/submit-button";
+import { toast } from "@/miz/themes/react";
+import { forgotPasswordSendVerifyCode } from "../actions/forgot-password";
 
-export default function PasswordRecovery({ setStep }) {
+export default function PasswordRecovery({ handleChangeStep, defaultValues }) {
   const form = useForm({
-    resolver: zodResolver(PasswordRecoverySchema),
+    resolver: zodResolver(passwordRecoverySchema),
     defaultValues: {
-      phoneNumber: "",
+      phoneNumber: defaultValues?.phoneNumber,
     },
     mode: "onChange",
   });
 
-  const onSubmit = (data) => {
-    console.log(data);
-    setStep(1);
-  };
+  const {
+    handleSubmit,
+    control,
+    formState: { isSubmitting },
+  } = form;
+
+  async function onSubmit(values) {
+    const res = await forgotPasswordSendVerifyCode(values);
+
+    console.log("sending-res", res);
+
+    if (res?.ok) {
+      handleChangeStep(1, values);
+      toast.add({
+        title: res?.message,
+      });
+    } else {
+      toast.add({
+        title: res?.message,
+      });
+    }
+  }
 
   return (
     <form
       className="d-flex flex-column txt-align-center w-100 gap-8"
       id="form-rhf-input"
-      onSubmit={form.handleSubmit(onSubmit)}
+      onSubmit={handleSubmit(onSubmit)}
     >
       <div className="d-flex flex-column align-items-center justify-content-center gap-2">
         <h1 className="txt-size-big-title primary-color font-weight-bold txt-wrap-nowrap">بازیابی رمز عبور</h1>
@@ -43,12 +62,13 @@ export default function PasswordRecovery({ setStep }) {
       <FieldGroup className="d-flex flex-column gap-6">
         <Controller
           name="phoneNumber"
-          control={form.control}
+          control={control}
           render={({ field, fieldState }) => (
             <Field className="d-flex flex-column gap-6">
               <InputGroup aria-invalid={fieldState.invalid}>
                 <InputGroupInput
                   {...field}
+                  disabled={isSubmitting}
                   type="text"
                   inputMode="numeric"
                   placeholder="09*********"
@@ -67,7 +87,9 @@ export default function PasswordRecovery({ setStep }) {
             </Field>
           )}
         />
-        <SubmitButton title=" ارسال کد تایید" className="txt-size-normal py-5" />
+        <SubmitButton loading={isSubmitting} className="txt-size-normal py-5">
+          ارسال کد تایید
+        </SubmitButton>
       </FieldGroup>
     </form>
   );
