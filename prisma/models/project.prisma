@@ -8,7 +8,6 @@ model Project {
   targetAmount      Int?               @default(0)
   projectedRevenue  Int?               @default(0)
   projectedProfit   Int?               @default(0)
-  publicationStatus PublicationStatus? @default(PENDING)
   status            ProjectStatus?     @default(DRAFT)
   startDate         DateTime?          @db.Date
   endDate           DateTime?          @db.Date
@@ -74,15 +73,17 @@ enum ProjectStep {
   DOCUMENTS_AND_IMAGES
 }
 
-enum PublicationStatus {
-  APPROVED
-  REJECTED
-  PENDING
-}
-
 enum ProjectStatus {
   DRAFT
+  PENDING
+  REJECTED
+  APPROVED
+
   IN_PROGRESS
   FUNDRAISING
   COMPLETED
+
+  UPCOMING
+  FUNDRAISING_FAILED
+  SETTLED
 }
