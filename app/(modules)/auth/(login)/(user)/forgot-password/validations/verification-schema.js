@@ -1,10 +1,6 @@
 import { z } from "zod";
+import { verifyCode } from "@/lib/zod-config";
 
-export const VerificationSchema = z.object({
-  code: z
-    .string()
-    .trim()
-    .min(1, "وارد کردن کد تأیید الزامی است")
-    .length(6, "کد تأیید باید ۶ رقم باشد")
-    .regex(/^[0-9]{6}$/, "کد تأیید باید فقط شامل اعداد باشد"),
+export const verificationSchema = z.object({
+  code: verifyCode,
 });

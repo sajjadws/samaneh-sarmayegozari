@@ -19,8 +19,6 @@ export default function UserSignUp() {
     code: "",
   });
 
-  console.log(defaultValues);
-
   const handleChangeStep = (step = 0, values = {}) => {
     setDefaultValues((prev) => ({ ...prev, ...values }));
     setStep(step);
@@ -33,12 +31,7 @@ export default function UserSignUp() {
           <div className="card-shadow bg-color radius-all-large d-flex flex-column align-items-center justify-content-center h-100 w-100 gap-4 overflow-hidden">
             <div className="d-flex flex-column align-items-center justify-content-center h-100 w-100 gap-5 p-12">
               {step === 0 ? (
-                <SignUpCard
-                  key={pathname}
-                  handleChangeStep={handleChangeStep}
-                  defaultValues={defaultValues}
-                  setDefaultValues={setDefaultValues}
-                />
+                <SignUpCard key={pathname} handleChangeStep={handleChangeStep} defaultValues={defaultValues} />
               ) : step === 1 ? (
                 <NumberVerification key={pathname} handleChangeStep={handleChangeStep} defaultValues={defaultValues} />
               ) : (
