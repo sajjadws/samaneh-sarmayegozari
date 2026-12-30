@@ -21,10 +21,8 @@ export default function PhaseInfo({ setStep, projectId }) {
   };
 
   useEffect(() => {
-    if (projectId) {
-      giveData();
-    }
-  }, [projectId]);
+    giveData();
+  }, [data]);
 
   const handleSave = async (values) => {
     const res = await createPhase(values, projectId);

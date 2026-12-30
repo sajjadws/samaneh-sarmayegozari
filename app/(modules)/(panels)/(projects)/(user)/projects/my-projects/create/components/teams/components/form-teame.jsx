@@ -3,7 +3,7 @@
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Controller, useForm } from "react-hook-form";
 import { TeamMemberSchema } from "../validations/team-member-schema.js";
-import { Input, Button } from "@/miz/themes/react";
+import { Input, Button, toast } from "@/miz/themes/react";
 import {
   Combobox,
   ComboboxInput,
@@ -12,7 +12,7 @@ import {
   ComboboxEmpty,
   ComboboxContent,
 } from "@/miz/themes/react";
-import { createUserTeam, getUsersTeam } from "../actions/crud.js";
+import { getUsersTeam } from "../actions/crud.js";
 import { useRef, useState } from "react";
 
 export default function FormTeame({ initialData, onSave, onCancel, projectId }) {
@@ -34,17 +34,16 @@ export default function FormTeame({ initialData, onSave, onCancel, projectId }) 
     mode: "onChange",
   });
   const [users, setUsers] = useState([]);
-  const [inputValue, setInputValue] = useState("");
+  const [inputValue, setInputValue] = useState(initialData?.user?.name || "");
+  const [selectedUser, setSelectedUser] = useState(initialData?.user || null);
 
   const timerRef = useRef(null);
 
   const handleSearch = (search) => {
-    console.log(search);
     clearTimeout(timerRef.current);
 
     timerRef.current = setTimeout(async () => {
       const res = await getUsersTeam(search);
-      console.log(res);
 
       if (res?.ok) {
         setUsers(res.data);
@@ -54,9 +53,7 @@ export default function FormTeame({ initialData, onSave, onCancel, projectId }) 
 
   const onSubmit = async (values) => {
     try {
-      await onSave?.(values);
-
-      const res = await createUserTeam(projectId, values);
+      onSave?.(values);
     } catch (error) {
       console.error("خطا در ذخیره عضو به تیم:", error);
     }
@@ -79,8 +76,13 @@ export default function FormTeame({ initialData, onSave, onCancel, projectId }) 
                   getItemLabel={(user) => user.name}
                   value={field.value}
                   inputValue={inputValue}
+                  itemToStringLabel={(userId) => (selectedUser?.id === userId ? selectedUser.name : "")}
                   onValueChange={(userId) => {
-                    field.onChange(userId);
+                    const user = users.find((item) => item.id === userId);
+
+                    setSelectedUser(user || null);
+                    setInputValue(user?.name || "");
+                    field.onChange(userId || "");
                   }}
                   onInputValueChange={(value) => {
                     setInputValue(value);
@@ -90,7 +92,7 @@ export default function FormTeame({ initialData, onSave, onCancel, projectId }) 
                   <ComboboxInput placeholder="شماره موبایل یا نام کاربر را جستجو کنید..." />
 
                   <ComboboxContent>
-                    {users.length == 0 ? (
+                    {users.length === 0 ? (
                       <ComboboxEmpty>کاربر مورد نظر یافت نشد.</ComboboxEmpty>
                     ) : (
                       <ComboboxList>
@@ -131,13 +133,15 @@ export default function FormTeame({ initialData, onSave, onCancel, projectId }) 
             <label>شرح مسئولیت</label>
 
             <textarea
-              {...register("description")}
+              {...register("descriptionResponsibility")}
               placeholder="شرح مسئولیت عضو تیم را وارد کنید..."
               rows={4}
               className="w-100"
             />
 
-            {errors.description && <small className="danger-regular-color">{errors.description.message}</small>}
+            {errors.descriptionResponsibility && (
+              <small className="danger-regular-color">{errors.descriptionResponsibility.message}</small>
+            )}
           </div>
 
           <div className="d-flex justify-content-end gap-2">

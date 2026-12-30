@@ -4,7 +4,7 @@ import { Modal, toast } from "@/miz/themes/react";
 import DeleteModal from "@/miz/themes/react/delete-modal/delete-modal";
 import { useState } from "react";
 import FormPhase from "./form-phase";
-import { updateById } from "../actions/crud";
+import { deleteById, updateById } from "../actions/crud";
 
 export default function CellActions({ cellData, setDataPhases }) {
   const [isOpen, setIsOpen] = useState(false);
@@ -14,11 +14,23 @@ export default function CellActions({ cellData, setDataPhases }) {
     const res = await updateById(values, cellData.id);
 
     if (res?.ok) {
-      setDataPhases((prev) =>
-      prev.map((item) =>
-        item.id === res.data.id ? res.data : item
-      )
-    );
+      setDataPhases((prev) => prev.map((item) => (item.id === res.data.id ? res.data : item)));
+
+      setDoOpen(false);
+
+      toast.add({
+        title: res.message,
+      });
+    }
+
+    return res;
+  };
+
+  const handelDelete = async () => {
+    const res = await deleteById(cellData.id);
+
+    if (res?.ok) {
+      setDataPhases((prev) => prev.filter((item) => (item.id !== res.data.id ? res.data : item)));
 
       setDoOpen(false);
 
@@ -50,8 +62,7 @@ export default function CellActions({ cellData, setDataPhases }) {
         <FormPhase initialData={cellData} onCancel={() => setDoOpen(false)} onSave={handelEditSave} />
       </Modal>
 
-      {/* <DeleteModal title=" این مورد" deleteFunction={} isOpen={isOpen} onClose={() => setIsOpen(false)} /> */}
-      <DeleteModal title=" این مورد" isOpen={isOpen} onClose={() => setIsOpen(false)} />
+      <DeleteModal deleteFunction={handelDelete} title=" این مورد" isOpen={isOpen} onClose={() => setIsOpen(false)} />
     </>
   );
 }

@@ -9,9 +9,7 @@ import { PersianDatePicker } from "@/miz/themes/react";
 const toEnglishDigits = (value) =>
   String(value).replace(/[۰-۹٠-٩]/g, (digit) => {
     const index = "۰۱۲۳۴۵۶۷۸۹".indexOf(digit);
-    return String(index === -1
-      ? "٠١٢٣٤٥٦٧٨٩".indexOf(digit)
-      : index);
+    return String(index === -1 ? "٠١٢٣٤٥٦٧٨٩".indexOf(digit) : index);
   });
 
 const formatNumber = (value) => {
@@ -22,8 +20,7 @@ const formatNumber = (value) => {
     .replace(/\B(?=(\d{3})+(?!\d))/g, ",");
 };
 
-const removeFormatting = (value) =>
-  toEnglishDigits(value).replace(/,/g, "");
+const removeFormatting = (value) => toEnglishDigits(value).replace(/,/g, "");
 
 export default function FormPhase({ initialData, onSave, onCancel }) {
   const {
@@ -37,13 +34,13 @@ export default function FormPhase({ initialData, onSave, onCancel }) {
     mode: "onChange",
 
     defaultValues: {
-      title: initialData?.title ?? "123",
-      description: initialData?.description ?? "1234567890",
-      startDate: initialData?.startDate ?? "1405/01/01",
-      endDate: initialData?.endDate ?? "1405/01/02",
-      targetAmount: initialData?.targetAmount ?? "5000",
-      projectedRevenue: initialData?.projectedRevenue ?? "10000",
-      projectedProfit: initialData?.projectedProfit ?? "1000",
+      title: initialData?.title ?? "",
+      description: initialData?.description ?? "",
+      startDate: initialData?.startDate ?? "",
+      endDate: initialData?.endDate ?? "",
+      targetAmount: initialData?.targetAmount ?? "",
+      projectedRevenue: initialData?.projectedRevenue ?? "",
+      projectedProfit: initialData?.projectedProfit ?? "",
     },
   });
 
@@ -149,30 +146,28 @@ export default function FormPhase({ initialData, onSave, onCancel }) {
             </Field>
 
             <Field className="d-flex flex-column gap-1">
-  <FieldLabel>سود پیش‌بینی شده (تومان)</FieldLabel>
+              <FieldLabel>سود پیش‌بینی شده (تومان)</FieldLabel>
 
-  <Controller
-    name="projectedProfit"
-    control={control}
-    render={({ field }) => (
-      <Input
-        type="text"
-        inputMode="numeric"
-        value={formatNumber(field.value)}
-        onChange={(e) => {
-          const value = removeFormatting(e.target.value);
-          field.onChange(value);
-        }}
-      />
-    )}
-  />
+              <Controller
+                name="projectedProfit"
+                control={control}
+                render={({ field }) => (
+                  <Input
+                    type="text"
+                    inputMode="numeric"
+                    value={formatNumber(field.value)}
+                    onChange={(e) => {
+                      const value = removeFormatting(e.target.value);
+                      field.onChange(value);
+                    }}
+                  />
+                )}
+              />
 
-  {errors.projectedProfit && (
-    <FieldError className="danger-regular-color">
-      {errors.projectedProfit.message}
-    </FieldError>
-  )}
-</Field>
+              {errors.projectedProfit && (
+                <FieldError className="danger-regular-color">{errors.projectedProfit.message}</FieldError>
+              )}
+            </Field>
 
             <div className="d-flex justify-content-end gap-3">
               <Button type="submit" disabled={isSubmitting}>

@@ -59,9 +59,6 @@ export const getDataByProjectId = async (projectId) => {
     where: {
       projectId,
     },
-    // include: {
-    //   project: true
-    // },
   });
 
   return {
@@ -69,29 +66,6 @@ export const getDataByProjectId = async (projectId) => {
     status: 200,
     data,
     message: "داده ارسال شد.",
-  };
-};
-
-export const deleteById = async (id) => {
-  if (!id) {
-    return {
-      ok: false,
-      status: 400,
-      message: "id مورد نظر وجود ندارد.",
-    };
-  }
-
-  const data = await prismadb.phase.delete({
-    where: {
-      id,
-    },
-  });
-
-  return {
-    ok: true,
-    status: 200,
-    data,
-    message: "کاربر مورد نظر حذف شد",
   };
 };
 
@@ -127,6 +101,21 @@ export const updateById = async (values, id) => {
     ok: true,
     status: 200,
     data,
-    message: "کاربر مورد نظر حذف شد",
+    message: "فاز مورد نظر ادیت شد",
+  };
+};
+
+export const deleteById = async (id) => {
+  const data = await prismadb.phase.delete({
+    where: {
+      id,
+    },
+  });
+
+  return {
+    ok: true,
+    status: 200,
+    data,
+    message: "فاز مورد نظر حذف شد",
   };
 };

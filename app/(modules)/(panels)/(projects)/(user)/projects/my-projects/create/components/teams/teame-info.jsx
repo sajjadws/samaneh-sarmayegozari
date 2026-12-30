@@ -1,34 +1,42 @@
 "use client";
 
-import { Button, DataTable, Separator } from "@/miz/themes/react";
+import { Button, DataTable, Separator, toast } from "@/miz/themes/react";
 import { IconArrowLeft, IconArrowRight, IconPlus } from "@tabler/icons-react";
-import { columns } from "./components/columns";
+import { getColumns } from "./components/columns";
 import { Modal } from "@/miz/themes/react";
 import FormTeame from "./components/form-teame";
-import { Suspense, useState } from "react";
-
-const testData = [
-  {
-    firstName: "TK-001",
-    lastName: "مشکل در ورود عملیات واریز وجه",
-    age: "علی رضایی",
-    status: "1405/01/01",
-    progress: 916,
-  },
-  {
-    firstName: "TK-002",
-    lastName: "پیگیری وضعیت سرمایه گذاری",
-    age: "اسما مهدوی",
-    status: "1405/01/03",
-    progress: 988,
-  },
-];
+import { Suspense, useEffect, useState } from "react";
+import { createUserTeam, getDataByProjectId } from "./actions/crud";
 
 export default function TeameInfo({ setStep, projectId }) {
   const [isOpen, setIsOpen] = useState(false);
+  const [data, setData] = useState([]);
 
-  // const handleSubmitFormTeam = async () => {
-  // };
+  const giveData = async () => {
+    const res = await getDataByProjectId(projectId);
+
+    if (res?.ok) {
+      setData(res.data);
+    }
+  };
+
+  const hanldeSaveTeam = async (values) => {
+    const res = await createUserTeam(projectId, values);
+
+    if (res.ok) {
+      toast.add({
+        title: res?.message,
+      });
+      giveData();
+      setIsOpen(false);
+    }
+  };
+
+  useEffect(() => {
+    giveData();
+  }, [data]);
+
+  const columns = getColumns(setData);
 
   return (
     <>
@@ -51,12 +59,13 @@ export default function TeameInfo({ setStep, projectId }) {
 
           <Suspense>
             <DataTable
-              data={testData}
+              data={data}
               columns={columns}
-              showRowNumber={false}
+              showRowNumber={true}
               showPerPage={false}
               showSearchBox={false}
               showPagination={false}
+              rowNumberTitle={"ردیف"}
             />
           </Suspense>
 
@@ -81,8 +90,7 @@ export default function TeameInfo({ setStep, projectId }) {
         onClose={() => setIsOpen(false)}
         className="radius-all-large bg-color"
       >
-        {/* <FormTeame initialData={teamData} onCancel={() => setIsOpen(false)} onSave={handleSubmitFormTeam}/> */}
-        <FormTeame projectId={projectId} onCancel={() => setIsOpen(false)}/>
+        <FormTeame projectId={projectId} onCancel={() => setIsOpen(false)} onSave={hanldeSaveTeam} />
       </Modal>
     </>
   );

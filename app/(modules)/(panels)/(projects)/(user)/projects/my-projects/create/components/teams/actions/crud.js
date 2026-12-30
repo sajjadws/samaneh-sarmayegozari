@@ -41,7 +41,6 @@ export const getUsersTeam = async (search, take = 5) => {
 };
 
 export const createUserTeam = async (projectId, values) => {
-  console.log(values);
   const validateData = TeamMemberSchema.safeParse(values);
 
   if (!validateData.success) {
@@ -53,11 +52,9 @@ export const createUserTeam = async (projectId, values) => {
     };
   }
 
-  const { name, ...rest } = values;
-
   const data = await prismadb.team.create({
     data: {
-      ...rest,
+      ...values,
       projectId,
     },
   });
@@ -66,6 +63,79 @@ export const createUserTeam = async (projectId, values) => {
     ok: true,
     status: 200,
     data,
-    message: "کاربر به تیم اضافه شد.",
+    message: "عضو جدید به تیم اضافه شد.",
+  };
+};
+
+export const getDataByProjectId = async (projectId) => {
+  const data = await prismadb.team.findMany({
+    where: {
+      projectId,
+    },
+    include: {
+      user: {
+        select: {
+          name: true,
+        },
+      },
+    },
+  });
+
+  return {
+    ok: true,
+    status: 200,
+    data,
+    message: "داده ارسال شد.",
+  };
+};
+
+export const updateById = async (values, id) => {
+  const validateData = TeamMemberSchema.safeParse(values);
+
+  if (!validateData.success) {
+    return {
+      ok: false,
+      status: 400,
+      message: "قرمت ديتاى ارسالى صحيح نميباشد",
+      errors: validateData.error.flatten().fieldErrors,
+    };
+  }
+
+  const data = await prismadb.team.update({
+    where: {
+      id,
+    },
+    data: {
+      ...values,
+    },
+    include: {
+      user: {
+        select: {
+          name: true,
+        },
+      },
+    },
+  });
+
+  return {
+    ok: true,
+    status: 200,
+    data,
+    message: "کاربر مورد نظر ادیت شد",
+  };
+};
+
+export const deleteById = async (id) => {
+  const data = await prismadb.team.delete({
+    where: {
+      id,
+    },
+  });
+
+  return {
+    ok: true,
+    status: 200,
+    data,
+    message: "کاربر مورد نظر حذف شد",
   };
 };

@@ -11,7 +11,7 @@ export const TeamMemberSchema = z.object({
     .min(2, "تخصص باید حداقل ۲ کاراکتر باشد.")
     .max(100, "تخصص نباید بیشتر از ۱۰۰ کاراکتر باشد."),
 
-  description: z
+  descriptionResponsibility: z
     .string()
     .trim()
     .min(10, "شرح مسئولیت باید حداقل ۱۰ کاراکتر باشد.")
