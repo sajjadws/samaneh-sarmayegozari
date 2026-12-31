@@ -25,6 +25,7 @@ model User {
   userInformation       UserInformation?
   assignedPermissions   UserPermission[] @relation("assignedPermissions")
   userPermission        UserPermission[] @relation("userPermissions")
+  projectMessages       ProjectMessage[]
 }
 
 model UserInformation {
@@ -33,7 +34,7 @@ model UserInformation {
   lastName     String
   nationalCode String   @unique @db.VarChar(10)
   avatar       String?
-  history              String?
+  history      String?
   userId       String   @unique
   createdAt    DateTime @default(now())
   updatedAt    DateTime @updatedAt
