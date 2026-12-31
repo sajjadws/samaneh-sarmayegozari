@@ -14,20 +14,16 @@ model User {
   updatedAt             DateTime         @updatedAt
   rolePerm              String?          @default("USER")
   registrationCompleted Boolean          @default(false)
+  role                  Role?            @relation(fields: [roleId], references: [id])
   accounts              Account[]
   logs                  Log[]
   sessions              Session[]
   teams                 Team[]
   tickets               Ticket[]
-  role                  Role?            @relation(fields: [roleId], references: [id])
+  transactions          Transaction[]
   userInformation       UserInformation?
   assignedPermissions   UserPermission[] @relation("assignedPermissions")
   userPermission        UserPermission[] @relation("userPermissions")
-
-  logs         Log[]
-  teams        Team[]
-  tickets      Ticket[]
-  transactions Transaction[]
 }
 
 model UserInformation {
