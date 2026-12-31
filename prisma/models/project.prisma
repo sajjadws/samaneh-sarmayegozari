@@ -1,23 +1,28 @@
 model Project {
-  id                String           @id @default(cuid())
-  title             String           @db.VarChar(50)
-  description       String
-  rejectDescription String?
-  step              ProjectStep      @default(BASIC_INFORMATION)
-  fundedAmount      Int?             @default(0)
-  targetAmount      Int?             @default(0)
-  projectedRevenue  Int?             @default(0)
-  projectedProfit   Int?             @default(0)
-  status            ProjectStatus?   @default(DRAFT)
-  startDate         DateTime?        @db.Date
-  endDate           DateTime?        @db.Date
-  createdAt         DateTime         @default(now())
-  updatedAt         DateTime         @updatedAt
-  phases            Phase[]
-  files             ProjectFile[]
-  team              Team[]
-  transactions      Transaction[]
-  projectMessages   ProjectMessage[]
+  id                     String           @id @default(cuid())
+  title                  String           @db.VarChar(50)
+  description            String
+  rejectDescription      String?
+  activityArea           String?
+  productOrService       String?
+  technicalDescription   String?
+  implementationLocation String?
+  implementationMethod   String?
+  step                   ProjectStep      @default(BASIC_INFORMATION)
+  fundedAmount           Int?             @default(0)
+  targetAmount           Int?             @default(0)
+  projectedRevenue       Int?             @default(0)
+  projectedProfit        Int?             @default(0)
+  status                 ProjectStatus?   @default(DRAFT)
+  startDate              DateTime?        @db.Date
+  endDate                DateTime?        @db.Date
+  createdAt              DateTime         @default(now())
+  updatedAt              DateTime         @updatedAt
+  phases                 Phase[]
+  files                  ProjectFile[]
+  team                   Team[]
+  transactions           Transaction[]
+  projectMessages        ProjectMessage[]
 }
 
 model Transaction {
