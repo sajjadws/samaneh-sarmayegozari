@@ -28,6 +28,7 @@ model Transaction {
   project   Project         @relation(fields: [projectId], references: [id])
   user      User            @relation(fields: [userId], references: [id])
 }
+
 model Team {
   id                        String   @id @default(cuid())
   post                      String
@@ -42,19 +43,21 @@ model Team {
 }
 
 model Phase {
-  id               String    @id @default(cuid())
+  id               String       @id @default(cuid())
   title            String
   description      String
-  targetAmount     Int?      @default(0)
-  projectedRevenue Int?      @default(0)
-  projectedProfit  Int?      @default(0)
-  startDate        DateTime? @db.Date
-  endDate          DateTime? @db.Date
-  createdAt        DateTime  @default(now())
-  updatedAt        DateTime  @updatedAt
+  status           PhaseStatus? @default(UPCOMING)
+  targetAmount     Int?         @default(0)
+  projectedRevenue Int?         @default(0)
+  projectedProfit  Int?         @default(0)
+  startDate        DateTime?    @db.Date
+  endDate          DateTime?    @db.Date
+  createdAt        DateTime     @default(now())
+  updatedAt        DateTime     @updatedAt
   projectId        String
-  project          Project   @relation(fields: [projectId], references: [id])
+  project          Project      @relation(fields: [projectId], references: [id])
 }
+
 model ProjectFile {
   id          String          @id @default(cuid())
   url         String
@@ -80,6 +83,12 @@ enum ProjectStep {
   TECHNICAL_INFORMATION
   IMPLEMENTATION_TEAM
   DOCUMENTS_AND_IMAGES
+}
+
+enum PhaseStatus {
+  IN_PROGRESS
+  COMPLETED
+  UPCOMING
 }
 
 enum ProjectStatus {
