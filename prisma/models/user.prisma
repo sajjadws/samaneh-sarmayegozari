@@ -24,6 +24,7 @@ model User {
   userInformation       UserInformation?
   assignedPermissions   UserPermission[] @relation("assignedPermissions")
   userPermission        UserPermission[] @relation("userPermissions")
+  wallet                Wallet?
 }
 
 model UserInformation {
