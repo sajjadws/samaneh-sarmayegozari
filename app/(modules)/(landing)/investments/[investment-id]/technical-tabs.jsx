@@ -1,8 +1,5 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import { notFound, useParams } from "next/navigation";
-
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/miz/themes/react/tabs/tabs";
 
 import TechnicalInfo from "./components/technical-Info";
@@ -12,7 +9,6 @@ import QuestionsAnswers from "./components/questions-answers";
 import ProjectMedia from "./components/carousel-section";
 import ProjectTimeline from "./components/project-timeline";
 import ProjectSection from "./components/project-card";
-import { getProjectDetails } from "./actions/get-project-details";
 
 const tabsData = [
   {

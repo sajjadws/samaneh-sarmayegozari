@@ -28,6 +28,51 @@ const normalizeDate = (value) => {
   return `${year}${String(month).padStart(2, "0")}${String(day).padStart(2, "0")}`;
 };
 
+// export const mainInfoSchema = z
+//   .object({
+//     title: z
+//       .string()
+//       .trim()
+//       .min(3, "عنوان طرح باید حداقل ۳ کاراکتر باشد.")
+//       .max(50, "عنوان طرح نباید بیشتر از ۵۰ کاراکتر باشد."),
+
+//     description: z
+//       .string()
+//       .trim()
+//       .min(10, "توضیحات طرح باید حداقل ۱۰ کاراکتر باشد.")
+//       .max(255, "توضیحات نباید بیشتر از ۲۵۵ کاراکتر باشد."),
+
+//     // duration: z
+//     //   .string()
+//     //   .trim()
+//     //   .min(1, "مدت زمان اجرای طرح را وارد کنید.")
+//     //   .regex(/^\d+$/, "مدت زمان باید عدد باشد.")
+//     //   .refine((value) => Number(value) >= 1 && Number(value) <= 600, "مدت زمان باید بین ۱ تا ۶۰۰ ماه باشد."),
+//     startDate: z
+//       .string()
+//       .min(1, "تاریخ شروع را انتخاب کنید.")
+//       .refine((value) => normalizeDate(value) !== null, "تاریخ شروع معتبر نیست."),
+
+//     endDate: z
+//       .string()
+//       .min(1, "تاریخ پایان را انتخاب کنید.")
+//       .refine((value) => normalizeDate(value) !== null, "تاریخ پایان معتبر نیست."),
+//   })
+//   .superRefine((data, ctx) => {
+//     const start = normalizeDate(data.startDate);
+//     const end = normalizeDate(data.endDate);
+
+//     if (start && end && end <= start) {
+//       ctx.addIssue({
+//         code: "custom",
+//         message: "تاریخ پایان باید بعد از تاریخ شروع باشد.",
+//         path: ["endDate"],
+//       });
+//     }
+//   });
+
+
+
 export const mainInfoSchema = z
   .object({
     title: z
@@ -42,21 +87,46 @@ export const mainInfoSchema = z
       .min(10, "توضیحات طرح باید حداقل ۱۰ کاراکتر باشد.")
       .max(255, "توضیحات نباید بیشتر از ۲۵۵ کاراکتر باشد."),
 
-    // duration: z
-    //   .string()
-    //   .trim()
-    //   .min(1, "مدت زمان اجرای طرح را وارد کنید.")
-    //   .regex(/^\d+$/, "مدت زمان باید عدد باشد.")
-    //   .refine((value) => Number(value) >= 1 && Number(value) <= 600, "مدت زمان باید بین ۱ تا ۶۰۰ ماه باشد."),
+    activityArea: z
+      .string()
+      .trim()
+      .min(1, "حوزه فعالیت را وارد کنید."),
+
+    productOrService: z
+      .string()
+      .trim()
+      .min(1, "محصول یا خدمت را وارد کنید."),
+
+    technicalDescription: z
+      .string()
+      .trim()
+      .min(10, "شرح فنی باید حداقل ۱۰ کاراکتر باشد."),
+
+    implementationLocation: z
+      .string()
+      .trim()
+      .min(1, "محل اجرای طرح را وارد کنید."),
+
+    implementationMethod: z
+      .string()
+      .trim()
+      .min(1, "روش اجرای طرح را وارد کنید."),
+
     startDate: z
       .string()
       .min(1, "تاریخ شروع را انتخاب کنید.")
-      .refine((value) => normalizeDate(value) !== null, "تاریخ شروع معتبر نیست."),
+      .refine(
+        (value) => normalizeDate(value) !== null,
+        "تاریخ شروع معتبر نیست."
+      ),
 
     endDate: z
       .string()
       .min(1, "تاریخ پایان را انتخاب کنید.")
-      .refine((value) => normalizeDate(value) !== null, "تاریخ پایان معتبر نیست."),
+      .refine(
+        (value) => normalizeDate(value) !== null,
+        "تاریخ پایان معتبر نیست."
+      ),
   })
   .superRefine((data, ctx) => {
     const start = normalizeDate(data.startDate);
