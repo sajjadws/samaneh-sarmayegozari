@@ -1,6 +1,5 @@
 require("dotenv").config();
 const { hashPassword } = require("better-auth/crypto");
-const { auth } = require("../lib/auth/auth");
 const { prismadb } = require("./prismadb");
 
 const PERMISSIONS = [
@@ -58,7 +57,7 @@ async function main() {
     },
   });
 
-  const userRole = await prismadb.role.upsert({
+  await prismadb.role.upsert({
     where: { perm: "USER" },
     update: { title: "کاربر" },
     create: {
@@ -78,65 +77,80 @@ async function main() {
 
   console.log("ADMIN role created and permissions assigned");
 
+  // Admin information
+  const adminPhoneNumber = "09012345678";
+  const adminPassword = "admin123";
+
+  // Find admin
   let admin = await prismadb.user.findUnique({
-    where: { phoneNumber: "09012345678" },
+    where: { phoneNumber: adminPhoneNumber },
   });
 
+  // Create admin if not exists
   if (!admin) {
-    const result = await auth.api.signUpEmail({
-      body: {
+    admin = await prismadb.user.create({
+      data: {
         name: "ادمین سایت",
         email: "admin@gmail.com",
+        emailVerified: true,
         username: "admin",
-        password: "admin123",
-        phoneNumber: "09012345678",
-        rememberMe: true,
+        phoneNumber: adminPhoneNumber,
+        phoneNumberVerified: true,
+        roleId: adminRole.id,
+        rolePerm: adminRole.perm,
+        registrationCompleted: true,
       },
     });
 
-    admin = await prismadb.user.findUnique({
-      where: { id: result.user.id },
-    });
+    console.log("ADMIN user created");
+  }
 
-    admin = await prismadb.user.update({
-      where: { id: admin.id },
+  // Update admin information
+  admin = await prismadb.user.update({
+    where: { id: admin.id },
+    data: {
+      roleId: adminRole.id,
+      rolePerm: adminRole.perm,
+      phoneNumberVerified: true,
+      registrationCompleted: true,
+    },
+  });
+
+  // Generate password hash
+  const hashedPassword = await hashPassword(adminPassword);
+
+  // Find credential account
+  const account = await prismadb.account.findFirst({
+    where: {
+      userId: admin.id,
+      providerId: "credential",
+    },
+  });
+
+  // Create or repair credential account
+  if (account) {
+    await prismadb.account.update({
+      where: { id: account.id },
       data: {
-        phoneNumber: "09012345678",
-        roleId: adminRole.id,
-        rolePerm: adminRole.perm,
+        accountId: admin.id,
+        password: hashedPassword,
       },
     });
   } else {
-    await prismadb.user.update({
-      where: { id: admin.id },
-      data: { roleId: adminRole.id },
-    });
-
-    const account = await prismadb.account.findFirst({
-      where: {
+    await prismadb.account.create({
+      data: {
         userId: admin.id,
+        accountId: admin.id,
         providerId: "credential",
+        password: hashedPassword,
       },
     });
-
-    if (!account) {
-      const hashedPassword = await hashPassword("admin123");
-
-      await prismadb.account.create({
-        data: {
-          userId: admin.id,
-          accountId: admin.id,
-          providerId: "credential",
-          password: hashedPassword,
-        },
-      });
-    }
   }
 
-  console.log("ADMIN user created/updated");
-
-  console.log("Database seeding completed");
+  console.log("ADMIN user created/updated successfully");
 }
+
+console.log("Database seeding completed");
 
 main()
   .catch((error) => {
