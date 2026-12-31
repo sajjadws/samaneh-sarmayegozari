@@ -4,82 +4,40 @@ import { IconPlus } from "@tabler/icons-react";
 import Link from "next/link";
 import { routes } from "@/lib/routes/routes";
 import { Suspense } from "react";
+import { getAllData } from "./actions/crud";
 
-const testData = [
-  {
-    id: 1,
-    title: "پروژه مسکن آریا",
-    amountAttracted: 2500000000,
-    projectStatus: "in_progress",
-    profit: 450000000,
-    profitPaymentStatus: "completed",
-    refundStatus: "in_progress",
-    progress: 75,
-  },
-  {
-    id: 2,
-    title: "توسعه بازار نوین",
-    amountAttracted: 1800000000,
-    projectStatus: "fundraising",
-    profit: 320000000,
-    profitPaymentStatus: "in_progress",
-    refundStatus: "fundraising",
-    progress: 40,
-  },
-  {
-    id: 3,
-    title: "نیروگاه خورشیدی آفتاب",
-    amountAttracted: 5000000000,
-    projectStatus: "completed",
-    profit: 850000000,
-    profitPaymentStatus: "completed",
-    refundStatus: "completed",
-    progress: 100,
-  },
-  {
-    id: 4,
-    title: "مجتمع تجاری پارسیان",
-    amountAttracted: 3200000000,
-    projectStatus: "in_progress",
-    profit: 560000000,
-    profitPaymentStatus: "fundraising",
-    refundStatus: "in_progress",
-    progress: 60,
-  },
-  {
-    id: 5,
-    title: "پروژه فناوری هوشمند",
-    amountAttracted: 900000000,
-    projectStatus: "fundraising",
-    profit: 120000000,
-    profitPaymentStatus: "in_progress",
-    refundStatus: "fundraising",
-    progress: 25,
-  },
-];
+export default async function LogsManagementPage({ searchParams }) {
+  const { page, perPage, search = "" } = await searchParams;
 
-const selectors = [
-  {
-    title: "وضعیت طرح",
-    queryTitle: "projectStatus",
-    options: [
-      {
-        title: "در حال اجرا",
-        value: "in_progress",
-      },
-      {
-        title: "در حال جذب سرمایه",
-        value: "fundraising",
-      },
-      {
-        title: "تمام شده",
-        value: "completed",
-      },
-    ],
-  },
-];
+  const fetchData = await getAllData({
+    page: parseInt(page) ? parseInt(page) : 1,
+    perPage: parseInt(perPage) ? parseInt(perPage) : 10,
+    q: search || "",
+  });
+  const fetchedData = fetchData.data;
+  const { data, ...otherData } = fetchedData;
 
-export default function MyProjects() {
+  const selectors = [
+    {
+      title: "وضعیت طرح",
+      queryTitle: "projectStatus",
+      options: [
+        {
+          title: "در حال اجرا",
+          value: "in_progress",
+        },
+        {
+          title: "در حال جذب سرمایه",
+          value: "fundraising",
+        },
+        {
+          title: "تمام شده",
+          value: "completed",
+        },
+      ],
+    },
+  ];
+
   return (
     <div className="d-flex flex-column gap-6">
       <PageHeader
@@ -89,7 +47,7 @@ export default function MyProjects() {
 
       <Suspense>
         <DataTable
-          data={testData}
+          data={data}
           columns={columns}
           selectors={selectors}
           className="radius-all-small shadow-light"

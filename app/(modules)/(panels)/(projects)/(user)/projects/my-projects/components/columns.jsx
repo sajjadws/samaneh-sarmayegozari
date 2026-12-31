@@ -1,74 +1,71 @@
 "use client";
 
 import { createColumnHelper } from "@tanstack/react-table";
-import CellActions from "./cellactions";
+import CellActions from "./cell-actions";
 import { Badge } from "@/miz/themes/react";
 
-function projectStatusBadge(status) {
-  switch (status) {
-    case "in_progress":
-      return <Badge variant="success">در حال اجرا</Badge>;
+// function projectStatusBadge(status) {
+//   switch (status) {
+//     case "in_progress":
+//       return <Badge variant="success">در حال اجرا</Badge>;
 
-    case "fundraising":
-      return <Badge variant="warning">در حال جذب سرمایه</Badge>;
+//     case "fundraising":
+//       return <Badge variant="warning">در حال جذب سرمایه</Badge>;
 
-    case "completed":
-      return <Badge variant="danger">تمام شده</Badge>;
-  }
-}
+//     case "completed":
+//       return <Badge variant="danger">تمام شده</Badge>;
+//   }
+// }
 
-function profitPaymentStatusBadge(status) {
-  switch (status) {
-    case "in_progress":
-      return <Badge variant="success">در حال اجرا</Badge>;
+// function profitPaymentStatusBadge(status) {
+//   switch (status) {
+//     case "in_progress":
+//       return <Badge variant="success">در حال اجرا</Badge>;
 
-    case "fundraising":
-      return <Badge variant="warning">در حال جذب سرمایه</Badge>;
+//     case "fundraising":
+//       return <Badge variant="warning">در حال جذب سرمایه</Badge>;
 
-    case "completed":
-      return <Badge variant="danger">تمام شده</Badge>;
-  }
-}
+//     case "completed":
+//       return <Badge variant="danger">تمام شده</Badge>;
+//   }
+// }
 
-function refundStatusBadge(status) {
-  switch (status) {
-    case "in_progress":
-      return <Badge variant="success">در حال اجرا</Badge>;
+// function refundStatusBadge(status) {
+//   switch (status) {
+//     case "in_progress":
+//       return <Badge variant="success">در حال اجرا</Badge>;
 
-    case "fundraising":
-      return <Badge variant="warning">در حال جذب سرمایه</Badge>;
+//     case "fundraising":
+//       return <Badge variant="warning">در حال جذب سرمایه</Badge>;
 
-    case "completed":
-      return <Badge variant="danger">تمام شده</Badge>;
-  }
-}
+//     case "completed":
+//       return <Badge variant="danger">تمام شده</Badge>;
+//   }
+// }
 
 const columnHelper = createColumnHelper();
 
-export const columns = columnHelper.columns([
+export const columns = [
   columnHelper.accessor("title", {
     header: "عنوان طرح",
   }),
-  columnHelper.accessor("amountAttracted", {
+
+  columnHelper.accessor("fundedAmount", {
     header: "مبلغ جذب شده",
   }),
-  columnHelper.accessor("projectStatus", {
+
+  columnHelper.accessor("status", {
     header: "وضعیت طرح",
-    cell: (info) => projectStatusBadge(info.getValue()),
+    // cell: (info) => projectStatusBadge(info.getValue()),
   }),
-  columnHelper.accessor("profit", {
-    header: "سود",
+
+  columnHelper.accessor("projectedProfit", {
+    header: "سود پیش‌بینی شده",
   }),
-  columnHelper.accessor("profitPaymentStatus", {
-    header: "وضعیت پرداخت سود",
-    cell: (info) => profitPaymentStatusBadge(info.getValue()),
-  }),
-  columnHelper.accessor("refundStatus", {
-    header: "وضعیت عودت",
-    cell: (info) => refundStatusBadge(info.getValue()),
-  }),
-  columnHelper.accessor("progress", {
+
+  columnHelper.display({
+    id: "actions",
     header: "عملیات",
     cell: (cellData) => <CellActions cellData={cellData} />,
   }),
-]);
+];

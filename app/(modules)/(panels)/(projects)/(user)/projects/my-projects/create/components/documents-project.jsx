@@ -81,7 +81,6 @@ export default function DocumentsProjects({ setStep, projectId }) {
       setState((prev) => [...prev, ...newFiles]);
     } else {
       setState(newFiles[0]);
-      // setState(newFiles);
     }
 
     try {

@@ -33,7 +33,7 @@ const tabsData = [
   },
 ];
 
-export default function TechnicalTabs({ projectId, project }) {
+export default function TechnicalTabs({ projectId, project, currentUserId }) {
   return (
     <>
       <ProjectSection projectId={projectId} project={project} />
@@ -53,7 +53,11 @@ export default function TechnicalTabs({ projectId, project }) {
 
             return (
               <TabsContent key={tab.id} value={tab.id}>
-                <Component projectId={projectId} project={project} />
+                <Component
+                  projectId={projectId}
+                  project={project}
+                  currentUserId={tab.id === "questions" ? currentUserId : undefined}
+                />
               </TabsContent>
             );
           })}

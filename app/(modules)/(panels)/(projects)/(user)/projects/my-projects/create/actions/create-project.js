@@ -55,6 +55,53 @@ export const createProjectBasicInformation = async (values, projectId) => {
   };
 };
 
+export const getProjectBasicInformation = async (projectId) => {
+  try {
+    if (!projectId) {
+      return {
+        ok: false,
+        message: "شناسه پروژه معتبر نیست.",
+      };
+    }
+
+    const project = await prismadb.project.findUnique({
+      where: {
+        id: projectId,
+      },
+      select: {
+        title: true,
+        description: true,
+        activityArea: true,
+        productOrService: true,
+        technicalDescription: true,
+        implementationLocation: true,
+        implementationMethod: true,
+        startDate: true,
+        endDate: true,
+      },
+    });
+
+    if (!project) {
+      return {
+        ok: false,
+        message: "اطلاعات پروژه یافت نشد.",
+      };
+    }
+
+    return {
+      ok: true,
+      data: project,
+    };
+  } catch (error) {
+    console.error("خطا در دریافت اطلاعات اصلی پروژه:", error);
+
+    return {
+      ok: false,
+      message: "خطا در دریافت اطلاعات پروژه.",
+    };
+  }
+};
+
 
 // * step 1 => submit => creteProject and status draft
 // step 2 => submit => createPhase delete update
