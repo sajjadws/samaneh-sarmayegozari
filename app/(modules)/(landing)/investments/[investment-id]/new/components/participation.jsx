@@ -168,7 +168,7 @@ export default function Participation({ project, onContinue }) {
 
   const { data: session } = useSession();
 
-  const walletBalance = session?.user?.wallet?.balance ?? "set data pls";
+  const walletBalance = session?.user?.wallet?.balance;
 
   const featuredImage =
     project?.files?.find((file) => file.type === "FEATURED_IMAGE")?.url ||
