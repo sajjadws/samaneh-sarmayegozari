@@ -33,6 +33,7 @@ model UserInformation {
   lastName     String
   nationalCode String   @unique @db.VarChar(10)
   avatar       String?
+  history              String?
   userId       String   @unique
   createdAt    DateTime @default(now())
   updatedAt    DateTime @updatedAt
