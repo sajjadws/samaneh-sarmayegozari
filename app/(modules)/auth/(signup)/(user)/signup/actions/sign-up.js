@@ -52,7 +52,7 @@ export const sendVerifyCode = async (values) => {
       message: "کد تایید با موفقیت ارسال شد.",
     };
   } catch (error) {
-    console.log("[SEND_VERIFY_CODE_ERROR]", error);
+    console.log("[SIGN_UP_SEND_VERIFY_CODE_ERROR]", error);
 
     return {
       message: JSON.stringify({
@@ -95,7 +95,7 @@ export const checkVerifyCode = async (values) => {
       message: "شماره موبایل با موفقیت تأیید شد.",
     };
   } catch (error) {
-    console.log("[CHECK_VERIFY_CODE_ERROR]", error);
+    console.log("[SIGN_UP_CHECK_VERIFY_CODE_ERROR]", error);
 
     if (error?.statusCode === 400) {
       return {
@@ -153,7 +153,7 @@ export const completeInformation = async (values) => {
       return {
         ok: false,
         status: 400,
-        message: "ثبت‌نام این کاربر قبلاً تکمیل شده است.",
+        message: "ثبت‌ نام این کاربر قبلاً تکمیل شده است.",
       };
     }
 
@@ -183,15 +183,13 @@ export const completeInformation = async (values) => {
       }),
     ]);
 
-    console.log("dataaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", data);
-
     return {
       ok: true,
       data,
-      message: "ثبت نام شما با موفقیت تکمیل شد.",
+      message: "ثبت نام شما با موفقیت تکمیل شد.\n خوش آمدید!",
     };
   } catch (error) {
-    console.log("[CHECK_VERIFY_CODE_ERROR]", error);
+    console.log("[SIGN_UP_COMPLETE_INFORMATION_ERROR]", error);
 
     return {
       message: JSON.stringify({

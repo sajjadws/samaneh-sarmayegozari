@@ -103,6 +103,7 @@ async function main() {
       data: {
         phoneNumber: "09012345678",
         roleId: adminRole.id,
+        rolePerm: adminRole.perm,
       },
     });
   } else {
