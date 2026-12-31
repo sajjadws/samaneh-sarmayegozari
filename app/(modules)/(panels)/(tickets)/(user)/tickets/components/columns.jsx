@@ -1,28 +1,24 @@
+"use client";
+
 import { createColumnHelper } from "@tanstack/react-table";
 import CellActions from "./cell-actions";
-import { Badge } from "@/miz/themes/react/badge/badge";
+import TicketStatusBadge from "./ticket-status";
 
 const columnHelper = createColumnHelper();
 
 export const columns = columnHelper.columns([
-  columnHelper.accessor("firstName", {
+  columnHelper.accessor("title", {
     header: "عنوان تیکت",
   }),
-  columnHelper.accessor((row) => row.lastName, {
-    id: "lastName",
+  columnHelper.accessor("createdAt", {
     header: "تاریخ",
+    cell: (info) => info.getValue().toLocaleDateString("fa-IR"),
   }),
   columnHelper.accessor("status", {
     header: "وضعیت",
-    cell: () => {
-      return (
-        <Badge variant="warning" size="lg" className="on-primary-color radius-all-full">
-          درحال بررسی
-        </Badge>
-      );
-    },
+    cell: (info) => <TicketStatusBadge status={info.getValue()} />,
   }),
-  columnHelper.accessor("progress", {
+  columnHelper.accessor("display", {
     header: "عملیات",
     cell: (cellData) => <CellActions cellData={cellData} />,
   }),

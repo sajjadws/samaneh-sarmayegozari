@@ -8,11 +8,9 @@ import { Avatar, AvatarImage } from "@/miz/themes/react/avatar/avatar";
 import { routes } from "@/lib/routes/routes";
 import { userNavItems } from "@/lib/nav-items/user";
 import { adminNavItems } from "@/lib/nav-items/admin";
-
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/miz/themes/react/collapsible/collapsible";
 import { cn } from "cn";
 import {
-  IconMenu2,
   IconChevronLeft,
   IconLayoutSidebarLeftCollapse,
   IconLayoutSidebarRightCollapse,
