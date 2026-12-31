@@ -14,19 +14,40 @@ import { Button } from "@/miz/themes/react";
 import { Textarea } from "@/miz/themes/react/textarea/textarea";
 import { CreateTicketSchema } from "./validation/create-ticket-schema";
 import { IconSend } from "@tabler/icons-react";
+import SubmitButton from "@/miz/themes/react/submit-button/submit-button";
+import { useState } from "react";
+import { handleCreateTicket } from "./actions/crud";
 
-export default function CreateTickets() {
+export default function CreateTickets(isLoading) {
   const form = useForm({
     resolver: zodResolver(CreateTicketSchema),
     defaultValues: {
       title: "",
-      description: "",
+      content: "",
     },
     mode: "onChange",
   });
 
-  const onSubmit = (data) => {
-    form.reset();
+  const [loading, setLoading] = useState(false);
+
+  const onSubmit = async (data) => {
+    try {
+      setLoading(true);
+
+      const result = await handleCreateTicket(data);
+
+      if (result.success) {
+        form.reset();
+
+        console.log(result.message);
+      } else {
+        console.error(result.message);
+      }
+    } catch (error) {
+      console.error("Submit Error:", error);
+    } finally {
+      setLoading(false);
+    }
   };
 
   return (
@@ -55,7 +76,7 @@ export default function CreateTickets() {
             )}
           />
           <Controller
-            name="description"
+            name="content"
             control={form.control}
             render={({ field, fieldState }) => (
               <Field className="w-100">
@@ -72,10 +93,10 @@ export default function CreateTickets() {
             )}
           />
           <div className="d-flex justify-content-end">
-            <Button type="submit" className="w-fit-content" variant="default">
-              <span>ارسال تیکت</span>
+            <SubmitButton loading={loading} className="w-fit-content">
+              ارسال تیکت
               <IconSend size={18} />
-            </Button>
+            </SubmitButton>
           </div>
         </FieldGroup>
       </form>

@@ -7,19 +7,22 @@ model User {
   phoneNumber           String           @unique
   phoneNumberVerified   Boolean          @default(false)
   username              String?          @unique
-  registrationCompleted Boolean          @default(false)
   displayUsername       String?
-  rolePerm              String?          @default("USER")
   roleId                String?
-  role                  Role?            @relation(fields: [roleId], references: [id])
   status                UserStatus       @default(ACTIVE)
-  userInformation       UserInformation?
-  sessions              Session[]
-  accounts              Account[]
-  userPermission        UserPermission[] @relation("userPermissions")
-  assignedPermissions   UserPermission[] @relation("assignedPermissions")
   createdAt             DateTime         @default(now())
   updatedAt             DateTime         @updatedAt
+  rolePerm              String?          @default("USER")
+  registrationCompleted Boolean          @default(false)
+  accounts              Account[]
+  logs                  Log[]
+  sessions              Session[]
+  teams                 Team[]
+  tickets               Ticket[]
+  role                  Role?            @relation(fields: [roleId], references: [id])
+  userInformation       UserInformation?
+  assignedPermissions   UserPermission[] @relation("assignedPermissions")
+  userPermission        UserPermission[] @relation("userPermissions")
 
   logs         Log[]
   teams        Team[]
@@ -34,9 +37,9 @@ model UserInformation {
   nationalCode String   @unique @db.VarChar(10)
   avatar       String?
   userId       String   @unique
-  user         User     @relation(fields: [userId], references: [id], onDelete: Cascade)
   createdAt    DateTime @default(now())
   updatedAt    DateTime @updatedAt
+  user         User     @relation(fields: [userId], references: [id], onDelete: Cascade)
 }
 
 enum UserStatus {

@@ -3,10 +3,10 @@ model Role {
   perm        String           @unique
   title       String
   description String?
-  permissions RolePermission[]
-  users       User[]
   createdAt   DateTime         @default(now())
   updatedAt   DateTime         @updatedAt
+  permissions RolePermission[]
+  users       User[]
 }
 
 model Permission {
@@ -14,21 +14,21 @@ model Permission {
   perm            String           @unique
   title           String
   description     String?
-  roles           RolePermission[]
-  userPermissions UserPermission[]
   createdAt       DateTime         @default(now())
   updatedAt       DateTime         @updatedAt
+  roles           RolePermission[]
+  userPermissions UserPermission[]
 }
 
 model UserPermission {
   id           String     @id @default(cuid())
   userId       String
-  user         User       @relation("userPermissions", fields: [userId], references: [id], onDelete: Cascade)
   permissionId String
-  permission   Permission @relation(fields: [permissionId], references: [id], onDelete: Cascade)
   assignedById String
-  assignedBy   User       @relation("assignedPermissions", fields: [assignedById], references: [id])
   assignedAt   DateTime   @default(now())
+  assignedBy   User       @relation("assignedPermissions", fields: [assignedById], references: [id])
+  permission   Permission @relation(fields: [permissionId], references: [id], onDelete: Cascade)
+  user         User       @relation("userPermissions", fields: [userId], references: [id], onDelete: Cascade)
 
   @@unique([userId, permissionId])
   @@index([userId])
@@ -40,8 +40,8 @@ model RolePermission {
   id           String     @id @default(cuid())
   roleId       String
   permissionId String
-  role         Role       @relation(fields: [roleId], references: [id], onDelete: Cascade)
   permission   Permission @relation(fields: [permissionId], references: [id], onDelete: Cascade)
+  role         Role       @relation(fields: [roleId], references: [id], onDelete: Cascade)
 
   @@unique([roleId, permissionId])
   @@index([roleId])
