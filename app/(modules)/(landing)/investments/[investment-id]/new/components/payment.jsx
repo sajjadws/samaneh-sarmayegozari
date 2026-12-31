@@ -5,9 +5,18 @@ import { IconWallet } from "@tabler/icons-react";
 import Image from "next/image";
 import { PaymentModalSuccessful } from "./modal-successful";
 import { useState } from "react";
+import { formatNumber } from "@/lib/helpers/format-number";
 
-export default function Payment() {
+export default function Payment({ amount, shares, onConfirm, loading }) {
   const [open, setOpen] = useState(false);
+
+  const handlePayment = async () => {
+    const result = await onConfirm();
+
+    if (result?.ok) {
+      setOpen(true);
+    }
+  };
 
   return (
     <>
@@ -22,11 +31,11 @@ export default function Payment() {
               </li>
               <li className="d-flex justify-content-space-between align-items-center bw-1 bb-style-solid border-color w-100 p-8">
                 <span className="txt-size-title secondary-text-color font-weight-semi-bold">مبلغ سرمایه گذاری شده</span>
-                <span className="txt-size-title primary-color font-weight-semi-bold">10/000/000 تومان</span>
+                <span className="txt-size-title primary-color font-weight-semi-bold">{formatNumber(amount)} تومان</span>
               </li>
               <li className="d-flex justify-content-space-between align-items-center w-100 p-8">
                 <span className="txt-size-title secondary-text-color font-weight-semi-bold">تعداد سهم</span>
-                <span className="txt-size-title primary-color font-weight-semi-bold">50 سهم</span>
+                <span className="txt-size-title primary-color font-weight-semi-bold">{formatNumber(shares)} سهم</span>
               </li>
             </ul>
           </div>
@@ -62,13 +71,15 @@ export default function Payment() {
               </div>
             </div>
           </div>
-          <Button onClick={() => setOpen(true)} className="w-100">
-            پرداخت و ثبت سرمایه گذاری
+          <Button onClick={handlePayment} disabled={loading} className="w-100">
+            {loading ? "در حال پردازش..." : "پرداخت و ثبت سرمایه گذاری"}
           </Button>
         </div>
       </section>
 
-      <Modal isOpen={open} onClose={() => setOpen(false)}>{true ? <PaymentModalSuccessful /> : <PaymentModalFailed />}</Modal>
+      <Modal isOpen={open} onClose={() => setOpen(false)}>
+        {true ? <PaymentModalSuccessful /> : <PaymentModalFailed />}
+      </Modal>
     </>
   );
 }

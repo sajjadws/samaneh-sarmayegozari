@@ -7,11 +7,11 @@ import Image from "next/image";
 import Link from "next/link";
 import { Controller, useForm } from "react-hook-form";
 
-export default function Participation({ handelChangeStep }) {
+export default function Participation({ onContinue }) {
   const form = useForm({
     defaultValues: {
-      phoneNumber: "",
-      password: "",
+      amount: "",
+      shares: "",
     },
     mode: "onChange",
   });
@@ -57,20 +57,28 @@ export default function Participation({ handelChangeStep }) {
               <Button>افزایش موجودی</Button>
             </Link>
           </div>
-          <form className="d-flex flex-column w-100 gap-8">
+          <form
+            className="d-flex flex-column w-100 gap-8"
+            onSubmit={form.handleSubmit((values) =>
+              onContinue({
+                amount: Number(values.amount),
+                shares: Number(values.shares),
+              }),
+            )}
+          >
             <ul className="d-flex flex-column w-100 gap-6">
               <li className="d-flex flex-column w-100 gap-1">
                 <Controller
-                  name="price"
+                  name="amount"
                   control={form.control}
                   render={({ field, fieldState }) => (
                     <>
-                      <FieldLabel htmlFor="price" className="text-color txt-size-title font-weight-semi-bold">
+                      <FieldLabel htmlFor="amount" className="text-color txt-size-title font-weight-semi-bold">
                         مبلغ سرمایه گذاری (تومان) :
                       </FieldLabel>
                       <Field className="d-flex flex-column gap-6">
                         <Input
-                          id="price"
+                          id="amount"
                           {...field}
                           type="number"
                           className="font-weight-regular txt-size-subtitle shadow-1 py-4"
@@ -87,16 +95,16 @@ export default function Participation({ handelChangeStep }) {
               </li>
               <li className="d-flex flex-column w-100 gap-1">
                 <Controller
-                  name="price"
+                  name="shares"
                   control={form.control}
                   render={({ field, fieldState }) => (
                     <>
-                      <FieldLabel htmlFor="price" className="text-color txt-size-title font-weight-semi-bold">
+                      <FieldLabel htmlFor="shares" className="text-color txt-size-title font-weight-semi-bold">
                         تعداد سهم :
                       </FieldLabel>
                       <Field className="d-flex flex-column gap-6">
                         <Input
-                          id="price"
+                          id="shares"
                           {...field}
                           type="number"
                           className="font-weight-regular txt-size-subtitle shadow-1 py-4"
@@ -112,7 +120,9 @@ export default function Participation({ handelChangeStep }) {
                 </div>
               </li>
             </ul>
-            <Button onClick={() => handelChangeStep(2)} className="w-100">ادامه</Button>
+            <Button type="submit" className="w-100">
+              ادامه
+            </Button>
           </form>
         </div>
       </section>

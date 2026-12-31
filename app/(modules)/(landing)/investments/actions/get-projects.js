@@ -4,16 +4,8 @@ import { prismadb } from "@/prisma/prismadb";
 
 export const getProjectsWithFilter = async (searchString) => {
   const searchFilter = [
-    {
-      title: {
-        contains: searchString,
-      },
-    },
-    {
-      description: {
-        contains: searchString,
-      },
-    },
+    { title: { contains: searchString } },
+    { description: { contains: searchString } },
   ];
 
   const andFilters = [
@@ -29,7 +21,7 @@ export const getProjectsWithFilter = async (searchString) => {
     AND: andFilters,
   };
 
-  const data = await prismadb.project.findMany({
+  const projects = await prismadb.project.findMany({
     where,
     include: {
       files: {
@@ -41,13 +33,49 @@ export const getProjectsWithFilter = async (searchString) => {
           type: true,
         },
       },
+      _count: {
+        select: {
+          transactions: {
+            where: {
+              type: "PARTICIPATION",
+            },
+          },
+        },
+      },
     },
     orderBy: {
-      createdAt: "asc"
-    }
-    // skip,
-    // take,
-    // where: {},
+      createdAt: "asc",
+    },
+  });
+
+  const transactionAmounts = await prismadb.transaction.groupBy({
+    by: ["projectId"],
+    where: {
+      type: "PARTICIPATION",
+      projectId: {
+        in: projects.map((project) => project.id),
+      },
+    },
+    _min: {
+      amount: true,
+    },
+    _max: {
+      amount: true,
+    },
+  });
+
+  const amountsMap = new Map(
+    transactionAmounts.map((item) => [item.projectId, item])
+  );
+
+  const data = projects.map((project) => {
+    const amounts = amountsMap.get(project.id);
+
+    return {
+      ...project,
+      minInvestment: amounts?._min.amount ?? null,
+      maxInvestment: amounts?._max.amount ?? null,
+    };
   });
 
   return {

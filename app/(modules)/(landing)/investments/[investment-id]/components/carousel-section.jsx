@@ -1,52 +1,32 @@
 "use client";
 
-import {
-  Carousel,
-  CarouselContent,
-  CarouselItem,
-  CarouselPrevious,
-  CarouselNext,
-} from "@/miz/themes/react/carousel/carousel";
+import { Carousel, CarouselContent, CarouselItem, CarouselPrevious, CarouselNext } from "@/miz/themes/react";
 
 import { IconPlayerPlay, IconFileDescription, IconFilePlus } from "@tabler/icons-react";
+
 import Image from "next/image";
 
-const projectImages = [
-  {
-    id: 1,
-    src: "/media/images/image 1.png",
-    alt: "تصویر پروژه",
-  },
-  {
-    id: 2,
-    src: "/media/images/images (1) 2.png",
-    alt: "تصویر مراحل اجرای پروژه",
-  },
-  {
-    id: 3,
-    src: "/media/images/building.png",
-    alt: "تصویر ساختمان پروژه",
-  },
-];
+export default function ProjectMedia({ projectId, project }) {
+  const files = project?.files ?? [];
 
-const projectMedia = [
-  {
-    id: 1,
-    title: "ویدیو معرفی طرح",
-    description: "مشاهده ویدیو",
-    icon: IconPlayerPlay,
-    href: "#",
-  },
-  {
-    id: 2,
-    title: "مستندات طرح",
-    description: "دریافت فایل",
-    icon: IconFileDescription,
-    href: "#",
-  },
-];
+  const projectImages = files
+    .filter((file) => file.type === "GALLERY" && file.url)
+    .map((file) => ({
+      id: file.id,
+      src: file.url,
+      alt: file.name,
+    }));
 
-export default function ProjectMedia() {
+  const projectMedia = files
+    .filter((file) => (file.type === "VIDEO" || file.type === "DOCUMENT") && file.url)
+    .map((file) => ({
+      id: file.id,
+      title: file.name,
+      description: file.description || (file.type === "VIDEO" ? "مشاهده ویدیو" : "دریافت فایل"),
+      icon: file.type === "VIDEO" ? IconPlayerPlay : IconFileDescription,
+      href: file.url,
+    }));
+
   return (
     <section className="section project-media d-grid align-items-center w-100 gap-6" dir="rtl">
       <div className="project-media-content d-flex flex-column w-100 gap-10">
@@ -103,7 +83,8 @@ export default function ProjectMedia() {
                     alt={image.alt}
                     width={500}
                     height={300}
-                    className="d-block object-fit-cover aspect-ratio-3x2 radius-all-normal h-100 w-100"
+                    unoptimized
+                    className="d-block aspect-ratio-3x2 radius-all-normal h-100 w-100 object-contain"
                   />
                 </div>
               </CarouselItem>

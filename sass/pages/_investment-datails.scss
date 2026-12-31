@@ -1,4 +1,5 @@
 @use "../_variables" as *;
+
 .technical-tabs-list {
   width: 100%;
   background-color: var(--specific);
@@ -34,13 +35,14 @@
   padding: 20px 4px;
 }
 
-.project-card .progress {
+#project-card .progress {
   display: flex !important;
 }
 
-.project-card .progress-label {
+#project-card .progress-label {
   color: var(--secondary-text) !important;
 }
+
 ////////////////////////////////////////////////////////////////////////////////////////////
 ///
 ///
@@ -68,8 +70,6 @@
   bottom: auto !important;
 
   transform: translateY(-50%) !important;
-
-  z-index: 10;
 
   width: 44px !important;
   min-width: 44px !important;
@@ -151,7 +151,8 @@
     &-image {
       height: 220px;
     }
-    .project-card .progress {
+
+    #project-card .progress {
       flex-direction: column;
     }
 

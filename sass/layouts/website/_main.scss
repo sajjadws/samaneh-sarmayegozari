@@ -1,6 +1,6 @@
 @use "../../../miz/sass/global-functions/_break-point" as *;
 
-main:has(> section#hero) {
+main:not(.panel-page) {
   margin-top: 140px;
   
   @media screen and (max-width: get-break-point-value("lg")) {

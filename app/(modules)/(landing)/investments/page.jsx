@@ -84,12 +84,12 @@ export default function ExplorerPage() {
                   <div className="p-1">
                     <span className="txt-size-subtitle text-color">
                       حداقل / حداکثر سرمایه گذاری:
-                      <br /> *need to change* - *need to change* تومان
+                      <br /> {formatNumber(project?.minInvestment)} - {formatNumber(project?.maxInvestment)} تومان
                     </span>
                   </div>
                   <div className="d-flex flex-column">
                     <div className="d-flex align-items-center gap-2">
-                      <span className="txt-size-normal text-color">*need to change*</span>
+                      <span className="txt-size-normal text-color">{project?._count?.transactions}</span>
                       <IconUsersGroup size={20} />
                     </div>
                     <span className="txt-size-subtitle text-color">سرمایه گذار</span>

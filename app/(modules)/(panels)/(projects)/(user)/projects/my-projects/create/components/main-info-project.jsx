@@ -17,65 +17,9 @@ import {
 } from "@/miz/themes/react";
 import { IconArrowLeft } from "@tabler/icons-react";
 import { createProjectBasicInformation } from "../actions/create-project";
+import { getDuration } from "@/lib/helpers/get-duration";
 
-const normalizeDate = (value) => {
-  if (!value || typeof value !== "string") return [];
 
-  return value
-    .replace(/[۰-۹]/g, (digit) => "۰۱۲۳۴۵۶۷۸۹".indexOf(digit))
-    .split(/[-/]/)
-    .map(Number);
-};
-
-const getDuration = (startDate, endDate) => {
-  if (!startDate || !endDate) return "";
-
-  const [sy, sm, sd] = normalizeDate(startDate);
-  const [ey, em, ed] = normalizeDate(endDate);
-
-  if (
-    ![sy, sm, sd, ey, em, ed].every(Number.isFinite) ||
-    sm < 1 ||
-    sm > 12 ||
-    em < 1 ||
-    em > 12 ||
-    sd < 1 ||
-    sd > jalaaliMonthLength(sy, sm) ||
-    ed < 1 ||
-    ed > jalaaliMonthLength(ey, em)
-  ) {
-    return "";
-  }
-
-  const startValue = sy * 10000 + sm * 100 + sd;
-  const endValue = ey * 10000 + em * 100 + ed;
-
-  if (endValue <= startValue) return "";
-
-  let years = ey - sy;
-  let months = em - sm;
-  let days = ed - sd;
-
-  if (days < 0) {
-    months--;
-
-    const previousMonth = em === 1 ? 12 : em - 1;
-    const previousYear = em === 1 ? ey - 1 : ey;
-
-    days += jalaaliMonthLength(previousYear, previousMonth);
-  }
-
-  if (months < 0) {
-    years--;
-    months += 12;
-  }
-
-  return (
-    [years > 0 && `${years} سال`, months > 0 && `${months} ماه`, days > 0 && `${days} روز`]
-      .filter(Boolean)
-      .join(" و ") || "کمتر از یک روز"
-  );
-};
 
 export default function MainInfoProject({ setProjectId, projectId, formData, updateField, setStep }) {
   const {
