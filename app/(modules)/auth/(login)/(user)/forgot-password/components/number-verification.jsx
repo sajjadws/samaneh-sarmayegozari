@@ -14,10 +14,13 @@ import { IconCircleCheck } from "@tabler/icons-react";
 import SubmitButton from "@/miz/themes/react/submit-button/submit-button";
 import { IconLock } from "@tabler/icons-react";
 import { forgotPasswordResetPassword } from "../actions/forgot-password";
-import { phoneNumber } from "better-auth/plugins";
 import { toast } from "@/miz/themes/react";
+import { routes } from "@/lib/routes/routes";
+import { useRouter } from "next/navigation";
 
 export default function NumberVerification({ handleChangeStep, defaultValues }) {
+  const router = useRouter();
+
   const form = useForm({
     resolver: zodResolver(verificationSchema),
     defaultValues: {
@@ -35,9 +38,8 @@ export default function NumberVerification({ handleChangeStep, defaultValues }) 
   } = form;
 
   async function onSubmit(values) {
+    console.log("values", values);
     const res = await forgotPasswordResetPassword({ ...values, phoneNumber: defaultValues?.phoneNumber });
-
-    console.log("sending-res", res);
 
     if (res?.ok) {
       router.replace(routes.panels.user.dashboard);
@@ -112,12 +114,12 @@ export default function NumberVerification({ handleChangeStep, defaultValues }) 
         <Controller
           name="confirmPassword"
           control={control}
-          disabled={isSubmitting}
           render={({ field, fieldState }) => (
             <Field className="d-flex flex-column gap-6">
               <InputGroup aria-invalid={fieldState.invalid}>
                 <InputGroupInput
                   {...field}
+                  disabled={isSubmitting}
                   type="password"
                   placeholder="تکرار رمز عبور"
                   className="font-weight-regular txt-size-subtitle py-4"

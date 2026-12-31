@@ -77,16 +77,13 @@ async function main() {
 
   console.log("ADMIN role created and permissions assigned");
 
-  // Admin information
   const adminPhoneNumber = "09012345678";
   const adminPassword = "admin123";
 
-  // Find admin
   let admin = await prismadb.user.findUnique({
     where: { phoneNumber: adminPhoneNumber },
   });
 
-  // Create admin if not exists
   if (!admin) {
     admin = await prismadb.user.create({
       data: {
@@ -105,7 +102,6 @@ async function main() {
     console.log("ADMIN user created");
   }
 
-  // Update admin information
   admin = await prismadb.user.update({
     where: { id: admin.id },
     data: {
@@ -116,10 +112,8 @@ async function main() {
     },
   });
 
-  // Generate password hash
   const hashedPassword = await hashPassword(adminPassword);
 
-  // Find credential account
   const account = await prismadb.account.findFirst({
     where: {
       userId: admin.id,
@@ -127,7 +121,6 @@ async function main() {
     },
   });
 
-  // Create or repair credential account
   if (account) {
     await prismadb.account.update({
       where: { id: account.id },

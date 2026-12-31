@@ -56,19 +56,20 @@ export const forgotPasswordSendVerifyCode = async (values) => {
 };
 
 export const forgotPasswordResetPassword = async (values) => {
+  console.log(values);
   try {
     const codeValidation = verificationSchema.safeParse(values);
 
-    if (!validateData.success) {
+    if (!codeValidation?.success) {
       return {
         ok: false,
         status: 400,
         message: "فرمت دیتای ارسالی صحیح نمیباشد",
-        errors: validateData.error.flatten().fieldErrors,
+        errors: verificationSchema.error.flatten().fieldErrors,
       };
     }
 
-    const { code, phoneNumber, password } = codeValidation.data;
+    const { code, phoneNumber, password } = values;
 
     await auth.api.resetPasswordPhoneNumber({
       body: {
