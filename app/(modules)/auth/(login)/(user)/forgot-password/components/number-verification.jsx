@@ -12,12 +12,18 @@ import {
 } from "@/miz/themes/react/input-group/input-group";
 import { IconCircleCheck } from "@tabler/icons-react";
 import SubmitButton from "@/miz/themes/react/submit-button/submit-button";
+import { IconLock } from "@tabler/icons-react";
+import { forgotPasswordResetPassword } from "../actions/forgot-password";
+import { phoneNumber } from "better-auth/plugins";
+import { toast } from "@/miz/themes/react";
 
-export default function NumberVerification({ setStep }) {
+export default function NumberVerification({ handleChangeStep, defaultValues }) {
   const form = useForm({
     resolver: zodResolver(verificationSchema),
     defaultValues: {
       code: "",
+      password: "",
+      confirmPassword: "",
     },
     mode: "onChange",
   });
@@ -28,10 +34,20 @@ export default function NumberVerification({ setStep }) {
     formState: { isSubmitting },
   } = form;
 
-  const onSubmit = (data) => {
-    console.log(data);
-    setStep(2);
-  };
+  async function onSubmit(values) {
+    const res = await forgotPasswordResetPassword({ ...values, phoneNumber: defaultValues?.phoneNumber });
+
+    console.log("sending-res", res);
+
+    if (res?.ok) {
+      router.replace(routes.panels.user.dashboard);
+      router.refresh();
+    }
+
+    toast.add({
+      title: res?.message,
+    });
+  }
 
   return (
     <form
@@ -42,7 +58,7 @@ export default function NumberVerification({ setStep }) {
       <div className="d-flex flex-column align-items-center justify-content-center gap-2">
         <h1 className="txt-size-big-title primary-color font-weight-bold txt-wrap-nowrap">تایید شماره همراه</h1>
         <p className="txt-size-normal secondary-text-color font-weight-medium">
-          کد تایید به شماره 09123456789 ارسال شد.
+          کد تایید به شماره <span className="primary-color">{defaultValues?.phoneNumber}</span> ارسال شد.
         </p>
       </div>
       <FieldGroup className="d-flex flex-column gap-6">
@@ -70,17 +86,69 @@ export default function NumberVerification({ setStep }) {
             </Field>
           )}
         />
+        <Controller
+          name="password"
+          control={control}
+          render={({ field, fieldState }) => (
+            <Field className="d-flex flex-column gap-6">
+              <InputGroup aria-invalid={fieldState.invalid}>
+                <InputGroupInput
+                  {...field}
+                  disabled={isSubmitting}
+                  type="password"
+                  placeholder="رمز عبور جدید"
+                  className="font-weight-regular txt-size-subtitle py-4"
+                />
+                <InputGroupAddon>
+                  <InputGroupText>
+                    <IconLock size={35} className="text-color bl-style-solid border-color bw-1 pl-3" />
+                  </InputGroupText>
+                </InputGroupAddon>
+              </InputGroup>
+              {fieldState.invalid && <FieldError className="txt-align-start" errors={[fieldState.error]} />}
+            </Field>
+          )}
+        />
+        <Controller
+          name="confirmPassword"
+          control={control}
+          disabled={isSubmitting}
+          render={({ field, fieldState }) => (
+            <Field className="d-flex flex-column gap-6">
+              <InputGroup aria-invalid={fieldState.invalid}>
+                <InputGroupInput
+                  {...field}
+                  type="password"
+                  placeholder="تکرار رمز عبور"
+                  className="font-weight-regular txt-size-subtitle py-4"
+                />
+                <InputGroupAddon>
+                  <InputGroupText>
+                    <IconLock size={35} className="text-color bl-style-solid border-color bw-1 pl-3" />
+                  </InputGroupText>
+                </InputGroupAddon>
+              </InputGroup>
+              {fieldState.invalid && <FieldError className="txt-align-start" errors={[fieldState.error]} />}
+            </Field>
+          )}
+        />
         <SubmitButton loading={isSubmitting} className="txt-size-normal py-5">
           تایید
         </SubmitButton>
         <div className="d-flex justify-content-center align-items-center">
-          <span className="secondary-text-color txt-size-subtitle">ارسال دوباره کد تا</span>
-          <span className="txt-size-normal text-color">۰۱:۵۶</span>
+          <span
+            onClick={() => handleChangeStep(0)}
+            className="d-inline txt-size-normal secondary-color font-weight-medium"
+          >
+            تغییر شماره تماس
+          </span>
+          {/* <span className="secondary-text-color txt-size-subtitle">ارسال دوباره کد تا</span> */}
+          {/* <span className="txt-size-normal text-color">۰۱:۵۶</span> */}
         </div>
-        <div className="text-center">
+        {/* <div className="text-center">
           <span className="txt-size-normal text-color font-weight-medium">کدی دریافت نکرده اید؟</span>
           <div className="d-inline txt-size-normal secondary-color font-weight-medium">دریافت مجدد کد</div>
-        </div>
+        </div> */}
       </FieldGroup>
     </form>
   );

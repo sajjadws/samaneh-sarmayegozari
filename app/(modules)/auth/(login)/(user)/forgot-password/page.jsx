@@ -5,7 +5,6 @@ import { usePathname } from "next/navigation";
 import Image from "next/image";
 import PasswordRecovery from "./components/password-recovery";
 import NumberVerification from "./components/number-verification";
-import NewPassword from "./components/new-password";
 import SuccessChangePassword from "./components/success-change-pasword";
 import BackHelper from "@/components/handle-back";
 
@@ -35,8 +34,6 @@ export default function UserForgotPassword() {
                 <PasswordRecovery key={pathname} handleChangeStep={handleChangeStep} defaultValues={defaultValues} />
               ) : step === 1 ? (
                 <NumberVerification key={pathname} handleChangeStep={handleChangeStep} defaultValues={defaultValues} />
-              ) : step === 2 ? (
-                <NewPassword key={pathname} defaultValues={defaultValues} />
               ) : (
                 <SuccessChangePassword key={pathname} defaultValues={defaultValues} />
               )}
