@@ -4,7 +4,7 @@ import ReceiveMessage from "./receive-massage";
 import TicketReplay from "./ticket-replay";
 import { getDataById } from "../../actions/crud";
 
-export default async function TicketMessage({ ticketId }) {
+export default async function TicketMessage({ ticketId, status }) {
   const result = await getDataById(ticketId);
 
   if (!result.ok || !result.data) {
@@ -46,7 +46,7 @@ export default async function TicketMessage({ ticketId }) {
         )}
       </div>
 
-      <TicketReplay ticketId={ticketId} />
+      <TicketReplay ticketId={ticketId} status={data.status} />
     </div>
   );
 }

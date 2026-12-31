@@ -3,6 +3,7 @@
 import { prismadb } from "@/prisma/prismadb";
 import { headers } from "next/headers";
 import { auth } from "@/lib/auth/auth";
+import { createLog } from "@/lib/actions-helpers/create-log/create-log";
 
 export const createItem = async (data, userId) => {
   try {
@@ -47,19 +48,33 @@ export const handleCreateTicket = async (data) => {
     if (!session?.user?.id) {
       return {
         success: false,
-        message: "ابتدا وارد حساب کاربری شوید",
+        message: "ابتدا وارد حساب کاربری شوید.",
       };
     }
 
-    const result = await createItem(data, session.user.id);
+    const ticket = await createItem(data, session.user.id);
 
-    return result;
+    const logResult = await createLog({
+      userId: session.user.id,
+      type: "create",
+      description: `تیکت «${ticket.data.title}» ایجاد شد.`,
+    });
+
+    if (!logResult.ok) {
+      console.error("Ticket created but log failed:", logResult.message);
+    }
+
+    return {
+      success: true,
+      data: ticket,
+      message: "تیکت با موفقیت ثبت شد.",
+    };
   } catch (error) {
-    console.error("Handle Create Ticket Error:", error);
+    console.error("CREATE TICKET ERROR:", error);
 
     return {
       success: false,
-      message: "خطا در ثبت تیکت",
+      message: "خطا در ثبت تیکت.",
     };
   }
 };

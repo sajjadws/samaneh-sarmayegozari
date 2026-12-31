@@ -10,41 +10,6 @@ import { IconPlus } from "@tabler/icons-react";
 import { routes } from "@/lib/routes/routes";
 import { getAllData } from "./actions/crud";
 
-// const testData = [
-//   {
-//     id: "TK-004",
-//     firstName: "TK-001",
-//     lastName: "مشکل در ورود عملیات واریز وجه",
-//     age: "علی رضایی",
-//     status: "1405/01/01",
-//     progress: 916,
-//   },
-//   {
-//     id: "TK-005",
-//     firstName: "TK-002",
-//     lastName: "پیگیری وضعیت سرمایه گذاری",
-//     age: "اسما مهدوی",
-//     status: "1405/01/03",
-//     progress: 988,
-//   },
-//   {
-//     id: "TK-006",
-//     firstName: "Hugo",
-//     lastName: "Rossi",
-//     age: "101",
-//     status: "active",
-//     progress: 854,
-//   },
-//   {
-//     id: "TK-034",
-//     firstName: "Sofia",
-//     lastName: "Rossi",
-//     age: "10",
-//     status: "pending",
-//     progress: 222,
-//   },
-// ];
-
 export default async function Tickets({ searchParams }) {
   const { page, perPage, search = "" } = await searchParams;
 

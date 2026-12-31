@@ -12,7 +12,7 @@ model Ticket {
 model TicketMessage {
   id        String            @id @default(cuid())
   content   String
-  type      TicketMessageType @default(now())
+  type      TicketMessageType @default(QUESTION)
   ticketId  String
   createdAt DateTime          @default(now())
   updatedAt DateTime          @updatedAt

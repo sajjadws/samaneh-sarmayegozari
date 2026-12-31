@@ -3,6 +3,7 @@
 import { headers } from "next/headers";
 import { prismadb } from "@/prisma/prismadb";
 import { auth } from "@/lib/auth/auth";
+import { createLog } from "@/lib/actions-helpers/create-log/create-log";
 
 export const getAllData = async (options = {}) => {
   const searchString = options.q;
@@ -76,19 +77,10 @@ export const createItem = async ({ ticketId, content }) => {
       headers: await headers(),
     });
 
-    if (!session) {
+    if (!session?.user?.id) {
       return {
         ok: false,
         message: "لطفاً ابتدا وارد حساب کاربری شوید.",
-      };
-    }
-
-    const messageType = session.user.role === "USER" ? "QUESTION" : session.user.role === "ADMIN" ? "RESPONSE" : null;
-
-    if (!messageType) {
-      return {
-        ok: false,
-        message: "شما مجوز ارسال پیام ندارید.",
       };
     }
 
@@ -98,6 +90,9 @@ export const createItem = async ({ ticketId, content }) => {
       },
       select: {
         id: true,
+        title: true,
+        status: true,
+        userId: true,
       },
     });
 
@@ -108,6 +103,34 @@ export const createItem = async ({ ticketId, content }) => {
       };
     }
 
+    if (ticket.status === "CLOSED") {
+      return {
+        ok: false,
+        message: "این تیکت بسته شده است و امکان ارسال پیام وجود ندارد.",
+      };
+    }
+
+    const role = session.user.rolePerm;
+
+    const messageType = role === "USER" ? "QUESTION" : role === "ADMIN" ? "RESPONSE" : null;
+
+    console.log("User Role:", role);
+    console.log("Message Type:", messageType);
+
+    if (!messageType) {
+      return {
+        ok: false,
+        message: "شما مجوز ارسال پیام ندارید.",
+      };
+    }
+
+    if (role === "USER" && ticket.userId !== session.user.id) {
+      return {
+        ok: false,
+        message: "شما اجازه ارسال پیام در این تیکت را ندارید.",
+      };
+    }
+
     const message = await prismadb.ticketMessage.create({
       data: {
         content: content.trim(),
@@ -115,6 +138,14 @@ export const createItem = async ({ ticketId, content }) => {
         ticketId: ticket.id,
       },
     });
+
+    const logResult = await createLog({
+      userId: session.user.id,
+      type: "create",
+      description: `پیام جدیدی در تیکت «${ticket.title}» ارسال شد.`,
+    });
+
+    console.log("Create Log Result:", logResult);
 
     return {
       ok: true,
