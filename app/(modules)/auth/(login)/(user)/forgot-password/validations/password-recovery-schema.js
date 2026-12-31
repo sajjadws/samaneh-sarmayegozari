@@ -1,9 +1,6 @@
 import { z } from "zod";
+import { iranPhoneField } from "@/lib/zod-config";
 
-export const PasswordRecoverySchema = z.object({
-  phoneNumber: z
-    .string()
-    .trim()
-    .min(1, "وارد کردن شماره موبایل الزامی است")
-    .regex(/^(09|۰۹)[0-9۰-۹]{9}$/, "شماره موبایل باید ۱۱ رقم باشد و با 09 شروع شود"),
+export const passwordRecoverySchema = z.object({
+  phoneNumber: iranPhoneField,
 });
