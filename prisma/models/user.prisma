@@ -12,6 +12,7 @@ model User {
   status                UserStatus       @default(ACTIVE)
   createdAt             DateTime         @default(now())
   updatedAt             DateTime         @updatedAt
+  credit                Int?             @default(0)
   rolePerm              String?          @default("USER")
   registrationCompleted Boolean          @default(false)
   role                  Role?            @relation(fields: [roleId], references: [id])
@@ -24,7 +25,6 @@ model User {
   userInformation       UserInformation?
   assignedPermissions   UserPermission[] @relation("assignedPermissions")
   userPermission        UserPermission[] @relation("userPermissions")
-  wallet                Wallet?
 }
 
 model UserInformation {
