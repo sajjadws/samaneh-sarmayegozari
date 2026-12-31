@@ -12,8 +12,8 @@ import SuccessProject from "./components/success-project";
 export default function CreateProject() {
   const [step, setStep] = useState(0);
 
-  // const [projectId, setProjectId] = useState("cmy8xwegb00007wu8pzlnswkx");
-  const [projectId, setProjectId] = useState("");
+  const [projectId, setProjectId] = useState("cmy8xwegb00007wu8pzlnswkx");
+  // const [projectId, setProjectId] = useState("");
 
   const [formData, setFormData] = useState({
     title: "",

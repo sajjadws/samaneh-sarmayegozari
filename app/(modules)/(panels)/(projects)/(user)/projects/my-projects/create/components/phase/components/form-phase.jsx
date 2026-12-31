@@ -6,8 +6,7 @@ import { phaseSchema } from "../validations/phase-chema";
 import { Field, FieldError, FieldGroup, FieldLabel, Input, Button } from "@/miz/themes/react";
 import { PersianDatePicker } from "@/miz/themes/react";
 import { formatNumber } from "@/lib/helpers/format-number";
-
-const removeFormatting = (value) => toEnglishDigits(value).replace(/,/g, "");
+import { removeFormatting } from "@/lib/helpers/to-english-number";
 
 export default function FormPhase({ initialData, onSave, onCancel }) {
   const {

@@ -29,10 +29,10 @@ export default function MainInfoProject({ setProjectId, projectId, formData, upd
   } = useForm({
     resolver: zodResolver(mainInfoSchema),
     defaultValues: {
-      title: formData?.title || "123",
-      description: formData?.description || "1234567890",
-      startDate: formData?.startDate || "1405/10/06",
-      endDate: formData?.endDate || "1405/10/07",
+      title: formData?.title || "",
+      description: formData?.description || "",
+      startDate: formData?.startDate || "",
+      endDate: formData?.endDate || "",
     },
     mode: "onChange",
   });
