@@ -55,53 +55,42 @@ export const forgotPasswordSendVerifyCode = async (values) => {
   }
 };
 
-// export const forgotPasswordCheckVerifyCode = async (values) => {
-//   try {
-//     const validateData = verificationSchema.safeParse(values);
+export const forgotPasswordResetPassword = async (values) => {
+  console.log(values);
+  try {
+    const codeValidation = verificationSchema.safeParse(values);
 
-//     if (!validateData.success) {
-//       return {
-//         ok: false,
-//         status: 400,
-//         message: "فرمت دیتای ارسالی صحیح نمیباشد",
-//         errors: validateData.error.flatten().fieldErrors,
-//       };
-//     }
+    if (!codeValidation?.success) {
+      return {
+        ok: false,
+        status: 400,
+        message: "فرمت دیتای ارسالی صحیح نمیباشد",
+        errors: verificationSchema.error.flatten().fieldErrors,
+      };
+    }
 
-//     const { code, phoneNumber } = values;
+    const { code, phoneNumber, password } = values;
 
-//     const data = await auth.api.verifyPhoneNumber({
-//       body: {
-//         phoneNumber,
-//         code,
-//         disableSession: false,
-//         updatePhoneNumber: false,
-//       },
-//     });
+    await auth.api.resetPasswordPhoneNumber({
+      body: {
+        phoneNumber,
+        otp: code,
+        newPassword: password,
+      },
+    });
 
-//     return {
-//       ok: true,
-//       data,
-//       message: "شماره موبایل با موفقیت تأیید شد.",
-//     };
-//   } catch (error) {
-//     console.log("[RESET_PASSWORD_CHECK_VERIFY_CODE_ERROR]", error);
+    return {
+      ok: true,
+      status: 200,
+      message: "رمز عبور با موفقیت تغییر کرد.",
+    };
+  } catch (error) {
+    console.error("[FORGOT_PASSWORD_RESET_ERROR]", error);
 
-//     if (error?.statusCode === 400) {
-//       return {
-//         message: "کد وارد شده اشتباه می‌باشد",
-//         status: 400,
-//         ok: false,
-//       };
-//     }
-
-//     return {
-//       message: JSON.stringify({
-//         message: "Internal error",
-//         error: error.message,
-//       }),
-//       status: 500,
-//       ok: false,
-//     };
-//   }
-// };
+    return {
+      ok: false,
+      status: 400,
+      message: "کد تأیید منقضی شده است.",
+    };
+  }
+};

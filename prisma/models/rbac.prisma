@@ -3,10 +3,10 @@ model Role {
   perm        String           @unique
   title       String
   description String?
-  createdAt   DateTime         @default(now())
-  updatedAt   DateTime         @updatedAt
   permissions RolePermission[]
   users       User[]
+  createdAt   DateTime         @default(now())
+  updatedAt   DateTime         @updatedAt
 }
 
 model Permission {
@@ -14,10 +14,10 @@ model Permission {
   perm            String           @unique
   title           String
   description     String?
-  createdAt       DateTime         @default(now())
-  updatedAt       DateTime         @updatedAt
   roles           RolePermission[]
   userPermissions UserPermission[]
+  createdAt       DateTime         @default(now())
+  updatedAt       DateTime         @updatedAt
 }
 
 model UserPermission {
@@ -29,6 +29,8 @@ model UserPermission {
   assignedBy   User       @relation("assignedPermissions", fields: [assignedById], references: [id])
   permission   Permission @relation(fields: [permissionId], references: [id], onDelete: Cascade)
   user         User       @relation("userPermissions", fields: [userId], references: [id], onDelete: Cascade)
+  createdAt    DateTime   @default(now())
+  updatedAt    DateTime   @updatedAt
 
   @@unique([userId, permissionId])
   @@index([userId])
@@ -42,6 +44,8 @@ model RolePermission {
   permissionId String
   permission   Permission @relation(fields: [permissionId], references: [id], onDelete: Cascade)
   role         Role       @relation(fields: [roleId], references: [id], onDelete: Cascade)
+  createdAt    DateTime   @default(now())
+  updatedAt    DateTime   @updatedAt
 
   @@unique([roleId, permissionId])
   @@index([roleId])
