@@ -26,6 +26,7 @@ model User {
   assignedPermissions   UserPermission[] @relation("assignedPermissions")
   userPermission        UserPermission[] @relation("userPermissions")
   projectMessages       ProjectMessage[]
+  projects              Project[]
 }
 
 model UserInformation {

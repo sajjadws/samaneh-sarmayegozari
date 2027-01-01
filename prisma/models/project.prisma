@@ -14,6 +14,8 @@ model Project {
   projectedRevenue       Int?                    @default(0)
   projectedProfit        Int?                    @default(0)
   status                 ProjectStatus?          @default(DRAFT)
+  userId                 String
+  user                   User                    @relation(fields: [userId], references: [id], onDelete: Cascade)
   startDate              DateTime?               @db.Date
   endDate                DateTime?               @db.Date
   createdAt              DateTime                @default(now())
