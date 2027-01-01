@@ -1,149 +1,249 @@
 require("dotenv").config();
+
 const { hashPassword } = require("better-auth/crypto");
 const { prismadb } = require("./prismadb");
 
-const PERMISSIONS = [
-  { perm: "users.read", title: "مشاهده کاربران" },
-  { perm: "users.create", title: "ایجاد کاربر" },
-  { perm: "users.update", title: "ویرایش کاربر" },
-  { perm: "users.delete", title: "حذف کاربر" },
-
-  { perm: "projects.read", title: "مشاهده پروژه‌ها" },
-  { perm: "projects.create", title: "ایجاد پروژه" },
-  { perm: "projects.update", title: "ویرایش پروژه" },
-  { perm: "projects.delete", title: "حذف پروژه" },
-
-  { perm: "roles.read", title: "مشاهده نقش‌ها" },
-  { perm: "roles.create", title: "ایجاد نقش" },
-  { perm: "roles.update", title: "ویرایش نقش" },
-  { perm: "roles.delete", title: "حذف نقش" },
-  { perm: "roles.assign", title: "اختصاص نقش به کاربر" },
-
-  { perm: "permissions.read", title: "مشاهده دسترسی‌ها" },
-  { perm: "permissions.create", title: "ایجاد دسترسی" },
-  { perm: "permissions.update", title: "ویرایش دسترسی" },
-  { perm: "permissions.delete", title: "حذف دسترسی" },
-
-  { perm: "test.read", title: "مشاهده تست‌ها" },
-  { perm: "test.create", title: "ایجاد تست" },
-  { perm: "test.update", title: "ویرایش تست" },
-  { perm: "test.delete", title: "حذف تست" },
+const MODULES = [
+  { perm: "projects", title: "پروژه‌ها" },
+  { perm: "staff", title: "کارمندان" },
+  { perm: "finance", title: "امور مالی" },
+  { perm: "tickets", title: "تیکت‌های پشتیبانی" },
+  { perm: "reports", title: "گزارش‌ها" },
+  { perm: "users", title: "کاربران" },
+  { perm: "requests", title: "درخواست‌ها" },
+  { perm: "logs", title: "لاگ‌ها" },
 ];
 
-async function main() {
-  console.log("Starting database seed...");
+const ACTIONS = [
+  { perm: "read", title: "مشاهده" },
+  { perm: "create", title: "ایجاد" },
+  { perm: "update", title: "ویرایش" },
+  { perm: "delete", title: "حذف" },
+];
 
-  for (const permission of PERMISSIONS) {
-    await prismadb.permission.upsert({
-      where: { perm: permission.perm },
-      update: { title: permission.title },
-      create: permission,
-    });
-  }
+const PERMISSIONS = MODULES.flatMap((module) => {
+  const actions = module.perm === "logs" ? ACTIONS.filter((action) => action.perm === "read") : ACTIONS;
 
-  console.log("Permissions created");
+  return actions.map((action) => ({
+    perm: `${module.perm}.${action.perm}`,
+    title: `${action.title} ${module.title}`,
+  }));
+});
 
-  const allPermissions = await prismadb.permission.findMany({
-    select: { id: true },
-  });
-
-  const adminRole = await prismadb.role.upsert({
-    where: { perm: "ADMIN" },
-    update: { title: "ادمین" },
+async function upsertRole({ perm, title, description }) {
+  return prismadb.role.upsert({
+    where: { perm },
+    update: {
+      title,
+      description,
+    },
     create: {
-      perm: "ADMIN",
-      title: "ادمین",
-      description: "دسترسی کامل به تمامی محتوای سایت",
+      perm,
+      title,
+      description,
+    },
+  });
+}
+
+async function syncRolePermissions(roleId, permissions) {
+  await prismadb.rolePermission.deleteMany({
+    where: {
+      roleId,
     },
   });
 
-  await prismadb.role.upsert({
-    where: { perm: "USER" },
-    update: { title: "کاربر" },
-    create: {
-      perm: "USER",
-      title: "کاربر",
-      description: "کاربر سایت",
-    },
-  });
+  if (permissions.length === 0) return;
 
   await prismadb.rolePermission.createMany({
-    data: allPermissions.map((permission) => ({
-      roleId: adminRole.id,
+    data: permissions.map((permission) => ({
+      roleId,
       permissionId: permission.id,
     })),
     skipDuplicates: true,
   });
+}
 
-  console.log("ADMIN role created and permissions assigned");
-
-  const adminPhoneNumber = "09012345678";
-  const adminPassword = "admin123";
-
-  let admin = await prismadb.user.findUnique({
-    where: { phoneNumber: adminPhoneNumber },
-  });
-
-  if (!admin) {
-    admin = await prismadb.user.create({
-      data: {
-        name: "ادمین سایت",
-        email: "admin@gmail.com",
-        emailVerified: true,
-        username: "admin",
-        phoneNumber: adminPhoneNumber,
-        phoneNumberVerified: true,
-        roleId: adminRole.id,
-        rolePerm: adminRole.perm,
-        registrationCompleted: true,
-      },
-    });
-
-    console.log("ADMIN user created");
-  }
-
-  admin = await prismadb.user.update({
-    where: { id: admin.id },
-    data: {
-      roleId: adminRole.id,
-      rolePerm: adminRole.perm,
-      phoneNumberVerified: true,
-      registrationCompleted: true,
+async function upsertTestUser({ name, username, email, phoneNumber, role, hashedPassword }) {
+  let user = await prismadb.user.findUnique({
+    where: {
+      username,
     },
   });
 
-  const hashedPassword = await hashPassword(adminPassword);
+  const phoneUser = await prismadb.user.findUnique({
+    where: {
+      phoneNumber,
+    },
+  });
+
+  if (phoneUser && phoneUser.id !== user?.id) {
+    throw new Error(`Phone number ${phoneNumber} already belongs to another user.`);
+  }
+
+  const userData = {
+    name,
+    username,
+    email,
+    emailVerified: true,
+    phoneNumber,
+    phoneNumberVerified: true,
+    roleId: role.id,
+    rolePerm: role.perm,
+    registrationCompleted: true,
+  };
+
+  if (user) {
+    user = await prismadb.user.update({
+      where: {
+        id: user.id,
+      },
+      data: userData,
+    });
+
+    console.log(`User updated: ${username}`);
+  } else {
+    user = await prismadb.user.create({
+      data: userData,
+    });
+
+    console.log(`User created: ${username}`);
+  }
 
   const account = await prismadb.account.findFirst({
     where: {
-      userId: admin.id,
+      userId: user.id,
       providerId: "credential",
     },
   });
 
   if (account) {
     await prismadb.account.update({
-      where: { id: account.id },
+      where: {
+        id: account.id,
+      },
       data: {
-        accountId: admin.id,
+        accountId: user.id,
         password: hashedPassword,
       },
     });
   } else {
     await prismadb.account.create({
       data: {
-        userId: admin.id,
-        accountId: admin.id,
+        userId: user.id,
+        accountId: user.id,
         providerId: "credential",
         password: hashedPassword,
       },
     });
   }
 
-  console.log("ADMIN user created/updated successfully");
+  console.log(`Credentials configured: ${username}`);
+
+  return user;
 }
 
-console.log("Database seeding completed");
+async function main() {
+  console.log("Starting database seed...");
+
+  for (const permission of PERMISSIONS) {
+    await prismadb.permission.upsert({
+      where: {
+        perm: permission.perm,
+      },
+      update: {
+        title: permission.title,
+      },
+      create: permission,
+    });
+  }
+
+  console.log("Permissions created successfully");
+
+  const allPermissions = await prismadb.permission.findMany({
+    where: {
+      perm: {
+        in: PERMISSIONS.map((permission) => permission.perm),
+      },
+    },
+    select: {
+      id: true,
+      perm: true,
+    },
+  });
+
+  if (allPermissions.length !== PERMISSIONS.length) {
+    throw new Error("Some permissions could not be created or retrieved.");
+  }
+
+  const readPermissions = allPermissions.filter((permission) => permission.perm.endsWith(".read"));
+
+  const adminRole = await upsertRole({
+    perm: "ADMIN",
+    title: "ادمین",
+    description: "دسترسی کامل به تمامی بخش‌های سامانه",
+  });
+
+  const operatorRole = await upsertRole({
+    perm: "OPERATOR",
+    title: "اپراتور",
+    description: "دسترسی کامل به تمام بخش‌های سامانه",
+  });
+
+  const supervisorRole = await upsertRole({
+    perm: "SUPERVISOR",
+    title: "ناظر",
+    description: "دسترسی فقط برای مشاهده بخش‌های سامانه",
+  });
+
+  await upsertRole({
+    perm: "USER",
+    title: "کاربر",
+    description: "کاربر سایت",
+  });
+
+  console.log("Roles created successfully");
+
+  await syncRolePermissions(adminRole.id, allPermissions);
+
+  await syncRolePermissions(operatorRole.id, allPermissions);
+
+  await syncRolePermissions(supervisorRole.id, readPermissions);
+
+  console.log("Role permissions assigned successfully");
+
+  const hashedPassword = await hashPassword("admin123");
+
+  await upsertTestUser({
+    name: "ادمین سایت",
+    username: "admin",
+    email: "admin@gmail.com",
+    phoneNumber: "09012345678",
+    role: adminRole,
+    hashedPassword,
+  });
+
+  await upsertTestUser({
+    name: "ناظر سامانه",
+    username: "supervisor",
+    email: "supervisor@example.com",
+    phoneNumber: "09012345679",
+    role: supervisorRole,
+    hashedPassword,
+  });
+
+  await upsertTestUser({
+    name: "اپراتور سامانه",
+    username: "operator",
+    email: "operator@example.com",
+    phoneNumber: "09012345670",
+    role: operatorRole,
+    hashedPassword,
+  });
+
+  console.log("----------------------------------------");
+  console.log("Database seeding completed successfully");
+  console.log("----------------------------------------");
+}
 
 main()
   .catch((error) => {
