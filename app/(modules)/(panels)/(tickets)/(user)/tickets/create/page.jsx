@@ -38,6 +38,9 @@ export default function CreateTickets(isLoading) {
 
       if (result.success) {
         form.reset();
+        toast.add({
+          title: "پیام شما با موفقیت ارسال شد.",
+        });
 
         console.log(result.message);
       } else {

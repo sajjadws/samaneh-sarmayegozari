@@ -8,7 +8,6 @@ export default async function DetailsTickets({ params }) {
   return (
     <>
       <PageHeader title="جزئیات تیکت" className="mb-4" />
-
       <div className="d-flex flex-lg-column gap-4">
         <TicketInfo ticketId={ticketId} />
         <TicketMessage ticketId={ticketId} />

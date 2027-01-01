@@ -1,5 +1,3 @@
-// "use client";
-
 import { DataTable } from "@/miz/themes/react";
 import { PageHeader } from "@/miz/themes/react/page-header/page-header";
 import { Suspense } from "react";
