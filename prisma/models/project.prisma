@@ -9,10 +9,10 @@ model Project {
   implementationLocation String?
   implementationMethod   String?
   step                   ProjectStep             @default(BASIC_INFORMATION)
-  fundedAmount           Int?                    @default(0)
-  targetAmount           Int?                    @default(0)
-  projectedRevenue       Int?                    @default(0)
-  projectedProfit        Int?                    @default(0)
+  fundedAmount           BigInt?                 @default(0)
+  targetAmount           BigInt?                 @default(0)
+  projectedRevenue       BigInt?                 @default(0)
+  projectedProfit        BigInt?                 @default(0)
   status                 ProjectStatus?          @default(DRAFT)
   userId                 String
   user                   User                    @relation(fields: [userId], references: [id], onDelete: Cascade)
@@ -33,7 +33,7 @@ model Transaction {
   projectId String
   userId    String
   type      TransactionType
-  amount    Int?            @default(0)
+  amount    BigInt?         @default(0)
   project   Project         @relation(fields: [projectId], references: [id])
   user      User            @relation(fields: [userId], references: [id])
 }
@@ -56,9 +56,9 @@ model Phase {
   title            String
   description      String
   status           PhaseStatus? @default(UPCOMING)
-  targetAmount     Int?         @default(0)
-  projectedRevenue Int?         @default(0)
-  projectedProfit  Int?         @default(0)
+  targetAmount     BigInt?      @default(0)
+  projectedRevenue BigInt?      @default(0)
+  projectedProfit  BigInt?      @default(0)
   startDate        DateTime?    @db.Date
   endDate          DateTime?    @db.Date
   createdAt        DateTime     @default(now())
