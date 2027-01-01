@@ -20,7 +20,7 @@ export function LoginProvider({ children }) {
 
     const user = session.user;
 
-    if (user.rolePerm === "admin") {
+    if (["ADMIN", "OPERATOR", "SUPERVISOR"].includes(user.rolePerm)) {
       router.replace(routes.panels.admin.dashboard);
     } else if (user.registrationCompleted) {
       router.replace(routes.panels.user.dashboard);

@@ -35,7 +35,7 @@ export function AuthProvider({ children }) {
 
       if (res?.ok && res?.data) {
         setData({ globalUser: res.data });
-        if (res?.data?.role?.perm !== "ADMIN" && pathname.startsWith("/admin")) {
+        if (!["ADMIN", "OPERATOR", "SUPERVISOR"].includes(res?.data?.role?.perm) && pathname.startsWith("/admin")) {
           toast.add({
             title: "شما به پنل کاربری بازگشتید",
           });

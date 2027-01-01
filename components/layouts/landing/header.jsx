@@ -187,7 +187,7 @@ export default function Header({ theme, setTheme }) {
               </div>
             </div>
           </label>
-          {session && session?.user?.rolePerm === "ADMIN" ? (
+          {session && ["ADMIN", "OPERATOR", "SUPERVISOR"].includes(session?.user?.rolePerm) ? (
             <Link href={routes.panels.admin.dashboard}>
               <Button className="px-4 py-2">ورود به پنل ادمین</Button>
             </Link>

@@ -2,14 +2,16 @@
 
 import { useState, useEffect } from "react";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
 import Image from "next/image";
+import { usePathname } from "next/navigation";
+
 import { Avatar, AvatarImage } from "@/miz/themes/react/avatar/avatar";
 import { routes } from "@/lib/routes/routes";
 import { userNavItems } from "@/lib/nav-items/user";
 import { adminNavItems } from "@/lib/nav-items/admin";
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/miz/themes/react/collapsible/collapsible";
 import { cn } from "cn";
+
 import {
   IconChevronLeft,
   IconLayoutSidebarLeftCollapse,
@@ -19,6 +21,7 @@ import {
   IconShieldCheck,
   IconLogout,
 } from "@tabler/icons-react";
+
 import {
   DropdownMenu,
   DropdownMenuTrigger,
@@ -28,6 +31,7 @@ import {
   DropdownMenuSeparator,
   DropdownMenuItem,
 } from "@/miz/themes/react/dropdown-menu/dropdown-menu";
+
 import { useUser } from "@/hooks/use-user";
 
 function isPathActive(pathname, href) {
@@ -48,11 +52,17 @@ function hasActiveDescendant(item, pathname) {
 }
 
 export default function Sidebar({ theme, setTheme, ...props }) {
-  const { globalUser } = useUser();
-
   const pathname = usePathname();
 
-  const role = pathname.split("/")[1] == "admin" ? "admin" : "user";
+  const globalUser = useUser((state) => state.globalUser);
+
+  const getFilteredNavItems = useUser((state) => state.getFilteredNavItems);
+
+  const isAdminPanel = pathname.split("/")[1] === "admin";
+
+  const navItems = isAdminPanel ? adminNavItems : userNavItems;
+
+  const items = getFilteredNavItems(navItems);
 
   const [isClosed, setIsClosed] = useState(false);
   const [isOpening, setIsOpening] = useState(true);
@@ -62,16 +72,18 @@ export default function Sidebar({ theme, setTheme, ...props }) {
 
   const { asideClassName, titleClassName, linkClassName } = props;
 
-  const items = pathname.split("/")[1] == "admin" ? adminNavItems : userNavItems;
+  const roleTitle = globalUser?.role?.title || globalUser?.rolePerm || "کاربر";
+
+  const userName = globalUser?.name || "کاربر";
+
+  const userEmail = globalUser?.email || globalUser?.phoneNumber || "";
 
   function isActive(href) {
     return isPathActive(pathname, href);
   }
 
-  function getItemClassName(href, isParent = false) {
-    const active = isParent
-      ? isActive(href) || items.some((item) => item.href === href && hasActiveDescendant(item, pathname))
-      : isActive(href);
+  function getItemClassName(href) {
+    const active = isActive(href);
 
     return cn(
       "link-item d-flex align-items-center radius-all-normal gap-2 overflow-hidden px-2 w-100 py-3 text-color",
@@ -80,14 +92,14 @@ export default function Sidebar({ theme, setTheme, ...props }) {
     );
   }
 
-  function handleOpenChange(itemLink, open) {
+  function handleOpenChange(itemKey, open) {
     setOpenItems((previous) => {
       const next = new Set(previous);
 
       if (open) {
-        next.add(itemLink);
+        next.add(itemKey);
       } else {
-        next.delete(itemLink);
+        next.delete(itemKey);
       }
 
       return next;
@@ -105,13 +117,13 @@ export default function Sidebar({ theme, setTheme, ...props }) {
     }
   }
 
-  function handleTitleAnimationEnd(event, itemLink) {
+  function handleTitleAnimationEnd(event, itemKey) {
     if (event.target !== event.currentTarget) return;
 
     if (event.animationName === "FadeOut" && isClosed) {
       setHiddenTitles((previous) => {
         const next = new Set(previous);
-        next.add(itemLink);
+        next.add(itemKey);
 
         return next;
       });
@@ -121,14 +133,10 @@ export default function Sidebar({ theme, setTheme, ...props }) {
   const isDark = theme === "dark";
 
   useEffect(() => {
-    document.documentElement.classList.toggle("dark", theme === "dark");
-  }, [theme]);
+    document.documentElement.classList.toggle("dark", isDark);
+  }, [isDark]);
 
   const logoSrc = {
-    // "true-true": "/media/images/Logo-dark.png",
-    // "true-false": "/media/images/Logo.png",
-    // "false-true": "/media/images/Logo-half-light.png",
-    // "false-false": "/media/images/Logo-half-dark.png",
     "true-true": "/media/images/Logo-dark.png",
     "true-false": "/media/images/Logo.png",
     "false-true": "/media/images/Logo-half-dark.png",
@@ -148,6 +156,7 @@ export default function Sidebar({ theme, setTheme, ...props }) {
         <Link href={routes.landing.root} className="wrapper-logo d-flex cursor-pointer px-7 pt-5 pb-3">
           <Image className="object-contain" src={logoSrc} alt="Logo" width={190} height={40} />
         </Link>
+
         <div
           onClick={handleCloseSideBar}
           className="d-flex align-items-center wrapper-iconlayoutsideber justify-content-center radius-all-full primary-color w-fit-content bg-menu-color position-absolute z-index-2 left-0 p-2"
@@ -166,18 +175,20 @@ export default function Sidebar({ theme, setTheme, ...props }) {
             />
           )}
         </div>
+
         <div className="d-flex flex-column wrapper-items mt-12">
           {items.map((item) => {
             const ItemIcon = item.icon;
+
+            const itemKey = item.href ?? item.title;
 
             const parentIsActive = isActive(item.href) || hasActiveDescendant(item, pathname);
 
             return item.subMenu?.length > 0 ? (
               <Collapsible
-                key={item.href ?? item.title}
-                open={openItems.has(item.href) && isOpening}
-                onOpenChange={(open) => handleOpenChange(item.href, open)}
-
+                key={itemKey}
+                open={openItems.has(itemKey) && isOpening}
+                onOpenChange={(open) => handleOpenChange(itemKey, open)}
                 className="d-flex flex-column gap-2"
               >
                 <CollapsibleTrigger
@@ -191,16 +202,18 @@ export default function Sidebar({ theme, setTheme, ...props }) {
                       )}
                     >
                       {ItemIcon()}
+
                       <span
                         className={cn(
                           "title text-color",
                           titleClassName,
-                          hiddenTitles.has(item.href) ? "d-none" : "d-inline txt-size-subtitle",
+                          hiddenTitles.has(itemKey) ? "d-none" : "d-inline txt-size-subtitle",
                         )}
-                        onAnimationEnd={(event) => handleTitleAnimationEnd(event, item.href)}
+                        onAnimationEnd={(event) => handleTitleAnimationEnd(event, itemKey)}
                       >
                         {item.title}
                       </span>
+
                       {isOpening && <IconChevronLeft size={20} />}
                     </div>
                   }
@@ -210,20 +223,19 @@ export default function Sidebar({ theme, setTheme, ...props }) {
                   {item.subMenu.map((subItem) => {
                     const SubItemIcon = subItem.icon;
 
+                    const subItemKey = subItem.href ?? subItem.title;
+
                     return (
-                      <Link
-                        key={subItem.href ?? subItem.title}
-                        href={subItem.href}
-                        className={getItemClassName(subItem.href)}
-                      >
+                      <Link key={subItemKey} href={subItem.href} className={getItemClassName(subItem.href)}>
                         {SubItemIcon()}
+
                         <span
                           className={cn(
                             "title txt-size-subtitle",
                             titleClassName,
-                            hiddenTitles.has(subItem.href) ? "d-none" : "d-inline",
+                            hiddenTitles.has(subItemKey) ? "d-none" : "d-inline",
                           )}
-                          onAnimationEnd={(event) => handleTitleAnimationEnd(event, subItem.href)}
+                          onAnimationEnd={(event) => handleTitleAnimationEnd(event, subItemKey)}
                         >
                           {subItem.title}
                         </span>
@@ -233,17 +245,17 @@ export default function Sidebar({ theme, setTheme, ...props }) {
                 </CollapsibleContent>
               </Collapsible>
             ) : (
-              <Link key={item.href ?? item.title} href={item.href} className={getItemClassName(item.href)}>
+              <Link key={itemKey} href={item.href} className={getItemClassName(item.href)}>
                 {ItemIcon()}
+
                 <span
                   className={cn(
                     "title txt-size-normal text-color",
                     titleClassName,
-                    hiddenTitles.has(item.href) ? "d-none" : "d-inline",
+                    hiddenTitles.has(itemKey) ? "d-none" : "d-inline",
                   )}
                   size={70}
-
-                  onAnimationEnd={(event) => handleTitleAnimationEnd(event, item.href)}
+                  onAnimationEnd={(event) => handleTitleAnimationEnd(event, itemKey)}
                 >
                   {item.title}
                 </span>
@@ -253,17 +265,23 @@ export default function Sidebar({ theme, setTheme, ...props }) {
         </div>
       </div>
 
-      {role === "admin" ? (
+      {isAdminPanel ? (
         <div className="wrapper-sidebar-avatar d-flex align-items-center primary-border-right gradient-light-primary radius-all-normal my-10 w-100 gap-3 p-2">
           <Avatar className="profile-card-avatar">
-            <AvatarImage src="/media/images/profile.jpg" alt="user-avatar" className="radius-all-full h-100 w-100" />
+            <AvatarImage
+              src={globalUser?.image || "/media/images/profile.jpg"}
+              alt={userName}
+              className="radius-all-full h-100 w-100"
+            />
           </Avatar>
 
           <div className="profile-card-info d-flex flex-column gap-5">
-            <p className="profile-card-name text-color txt-size-normal lh-0">{globalUser?.name}</p>
+            <p className="profile-card-name text-color txt-size-normal lh-0">{userName}</p>
+
             <div className="profile-card-details d-flex align-items-center txt-size-subtitle secondary-text-color lh-1 gap-1">
-              <span className="bw-1 bl-style-solid border-color pl-1">مالک</span>
-              <span>دسترسی کامل</span>
+              <span className="bw-1 bl-style-solid border-color pl-1">{roleTitle}</span>
+
+              <span>{globalUser?.rolePerm === "ADMIN" ? "دسترسی کامل" : "دسترسی محدود"}</span>
             </div>
           </div>
         </div>
@@ -271,13 +289,18 @@ export default function Sidebar({ theme, setTheme, ...props }) {
         <div className="wrapper-sidebar-avatar primary-border-right gradient-light-primary radius-all-normal d-flex align-items-center justify-content-space-between my-10 w-100 p-2">
           <div className="d-flex align-items-center w-100 gap-3">
             <Avatar className="profile-card-avatar">
-              <AvatarImage src="/media/images/profile.jpg" alt="user-avatar" className="radius-all-full h-100 w-100" />
+              <AvatarImage
+                src={globalUser?.image || "/media/images/profile.jpg"}
+                alt={userName}
+                className="radius-all-full h-100 w-100"
+              />
             </Avatar>
 
             <div className="profile-card-info d-flex flex-column gap-5">
-              <p className="profile-card-name text-color txt-size-normal lh-0">{globalUser?.name}</p>
+              <p className="profile-card-name text-color txt-size-normal lh-0">{userName}</p>
+
               <div className="profile-card-details d-flex align-items-center txt-size-subtitle secondary-text-color lh-1 gap-1">
-                <span>Alirezaei@gmail.com</span>
+                <span>{userEmail}</span>
               </div>
             </div>
           </div>
@@ -304,14 +327,16 @@ export default function Sidebar({ theme, setTheme, ...props }) {
                   <div className="d-flex align-items-center cursor-pointer gap-2">
                     <Avatar className="cursor-pointer">
                       <AvatarImage
-                        src="/media/images/profile.jpg"
-                        alt="علی رضایی"
+                        src={globalUser?.image || "/media/images/profile.jpg"}
+                        alt={userName}
                         className="radius-all-full h-100 w-100"
                       />
                     </Avatar>
+
                     <div className="d-flex flex-column align-items-start">
-                      <span className="text-color txt-size-normal">علی رضایی</span>
-                      <span className="secondary-text-color txt-size-subtitle">Alirezaei@gmail.com</span>
+                      <span className="text-color txt-size-normal">{userName}</span>
+
+                      <span className="secondary-text-color txt-size-subtitle">{userEmail}</span>
                     </div>
                   </div>
                 </DropdownMenuLabel>
