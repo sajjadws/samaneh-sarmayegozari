@@ -3,7 +3,6 @@ import { Button, Separator, Textarea } from "@/miz/themes/react";
 export default function ProjectsRejected() {
   return (
     <div className="d-flex flex-column gap-2">
-      <Separator />
       <div className="d-flex flex-column gap-2">
         <p className="txt-size-subtitle text-color">
           دلیل رد طرح <span className="danger-regular-color">*</span>

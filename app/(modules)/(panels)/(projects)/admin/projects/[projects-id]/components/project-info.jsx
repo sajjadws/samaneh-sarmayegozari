@@ -12,7 +12,6 @@ export default function ProjectInfo() {
           <p className="text-color txt-size-subtitle">توسعه نیروگاه خورشیدی</p>
           <Separator />
         </div>
-
         <div className="d-flex flex-column gap-2 p-1">
           <p className="txt-size-normal secondary-text-color">توضیحات/معرفی طرح:</p>
           <p className="text-color txt-size-subtitle">
@@ -22,18 +21,8 @@ export default function ProjectInfo() {
           <Separator />
         </div>
         <div className="d-flex flex-column gap-2 p-1">
-          <p className="txt-size-normal secondary-text-color">متقاضی/ مجری طرح:</p>
-          <p className="text-color txt-size-subtitle">شرکت انرژی سبز</p>
-          <Separator />
-        </div>
-        <div className="d-flex flex-column gap-2 p-1">
           <p className="txt-size-normal secondary-text-color">وضعیت طرح:</p>
           <Badge variant="information">درحال اجرا</Badge>
-          <Separator />
-        </div>
-        <div className="d-flex flex-column gap-2 p-1">
-          <p className="txt-size-normal secondary-text-color">وضعیت انتشار:</p>
-          <Badge variant="success">تایید شده</Badge>
         </div>
       </div>
     </div>

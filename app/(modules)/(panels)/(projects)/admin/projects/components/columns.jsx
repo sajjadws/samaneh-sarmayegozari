@@ -3,6 +3,7 @@
 import { Badge } from "@/miz/themes/react";
 import { createColumnHelper } from "@tanstack/react-table";
 import CellActions from "./cell-actions";
+import { formatNumber } from "@/lib/helpers/format-number";
 
 function publicationStatusBadge(status){
   switch (status){
@@ -22,17 +23,15 @@ export const columns = columnHelper.columns([
   }),
   columnHelper.accessor("fundedAmount", {
     header: "مبلغ تامین شده",
+    cell: ({ getValue }) => formatNumber(getValue())
   }),
   columnHelper.accessor("targetAmount", {
     header: "مبلغ هدف",
+    cell: ({ getValue }) => formatNumber(getValue())
   }),
   columnHelper.accessor("progressPercentage", {
     header: "درصد پیشرفت",
     cell: (info) => `${info.getValue()}%`
-  }),
-  columnHelper.accessor("publicationStatus", {
-    header: "وضعیت انتشار",
-    cell: (info) => publicationStatusBadge(info.getValue())
   }),
   columnHelper.accessor("operations", {
     header: "عملیات",

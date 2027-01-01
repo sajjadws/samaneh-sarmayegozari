@@ -20,9 +20,7 @@ export default function DetailAdminProjects() {
         <PageHeader title="جزئیات طرح" />
         <SectionCounts />
         <ProjectInfo />
-        <FinancialInfo />
         <Team />
-        <Investors />
         <Documents />
         <div className="d-flex align-items-end justify-content-end w-100 gap-2">
           <Button variant="default">تایید و انتشار طرح</Button>

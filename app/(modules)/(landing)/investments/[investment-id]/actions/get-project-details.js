@@ -133,6 +133,11 @@ export const getProjectDetails = async (projectId) => {
               },
             },
           },
+          progressReports: {
+            orderBy: {
+              createdAt: "desc",
+            },
+          },
         },
       }),
 

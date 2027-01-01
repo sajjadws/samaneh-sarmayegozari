@@ -18,7 +18,6 @@ import {
 import { IconArrowLeft } from "@tabler/icons-react";
 import { useEffect, useState } from "react";
 import { createProjectBasicInformation, getProjectBasicInformation } from "../actions/create-project";
-import { getDuration } from "@/lib/helpers/get-duration";
 
 export default function MainInfoProject({ setProjectId, projectId, formData, updateField, setStep }) {
   const {

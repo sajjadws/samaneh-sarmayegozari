@@ -58,7 +58,7 @@ export default function ExplorerPage() {
                     height={188}
                   />
                 </Link>
-                <BadgeStatus icon={<IconTarget size={16} />} options={filteredProjectStatus} status={project.status} />
+                <BadgeStatus className="position-absolute inset-start-0 top-0 mx-5 my-3 opacity-8" icon={<IconTarget size={16} />} options={filteredProjectStatus} status={project.status} />
               </CardHeader>
               <CardContent className="d-flex flex-column gap-4">
                 <div className="d-flex flex-column gap-2">

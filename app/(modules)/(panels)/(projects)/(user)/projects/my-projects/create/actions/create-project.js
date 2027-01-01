@@ -3,6 +3,8 @@
 import { prismadb } from "@/prisma/prismadb";
 import { mainInfoSchema } from "../validations/main-info-schema";
 import { toGregorian } from "jalaali-js";
+import { auth } from "@/lib/auth/auth";
+import { headers } from "next/headers";
 
 const toDateTime = (value) => {
   const normalized = value
@@ -18,6 +20,18 @@ const toDateTime = (value) => {
 };
 
 export const createProjectBasicInformation = async (values, projectId) => {
+  const session = await auth.api.getSession({
+    headers: await headers(),
+  });
+
+  if (!session?.user?.id) {
+    return {
+      ok: false,
+      status: 401,
+      message: "لطفاً ابتدا وارد حساب کاربری شوید.",
+    };
+  }
+
   const validateData = mainInfoSchema.safeParse(values);
 
   if (!validateData.success) {
@@ -39,11 +53,13 @@ export const createProjectBasicInformation = async (values, projectId) => {
       ...rest,
       startDate: toDateTime(startDate),
       endDate: toDateTime(endDate),
+      userId: session?.user?.id,
     },
     update: {
       ...rest,
       startDate: toDateTime(startDate),
       endDate: toDateTime(endDate),
+      userId: session?.user?.id,
     },
   });
 
@@ -101,7 +117,6 @@ export const getProjectBasicInformation = async (projectId) => {
     };
   }
 };
-
 
 // * step 1 => submit => creteProject and status draft
 // step 2 => submit => createPhase delete update

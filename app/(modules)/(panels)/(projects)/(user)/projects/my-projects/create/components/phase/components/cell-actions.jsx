@@ -30,7 +30,7 @@ export default function CellActions({ cellData, setDataPhases }) {
     const res = await deleteById(cellData.id);
 
     if (res?.ok) {
-      setDataPhases((prev) => prev.filter((item) => (item.id !== res.data.id ? res.data : item)));
+      setDataPhases((prev) => prev.filter((item) => item.id !== res.data.id));
 
       setDoOpen(false);
 
