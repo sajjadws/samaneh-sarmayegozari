@@ -24,8 +24,21 @@ export const getAllData = async (options = {}) => {
   const skip = (page - 1) * perPage;
   const take = perPage;
 
+  const role = session.user.rolePerm;
+
+  if (role !== "USER" && role !== "ADMIN") {
+    return {
+      ok: false,
+      status: 403,
+      data: null,
+      message: "شما مجوز مشاهده این تیکت را ندارید.",
+    };
+  }
+
   const where = {
-    userId: session.user.id,
+    ...(role === "USER" && {
+      userId: session.user.id,
+    }),
 
     title: {
       contains: searchString,
@@ -38,6 +51,9 @@ export const getAllData = async (options = {}) => {
 
   const data = await prismadb.ticket.findMany({
     where,
+    include: {
+      user: true,
+    },
     orderBy: {
       createdAt: "desc",
     },
@@ -72,10 +88,23 @@ export const getDataById = async (id) => {
     };
   }
 
+  const role = session.user.rolePerm;
+
+  if (role !== "USER" && role !== "ADMIN") {
+    return {
+      ok: false,
+      status: 403,
+      data: null,
+      message: "شما مجوز مشاهده این تیکت را ندارید.",
+    };
+  }
+
   const data = await prismadb.ticket.findFirst({
     where: {
       id,
-      userId: session.user.id,
+      ...(role === "USER" && {
+        userId: session.user.id,
+      }),
     },
 
     include: {

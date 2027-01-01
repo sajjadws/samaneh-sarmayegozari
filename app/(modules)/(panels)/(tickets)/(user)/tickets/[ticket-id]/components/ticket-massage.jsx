@@ -41,7 +41,7 @@ export default async function TicketMessage({ ticketId, status }) {
           message.type === "QUESTION" ? (
             <SendMessage key={message.id} data={message} />
           ) : (
-            <ReceiveMessage key={message.id} data={message} />
+            <ReceiveMessage key={message.id} data={message} user={data.user} />
           ),
         )}
       </div>

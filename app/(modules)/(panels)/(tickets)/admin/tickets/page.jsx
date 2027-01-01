@@ -1,5 +1,3 @@
-"use client";
-
 import { DataTable } from "@/miz/themes/react";
 import { PageHeader } from "@/miz/themes/react/page-header/page-header";
 import { Suspense } from "react";
@@ -121,7 +119,7 @@ export default async function TicketsManagementPage({ searchParams }) {
       <Suspense>
         <DataTable
           className="bg-card-color radius-all-small shadow-light"
-          data={testData}
+          data={data}
           columns={columns}
           selectors={selectors}
           showRowNumber={false}
