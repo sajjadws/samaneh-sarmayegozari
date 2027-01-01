@@ -20,15 +20,24 @@ import { getDuration } from "@/lib/helpers/get-duration";
 import { formatNumber } from "@/lib/helpers/format-number";
 
 export default function ProjectSection({ projectId, project }) {
-  const targetAmount = project?.targetAmount ?? 0;
-  const fundedAmount = project?.fundedAmount ?? 0;
+  const targetAmount = BigInt(project?.targetAmount ?? 0);
+  const fundedAmount = BigInt(project?.fundedAmount ?? 0);
 
-  const remainingAmount = Math.max(targetAmount - fundedAmount, 0);
+  const remainingAmount =
+    targetAmount > fundedAmount
+      ? targetAmount - fundedAmount
+      : 0n;
 
-  const progress = targetAmount > 0 ? Math.min(Math.round((fundedAmount / targetAmount) * 100), 100) : 0;
+  const progress =
+    targetAmount > 0n
+      ? fundedAmount >= targetAmount
+        ? 100
+        : fundedAmount <= 0n
+          ? 0
+          : Number((fundedAmount * 100n + targetAmount / 2n) / targetAmount)
+      : 0;
 
-  const featuredImage =
-    project?.files?.find((file) => file.type === "FEATURED_IMAGE")?.url || "/";
+  const featuredImage = project?.files?.find((file) => file.type === "FEATURED_IMAGE")?.url || "/";
 
   const duration = getDuration(project?.startDate, project?.endDate);
 
@@ -49,9 +58,7 @@ export default function ProjectSection({ projectId, project }) {
 
           <CardContent className="d-flex flex-column justify-content-space-between font-weight-semi-bold gap-md-4 gap-5 py-8">
             <div className="d-flex flex-column gap-6">
-              <CardTitle className="txt-size-high-title title-text-color lh-10">
-                {project?.title}
-              </CardTitle>
+              <CardTitle className="txt-size-high-title title-text-color lh-10">{project?.title}</CardTitle>
 
               <CardDescription className="txt-size-normal secondary-text-color font-weight-medium">
                 {project?.description}
@@ -87,10 +94,7 @@ export default function ProjectSection({ projectId, project }) {
                   <span>تعداد سرمایه گذاران:</span>
                 </div>
 
-                <span className="txt-size-title text-color">
-                  {formatNumber(project?.participationCount)}{" "}
-                  نفر
-                </span>
+                <span className="txt-size-title text-color">{formatNumber(project?.participationCount ?? 0)} نفر</span>
               </div>
 
               <div className="divider bw-1 border-color border-style-solid h-100"></div>

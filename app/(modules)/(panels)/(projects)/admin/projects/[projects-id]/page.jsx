@@ -1,37 +1,16 @@
-"use client";
+import { notFound } from "next/navigation";
+import { getProjectById } from "./actions/get-project-by-id";
+import DetailAdminProjects from "./detail-admin-projects";
 
-import { PageHeader } from "@/miz/themes/react";
-import SectionCounts from "./components/section-count";
-import ProjectInfo from "./components/project-info";
-import FinancialInfo from "./components/financial-info/financial-info";
-import Team from "./components/team";
-import Investors from "./components/investors/investors";
-import Documents from "./components/documents";
+export default async function Page({ params }) {
+  const resolvedParams = await params;
+  const projectId = resolvedParams["projects-id"];
 
-import { useState } from "react";
-import { Button, Modal } from "@/miz/themes/react";
-import ProjectsRejected from "./components/projects-rejected";
+  const project = await getProjectById(projectId);
 
-export default function DetailAdminProjects() {
-  const [isOpen, setIsOpen] = useState(false);
-  return (
-    <>
-      <div className="d-flex flex-column gap-4">
-        <PageHeader title="جزئیات طرح" />
-        <SectionCounts />
-        <ProjectInfo />
-        <Team />
-        <Documents />
-        <div className="d-flex align-items-end justify-content-end w-100 gap-2">
-          <Button variant="default">تایید و انتشار طرح</Button>
-          <Button variant="outline" onClick={() => setIsOpen(true)}>
-            رد طرح
-          </Button>
-        </div>
-      </div>
-      <Modal title="رد درخواست" isOpen={isOpen} onClose={() => setIsOpen(false)} className="radius-all-large bg-color">
-        <ProjectsRejected />
-      </Modal>
-    </>
-  );
+  if (!project) {
+    notFound();
+  }
+
+  return <DetailAdminProjects project={project} />;
 }

@@ -28,12 +28,20 @@ export default function ExplorerPage() {
   const [data, setData] = useState([]);
 
   const calculateProgress = (targetAmount, fundedAmount) => {
-    if (targetAmount == 0) return 0;
-    return (fundedAmount / targetAmount) * 100;
+    const target = BigInt(targetAmount ?? 0);
+    const funded = BigInt(fundedAmount ?? 0);
+
+    if (target <= 0n) return 0;
+
+    const percentage = Number((funded * 10000n) / target) / 100;
+
+    return Math.min(percentage, 100);
   };
 
   const filteredProjectStatus = Object.fromEntries(
-    Object.entries(projectStatusOptions).filter(([status]) => !["DRAFT", "PENDING", "REJECTED", "APPROVED"].includes(status)),
+    Object.entries(projectStatusOptions).filter(
+      ([status]) => !["DRAFT", "PENDING", "REJECTED", "APPROVED"].includes(status),
+    ),
   );
 
   return (
@@ -58,7 +66,12 @@ export default function ExplorerPage() {
                     height={188}
                   />
                 </Link>
-                <BadgeStatus className="position-absolute inset-start-0 top-0 mx-5 my-3 opacity-8" icon={<IconTarget size={16} />} options={filteredProjectStatus} status={project.status} />
+                <BadgeStatus
+                  className="position-absolute inset-start-0 top-0 mx-5 my-3 opacity-8"
+                  icon={<IconTarget size={16} />}
+                  options={filteredProjectStatus}
+                  status={project.status}
+                />
               </CardHeader>
               <CardContent className="d-flex flex-column gap-4">
                 <div className="d-flex flex-column gap-2">
@@ -72,12 +85,12 @@ export default function ExplorerPage() {
                 <div className="d-flex align-items-center justify-content-space-between bg-primary-light-color radius-all-large w-100 p-4">
                   <div className="d-flex flex-column">
                     <span className="txt-size-subtitle text-color">مبلغ هدف:</span>
-                    <span className="txt-size-subtitle text-color">{formatNumber(project?.targetAmount)} تومان</span>
+                    <span className="txt-size-subtitle text-color">{formatNumber(Number(project?.targetAmount ?? 0n))} تومان</span>
                   </div>
                   <div className="divider bw-1 border-color border-style-solid h-100"></div>
                   <div className="d-flex flex-column">
                     <span className="txt-size-subtitle text-color">مبلغ تامین شده:</span>
-                    <span className="txt-size-subtitle text-color">{formatNumber(project?.fundedAmount)} تومان</span>
+                    <span className="txt-size-subtitle text-color">{formatNumber(Number(project?.fundedAmount ?? 0n))} تومان</span>
                   </div>
                 </div>
                 <div className="d-flex align-items-center justify-content-space-between radius-all-large w-100 p-4">

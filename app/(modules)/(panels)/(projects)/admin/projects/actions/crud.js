@@ -15,23 +15,24 @@ const statusMap = {
 
 const targetAmountRanges = {
   less_than_1_billion: {
-    lt: 1_000_000_000,
+    lt: 1_000_000_000n,
   },
   "1_to_5_billion": {
-    gte: 1_000_000_000,
-    lt: 5_000_000_000,
+    gte: 1_000_000_000n,
+    lt: 5_000_000_000n,
   },
   "5_to_7_billion": {
-    gte: 5_000_000_000,
-    lte: 7_000_000_000,
+    gte: 5_000_000_000n,
+    lte: 7_000_000_000n,
   },
   greater_than_7_billion: {
-    gt: 7_000_000_000,
+    gt: 7_000_000_000n,
   },
 };
 
 export const getAllData = async ({ page = 1, perPage = 10, q = "", status = "", targetAmount = "" } = {}) => {
-  try {1
+  try {
+    1;
     const session = await auth.api.getSession({
       headers: await headers(),
     });
@@ -104,13 +105,17 @@ export const getAllData = async ({ page = 1, perPage = 10, q = "", status = "", 
       }),
     ]);
 
-    const data = projects.map((project) => ({
-      ...project,
-      progressPercentage:
-        project.targetAmount > 0
-          ? Math.min(Math.round(((project.fundedAmount ?? 0) / project.targetAmount) * 100), 100)
-          : 0,
-    }));
+    const data = projects.map((project) => {
+      const fundedAmount = Number(project.fundedAmount ?? 0n);
+      const targetAmount = Number(project.targetAmount ?? 0n);
+
+      return {
+        ...project,
+        fundedAmount,
+        targetAmount,
+        progressPercentage: targetAmount > 0 ? Math.min(Math.round((fundedAmount / targetAmount) * 100), 100) : 0,
+      };
+    });
 
     return {
       ok: true,
