@@ -24,10 +24,16 @@ const ACTIONS = [
 const PERMISSIONS = MODULES.flatMap((module) => {
   const actions = module.perm === "logs" ? ACTIONS.filter((action) => action.perm === "read") : ACTIONS;
 
-  return actions.map((action) => ({
-    perm: `${module.perm}.${action.perm}`,
-    title: `${action.title} ${module.title}`,
-  }));
+  return [
+    ...actions.map((action) => ({
+      perm: `${module.perm}.${action.perm}`,
+      title: `${action.title} ${module.title}`,
+    })),
+    {
+      perm: `${module.perm}.management`,
+      title: `مدیریت کامل ${module.title}`,
+    },
+  ];
 });
 
 async function upsertRole({ perm, title, description }) {
@@ -46,38 +52,45 @@ async function upsertRole({ perm, title, description }) {
 }
 
 async function syncRolePermissions(roleId, permissions) {
-  await prismadb.rolePermission.deleteMany({
-    where: {
-      roleId,
-    },
-  });
+  await prismadb.$transaction(async (tx) => {
+    await tx.rolePermission.deleteMany({
+      where: { roleId },
+    });
 
-  if (permissions.length === 0) return;
-
-  await prismadb.rolePermission.createMany({
-    data: permissions.map((permission) => ({
-      roleId,
-      permissionId: permission.id,
-    })),
-    skipDuplicates: true,
+    if (permissions.length > 0) {
+      await tx.rolePermission.createMany({
+        data: permissions.map((permission) => ({
+          roleId,
+          permissionId: permission.id,
+        })),
+        skipDuplicates: true,
+      });
+    }
   });
 }
 
-async function upsertTestUser({ name, username, email, phoneNumber, role, hashedPassword }) {
-  let user = await prismadb.user.findUnique({
-    where: {
-      username,
-    },
+async function upsertTestUser({ name, username, email, phoneNumber, role }) {
+  const [userByUsername, userByPhone] = await Promise.all([
+    prismadb.user.findUnique({
+      where: { username },
+    }),
+    prismadb.user.findUnique({
+      where: { phoneNumber },
+    }),
+  ]);
+
+  if (userByUsername && userByPhone && userByUsername.id !== userByPhone.id) {
+    throw new Error(`Username ${username} and phone number ${phoneNumber} belong to different users.`);
+  }
+
+  let user = userByUsername || userByPhone;
+
+  const userByEmail = await prismadb.user.findUnique({
+    where: { email },
   });
 
-  const phoneUser = await prismadb.user.findUnique({
-    where: {
-      phoneNumber,
-    },
-  });
-
-  if (phoneUser && phoneUser.id !== user?.id) {
-    throw new Error(`Phone number ${phoneNumber} already belongs to another user.`);
+  if (userByEmail && userByEmail.id !== user?.id) {
+    throw new Error(`Email ${email} already belongs to another user.`);
   }
 
   const userData = {
@@ -94,9 +107,7 @@ async function upsertTestUser({ name, username, email, phoneNumber, role, hashed
 
   if (user) {
     user = await prismadb.user.update({
-      where: {
-        id: user.id,
-      },
+      where: { id: user.id },
       data: userData,
     });
 
@@ -109,6 +120,8 @@ async function upsertTestUser({ name, username, email, phoneNumber, role, hashed
     console.log(`User created: ${username}`);
   }
 
+  const hashedPassword = await hashPassword("admin123");
+
   const account = await prismadb.account.findFirst({
     where: {
       userId: user.id,
@@ -118,9 +131,7 @@ async function upsertTestUser({ name, username, email, phoneNumber, role, hashed
 
   if (account) {
     await prismadb.account.update({
-      where: {
-        id: account.id,
-      },
+      where: { id: account.id },
       data: {
         accountId: user.id,
         password: hashedPassword,
@@ -211,37 +222,40 @@ async function main() {
 
   console.log("Role permissions assigned successfully");
 
-  const hashedPassword = await hashPassword("admin123");
+  const testUsers = [
+    {
+      name: "ادمین سایت",
+      username: "admin",
+      email: "admin@gmail.com",
+      phoneNumber: "09012345678",
+      role: adminRole,
+    },
+    {
+      name: "ناظر سامانه",
+      username: "supervisor",
+      email: "supervisor@example.com",
+      phoneNumber: "09012345679",
+      role: supervisorRole,
+    },
+    {
+      name: "اپراتور سامانه",
+      username: "operator",
+      email: "operator@example.com",
+      phoneNumber: "09012345670",
+      role: operatorRole,
+    },
+  ];
 
-  await upsertTestUser({
-    name: "ادمین سایت",
-    username: "admin",
-    email: "admin@gmail.com",
-    phoneNumber: "09012345678",
-    role: adminRole,
-    hashedPassword,
-  });
-
-  await upsertTestUser({
-    name: "ناظر سامانه",
-    username: "supervisor",
-    email: "supervisor@example.com",
-    phoneNumber: "09012345679",
-    role: supervisorRole,
-    hashedPassword,
-  });
-
-  await upsertTestUser({
-    name: "اپراتور سامانه",
-    username: "operator",
-    email: "operator@example.com",
-    phoneNumber: "09012345670",
-    role: operatorRole,
-    hashedPassword,
-  });
+  for (const testUser of testUsers) {
+    await upsertTestUser(testUser);
+  }
 
   console.log("----------------------------------------");
   console.log("Database seeding completed successfully");
+  console.log(`Total permissions: ${allPermissions.length}`);
+  console.log(`ADMIN permissions: ${allPermissions.length}`);
+  console.log(`OPERATOR permissions: ${allPermissions.length}`);
+  console.log(`SUPERVISOR permissions: ${readPermissions.length}`);
   console.log("----------------------------------------");
 }
 
