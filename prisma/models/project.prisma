@@ -28,6 +28,8 @@ model Project {
   progressReports        ProjectProgressReport[]
 }
 
+// بهتر است تبدیل شود به سرمایه گذاری که در ان کاربر مبلغ مشخصی را در یک پروژه سرمایه گذاری میکند و میبایست که کامل تر باشد
+// investments
 model Transaction {
   id        String          @id @default(cuid())
   projectId String
@@ -94,22 +96,18 @@ model ProjectProgressReport {
 }
 
 model ProjectMessage {
-  id      String             @id @default(cuid())
-  content String
-  type    ProjectMessageType @default(QUESTION)
-
+  id        String             @id @default(cuid())
+  content   String
+  type      ProjectMessageType @default(QUESTION)
   projectId String
   userId    String
   parentId  String?
-
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
-
-  project Project @relation(fields: [projectId], references: [id], onDelete: Cascade)
-  user    User    @relation(fields: [userId], references: [id], onDelete: Cascade)
-
-  parent  ProjectMessage?  @relation("ProjectMessageReplies", fields: [parentId], references: [id], onDelete: Cascade)
-  replies ProjectMessage[] @relation("ProjectMessageReplies")
+  createdAt DateTime           @default(now())
+  updatedAt DateTime           @updatedAt
+  project   Project            @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  user      User               @relation(fields: [userId], references: [id], onDelete: Cascade)
+  parent    ProjectMessage?    @relation("ProjectMessageReplies", fields: [parentId], references: [id], onDelete: Cascade)
+  replies   ProjectMessage[]   @relation("ProjectMessageReplies")
 
   @@index([projectId, parentId])
 }

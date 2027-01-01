@@ -21,7 +21,7 @@ model User {
   sessions              Session[]
   teams                 Team[]
   tickets               Ticket[]
-  transactions          Transaction[]
+  transactions          Transaction[] // investments
   userInformation       UserInformation?
   assignedPermissions   UserPermission[] @relation("assignedPermissions")
   userPermission        UserPermission[] @relation("userPermissions")
